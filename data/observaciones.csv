@@ -248,6 +248,7 @@ inflacion_12m,2026-07-31,4.93,INE,https://www.ine.gob.bo/index.php/el-indice-de-
 inflacion_12m,2026-08-31,5.02,INE,https://www.ine.gob.bo/?p=77023,,2026-11-25T12:59Z
 inflacion_12m,2026-09-30,5.7,INE,https://www.riotimesonline.com/bolivia-inflation-september-2026/,,2026-11-25T12:59Z
 inflacion_12m,2026-10-31,7.08,INE,https://eju.tv/?p=4659483,,2026-11-25T12:59Z
+inflacion_12m,2026-11-30,7.83,INE,https://www.ine.gob.bo/index.php/bolivia-registro-una-variacion-positiva-de-110-en-el-ipc-de-noviembre-de-2026/,comunicado mensual del IPC,2026-12-04T21:28Z
 inflacion_mensual,2026-04-30,0.14,INE,https://www.ine.gob.bo/index.php/bolivia-reporto-una-variacion-positiva-de-014-en-el-indice-de-precios-al-consumidor-en-abril-de-2026/,comunicado mensual del IPC,2026-11-25T14:00Z
 inflacion_mensual,2026-05-31,2.13,INE,https://www.ine.gob.bo/index.php/bolivia-registro-una-variacion-de-213-en-el-indice-de-precios-al-consumidor-en-mayo-de-2026/,comunicado mensual del IPC,2026-11-25T14:00Z
 inflacion_mensual,2026-06-30,2.15,INE,https://www.ine.gob.bo/index.php/bolivia-alcanzo-una-variacion-positiva-de-215-en-el-indice-de-precios-al-consumidor-en-junio-de-2026/,comunicado mensual del IPC,2026-11-25T14:00Z
@@ -255,6 +256,7 @@ inflacion_mensual,2026-07-31,-2.79,INE,https://www.ine.gob.bo/index.php/el-indic
 inflacion_mensual,2026-08-31,1.1,INE,https://www.ine.gob.bo/?p=77023,,2026-11-25T12:59Z
 inflacion_mensual,2026-09-30,0.85,INE,https://www.riotimesonline.com/bolivia-inflation-september-2026/,,2026-11-25T12:59Z
 inflacion_mensual,2026-10-31,2.07,INE,https://eju.tv/?p=4659483,efecto del nuevo precio del diésel,2026-11-25T12:59Z
+inflacion_mensual,2026-11-30,1.1,INE,https://www.ine.gob.bo/index.php/bolivia-registro-una-variacion-positiva-de-110-en-el-ipc-de-noviembre-de-2026/,comunicado mensual del IPC,2026-12-04T21:28Z
 paralelo,2024-08-06,12.13,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-11-25T13:46Z
 paralelo,2024-08-07,11.84,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-11-25T13:46Z
 paralelo,2024-08-08,11.47,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-11-25T13:46Z
@@ -1104,6 +1106,7 @@ paralelo,2026-11-29,12.03,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2
 paralelo,2026-11-30,12.01,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-01T03:51Z
 paralelo,2026-12-01,12.01,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-02T11:47Z
 paralelo,2026-12-02,12.04,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-03T15:51Z
+paralelo,2026-12-03,12.06,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-04T21:28Z
 pib_proy_bcb,2026-10-08,-3.39,BCB RIPoM III-2026,https://eju.tv/?p=5113536,,2026-11-25T12:59Z
 pib_proy_bm,2026-01-23,-1.1,Banco Mundial vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/bolivia/exclusiva-economia-de-bolivia-vera-crecimiento-positivo-en-2026-dice-ministro-espinoza/,Perspectivas Económicas Mundiales de enero; fecha de la nota,2026-11-25T18:50Z
 pib_proy_bm,2026-06-11,-3.2,Banco Mundial vía eju.tv (La Razón),https://eju.tv/2026/06/banco-mundial-mantiene-previsiones-de-decrecimiento-para-bolivia-en-2026/,Perspectivas Económicas Mundiales de junio,2026-11-25T18:50Z
@@ -1407,6 +1410,7 @@ rin,2026-07-31,3361.27,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Res
 rin,2026-08-31,4141.04,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
 rin,2026-09-30,3781.34,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
 rin,2026-10-31,3964.88,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
+rin,2026-11-30,3694.23,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-12-04T21:28Z
 rin_brutas,2002-01-31,1151.14,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,,2026-11-25T14:00Z
 rin_brutas,2002-02-28,1097.87,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,,2026-11-25T14:00Z
 rin_brutas,2002-03-31,1025.04,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,,2026-11-25T14:00Z
@@ -1705,6 +1709,7 @@ rin_brutas,2026-07-31,3631.92,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/
 rin_brutas,2026-08-31,4290.3,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
 rin_brutas,2026-09-30,3932.78,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
 rin_brutas,2026-10-31,3964.88,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
+rin_brutas,2026-11-30,3694.23,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-12-04T21:28Z
 rin_divisas,2002-01-31,838.68,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,,2026-11-25T14:00Z
 rin_divisas,2002-02-28,771.24,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,,2026-11-25T14:00Z
 rin_divisas,2002-03-31,696.61,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,,2026-11-25T14:00Z
@@ -2003,6 +2008,7 @@ rin_divisas,2026-07-31,472.35,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/
 rin_divisas,2026-08-31,745.09,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
 rin_divisas,2026-09-30,478.07,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
 rin_divisas,2026-10-31,855.12,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-11-25T14:00Z
+rin_divisas,2026-11-30,776.04,BCB,https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx,preliminar,2026-12-04T21:28Z
 tco,2026-06-27,9.73,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-11-25T14:00Z
 tco,2026-06-28,9.73,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-11-25T14:00Z
 tco,2026-06-29,9.73,BCB vía prensa,https://eju.tv/?p=5045299,primer día del régimen flexible,2026-11-25T12:59Z
@@ -2163,6 +2169,7 @@ tco,2026-11-30,11.9,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/perio
 tco,2026-12-01,11.91,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-01T03:51Z
 tco,2026-12-02,11.96,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-02T11:47Z
 tco,2026-12-03,12.03,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-03T15:51Z
+tco,2026-12-04,12.07,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-04T21:28Z
 wb_credito_privado_pib,1960-12-31,1.67894619334673,Banco Mundial,https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=BO,,2026-11-25T21:09Z
 wb_credito_privado_pib,1961-12-31,2.22495894909688,Banco Mundial,https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=BO,,2026-11-25T21:09Z
 wb_credito_privado_pib,1962-12-31,2.51360991177023,Banco Mundial,https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS?locations=BO,,2026-11-25T21:09Z
