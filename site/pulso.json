@@ -5609,7 +5609,7 @@
  },
  "salud": {
   "fecha": "2026-12-13",
-  "datos_nuevos": 3,
+  "datos_nuevos": 0,
   "en_cuarentena": [],
   "fuentes_con_error": {},
   "frescura": [
@@ -7577,7 +7577,22 @@
    "estado": "vigilancia",
    "votan": 3,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 23.9,
+    "rin_var_12m": 4.8,
+    "pib_proy": 0.6
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.0,
+    "pib_proy": 0.5
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1981,
@@ -7585,7 +7600,25 @@
    "estado": "alerta",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 25.1,
+    "rin_var_12m": -22.4,
+    "deficit_fiscal": 8.6,
+    "pib_proy": 0.3
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 1.0,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 0.5
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1982,
@@ -7593,7 +7626,25 @@
    "estado": "alerta",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 296.8,
+    "rin_var_12m": 31.1,
+    "deficit_fiscal": 14.2,
+    "pib_proy": -3.9
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1983,
@@ -7601,7 +7652,25 @@
    "estado": "alerta",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 328.4,
+    "rin_var_12m": -9.6,
+    "deficit_fiscal": 17.7,
+    "pib_proy": -4.0
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.5,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1984,
@@ -7609,7 +7678,25 @@
    "estado": "alerta",
    "votan": 4,
    "de": 8,
-   "episodio": "hiperinflación"
+   "episodio": "hiperinflación",
+   "valores": {
+    "inflacion_12m": 2177.3,
+    "rin_var_12m": 4.8,
+    "deficit_fiscal": 22.7,
+    "pib_proy": -0.2
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1985,
@@ -7617,7 +7704,28 @@
    "estado": "alerta",
    "votan": 5,
    "de": 8,
-   "episodio": "hiperinflación (pico) y estabilización"
+   "episodio": "hiperinflación (pico) y estabilización",
+   "valores": {
+    "inflacion_12m": 8170.5,
+    "rin_var_12m": -7.6,
+    "deficit_fiscal": 8.8,
+    "brecha": 200.0,
+    "pib_proy": -1.7
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.5,
+    "deficit_fiscal": 1.0,
+    "brecha": 1.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "brecha": "aprox.: en 1985, antes de la estabilización de agosto, el dólar paralelo valía varias veces el oficial (Sachs 1987, 'The Bolivian Hyperinflation and Stabilization'); cualquier valor mayor a 10 % ya es rojo",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1986,
@@ -7625,7 +7733,25 @@
    "estado": "vigilancia",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 64.6,
+    "rin_var_12m": 4.2,
+    "deficit_fiscal": 2.4,
+    "pib_proy": -2.6
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1987,
@@ -7633,7 +7759,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 10.7,
+    "rin_var_12m": 3.3,
+    "deficit_fiscal": 6.9,
+    "pib_proy": 2.5
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1988,
@@ -7641,7 +7785,25 @@
    "estado": "vigilancia",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 21.5,
+    "rin_var_12m": -10.9,
+    "deficit_fiscal": 5.8,
+    "pib_proy": 2.9
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.5,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1989,
@@ -7649,7 +7811,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 16.6,
+    "rin_var_12m": 19.2,
+    "deficit_fiscal": 4.9,
+    "pib_proy": 3.8
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1990,
@@ -7657,7 +7837,25 @@
    "estado": "vigilancia",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 18.0,
+    "rin_var_12m": -9.3,
+    "deficit_fiscal": 3.9,
+    "pib_proy": 4.6
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.5,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1991,
@@ -7665,7 +7863,25 @@
    "estado": "vigilancia",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 15.4,
+    "rin_var_12m": -17.3,
+    "deficit_fiscal": 3.8,
+    "pib_proy": 5.1
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 1.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1992,
@@ -7673,7 +7889,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 10.5,
+    "rin_var_12m": 13.5,
+    "deficit_fiscal": 3.9,
+    "pib_proy": 1.9
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1993,
@@ -7681,7 +7915,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 9.3,
+    "rin_var_12m": 19.4,
+    "deficit_fiscal": 5.5,
+    "pib_proy": 4.3
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1994,
@@ -7689,7 +7941,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 8.5,
+    "rin_var_12m": 38.6,
+    "deficit_fiscal": 2.7,
+    "pib_proy": 4.7
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1995,
@@ -7697,7 +7967,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 12.6,
+    "rin_var_12m": 26.7,
+    "deficit_fiscal": 1.6,
+    "pib_proy": 4.7
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1996,
@@ -7705,7 +7993,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 7.9,
+    "rin_var_12m": 29.5,
+    "deficit_fiscal": 1.7,
+    "pib_proy": 4.6
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1997,
@@ -7713,7 +8019,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 6.7,
+    "rin_var_12m": 4.4,
+    "deficit_fiscal": 2.9,
+    "pib_proy": 5.0
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1998,
@@ -7721,7 +8045,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 4.4,
+    "rin_var_12m": -10.3,
+    "deficit_fiscal": 4.6,
+    "pib_proy": 5.7
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.5,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 1999,
@@ -7729,7 +8071,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 3.1,
+    "rin_var_12m": 2.4,
+    "deficit_fiscal": 3.4,
+    "pib_proy": 0.5
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.5
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2000,
@@ -7737,7 +8097,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 3.4,
+    "rin_var_12m": -5.2,
+    "deficit_fiscal": 3.3,
+    "pib_proy": 2.1
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.5,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2001,
@@ -7745,7 +8123,25 @@
    "estado": "calma",
    "votan": 4,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 0.9,
+    "rin_var_12m": -3.2,
+    "deficit_fiscal": 6.1,
+    "pib_proy": 1.6
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2002,
@@ -7753,7 +8149,28 @@
    "estado": "vigilancia",
    "votan": 5,
    "de": 8,
-   "episodio": "corrida de depósitos y crisis política"
+   "episodio": "corrida de depósitos y crisis política",
+   "valores": {
+    "inflacion_12m": 2.4,
+    "rin_var_12m": -22.1,
+    "liquidez_rin": 58.1,
+    "deficit_fiscal": 7.8,
+    "pib_proy": 2.7
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 1.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "Banco Mundial, reservas totales (brutas, con oro)",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2003,
@@ -7761,7 +8178,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": "crisis política (febrero y octubre)"
+   "episodio": "crisis política (febrero y octubre)",
+   "valores": {
+    "inflacion_12m": 3.9,
+    "rin_var_12m": 14.3,
+    "liquidez_rin": 60.5,
+    "deficit_fiscal": 7.0,
+    "pib_proy": 1.8
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2004,
@@ -7769,7 +8207,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 2.7,
+    "rin_var_12m": 15.1,
+    "liquidez_rin": 64.3,
+    "deficit_fiscal": 5.0,
+    "pib_proy": 4.1
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2005,
@@ -7777,7 +8236,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 4.9,
+    "rin_var_12m": 52.6,
+    "liquidez_rin": 71.0,
+    "deficit_fiscal": 2.0,
+    "pib_proy": 4.2
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2006,
@@ -7785,7 +8265,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 4.9,
+    "rin_var_12m": 85.4,
+    "liquidez_rin": 80.2,
+    "deficit_fiscal": -4.0,
+    "pib_proy": 4.7
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2007,
@@ -7793,7 +8294,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 11.7,
+    "rin_var_12m": 67.4,
+    "liquidez_rin": 84.6,
+    "deficit_fiscal": 1.4,
+    "pib_proy": 5.0
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2008,
@@ -7801,7 +8323,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 11.8,
+    "rin_var_12m": 45.2,
+    "liquidez_rin": 89.0,
+    "deficit_fiscal": -3.1,
+    "pib_proy": 6.7
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2009,
@@ -7809,7 +8352,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 0.3,
+    "rin_var_12m": 11.1,
+    "liquidez_rin": 85.2,
+    "deficit_fiscal": -3.3,
+    "pib_proy": 3.0
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2010,
@@ -7817,7 +8381,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 7.2,
+    "rin_var_12m": 13.4,
+    "liquidez_rin": 80.8,
+    "deficit_fiscal": -1.4,
+    "pib_proy": 4.5
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2011,
@@ -7825,7 +8410,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 6.9,
+    "rin_var_12m": 23.5,
+    "liquidez_rin": 80.2,
+    "deficit_fiscal": -0.7,
+    "pib_proy": 5.5
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2012,
@@ -7833,7 +8439,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 4.5,
+    "rin_var_12m": 15.9,
+    "liquidez_rin": 81.8,
+    "deficit_fiscal": -1.5,
+    "pib_proy": 5.5
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2013,
@@ -7841,7 +8468,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 6.5,
+    "rin_var_12m": 3.6,
+    "liquidez_rin": 86.7,
+    "deficit_fiscal": -0.5,
+    "pib_proy": 7.1
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2014,
@@ -7849,7 +8497,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 5.2,
+    "rin_var_12m": 4.8,
+    "liquidez_rin": 87.5,
+    "deficit_fiscal": 2.9,
+    "pib_proy": 5.8
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2015,
@@ -7857,7 +8526,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": "caída del precio del gas: pérdida de reservas"
+   "episodio": "caída del precio del gas: pérdida de reservas",
+   "valores": {
+    "inflacion_12m": 3.0,
+    "rin_var_12m": -13.7,
+    "liquidez_rin": 87.0,
+    "deficit_fiscal": 5.8,
+    "pib_proy": 4.9
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.5,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2016,
@@ -7865,7 +8555,28 @@
    "estado": "vigilancia",
    "votan": 5,
    "de": 8,
-   "episodio": "caída del precio del gas: pérdida de reservas"
+   "episodio": "caída del precio del gas: pérdida de reservas",
+   "valores": {
+    "inflacion_12m": 4.0,
+    "rin_var_12m": -22.8,
+    "liquidez_rin": 81.8,
+    "deficit_fiscal": 6.0,
+    "pib_proy": 4.3
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 1.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2017,
@@ -7873,7 +8584,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 2.7,
+    "rin_var_12m": 1.8,
+    "liquidez_rin": 79.9,
+    "deficit_fiscal": 6.4,
+    "pib_proy": 4.2
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2018,
@@ -7881,7 +8613,28 @@
    "estado": "calma",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 1.5,
+    "rin_var_12m": -12.8,
+    "liquidez_rin": 77.2,
+    "deficit_fiscal": 6.8,
+    "pib_proy": 2.9
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.5,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2019,
@@ -7889,7 +8642,28 @@
    "estado": "vigilancia",
    "votan": 5,
    "de": 8,
-   "episodio": "crisis política; déficit gemelos"
+   "episodio": "crisis política; déficit gemelos",
+   "valores": {
+    "inflacion_12m": 1.5,
+    "rin_var_12m": -27.7,
+    "liquidez_rin": 63.5,
+    "deficit_fiscal": 6.0,
+    "pib_proy": 1.5
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 1.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2020,
@@ -7897,7 +8671,28 @@
    "estado": "alerta",
    "votan": 5,
    "de": 8,
-   "episodio": "pandemia"
+   "episodio": "pandemia",
+   "valores": {
+    "inflacion_12m": 0.7,
+    "rin_var_12m": -18.4,
+    "liquidez_rin": 45.2,
+    "deficit_fiscal": 11.0,
+    "pib_proy": -12.7
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 1.0,
+    "liquidez_rin": 0.0,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2021,
@@ -7905,7 +8700,28 @@
    "estado": "vigilancia",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 0.9,
+    "rin_var_12m": -9.9,
+    "liquidez_rin": 34.7,
+    "deficit_fiscal": 7.9,
+    "pib_proy": 10.0
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 0.5,
+    "liquidez_rin": 0.5,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2022,
@@ -7913,7 +8729,28 @@
    "estado": "vigilancia",
    "votan": 5,
    "de": 8,
-   "episodio": ""
+   "episodio": "",
+   "valores": {
+    "inflacion_12m": 3.1,
+    "rin_var_12m": -20.1,
+    "liquidez_rin": 18.7,
+    "deficit_fiscal": 6.1,
+    "pib_proy": 3.7
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 1.0,
+    "liquidez_rin": 1.0,
+    "deficit_fiscal": 0.5,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2023,
@@ -7921,7 +8758,28 @@
    "estado": "alerta",
    "votan": 5,
    "de": 8,
-   "episodio": "escasez de dólares"
+   "episodio": "escasez de dólares",
+   "valores": {
+    "inflacion_12m": 2.1,
+    "rin_var_12m": -55.0,
+    "liquidez_rin": 9.2,
+    "deficit_fiscal": 9.5,
+    "pib_proy": 2.5
+   },
+   "senales": {
+    "inflacion_12m": 0.0,
+    "rin_var_12m": 1.0,
+    "liquidez_rin": 1.0,
+    "deficit_fiscal": 1.0,
+    "pib_proy": 0.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2024,
@@ -7929,7 +8787,31 @@
    "estado": "alerta",
    "votan": 6,
    "de": 8,
-   "episodio": "escasez de dólares y combustible"
+   "episodio": "escasez de dólares y combustible",
+   "valores": {
+    "inflacion_12m": 10.0,
+    "rin_var_12m": 15.7,
+    "liquidez_rin": 2.4,
+    "deficit_fiscal": 8.7,
+    "brecha": 57.0,
+    "pib_proy": -1.1
+   },
+   "senales": {
+    "inflacion_12m": 0.5,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 1.0,
+    "deficit_fiscal": 1.0,
+    "brecha": 1.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "brecha": "paralelo.bo (2024-12-31) frente a Bs 6.96",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   },
   {
    "anio": 2025,
@@ -7937,7 +8819,31 @@
    "estado": "alerta",
    "votan": 6,
    "de": 8,
-   "episodio": "inflación más alta en 36 años"
+   "episodio": "inflación más alta en 36 años",
+   "valores": {
+    "inflacion_12m": 20.4,
+    "rin_var_12m": 50.3,
+    "liquidez_rin": 13.6,
+    "deficit_fiscal": 11.4,
+    "brecha": 37.6,
+    "pib_proy": -1.6
+   },
+   "senales": {
+    "inflacion_12m": 1.0,
+    "rin_var_12m": 0.0,
+    "liquidez_rin": 1.0,
+    "deficit_fiscal": 1.0,
+    "brecha": 1.0,
+    "pib_proy": 1.0
+   },
+   "fuentes": {
+    "inflacion_12m": "FMI WEO, inflación a fin de año",
+    "rin_var_12m": "BCB, RIN neta a diciembre",
+    "liquidez_rin": "BCB, divisas / reservas brutas a diciembre",
+    "deficit_fiscal": "FMI WEO, gobierno general",
+    "brecha": "paralelo.bo (2025-12-31) frente a Bs 6.96",
+    "pib_proy": "FMI WEO, crecimiento real observado (sustituto de la proyección)"
+   }
   }
  ],
  "contexto": [
