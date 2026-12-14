@@ -257,6 +257,10 @@ def guardar(pulso: dict, ruta: str | None = None) -> str:
         for clave, valor in (("__OG_TITULO__", m["titulo"]), ("__OG_DESC__", m["descripcion"]),
                              ("__OG_URL__", m["url"]), ("__OG_IMAGEN__", m["imagen"])):
             pagina = pagina.replace(clave, H.escape(valor, quote=True))
+        # barra de navegación de la aplicación (sesión 17): una sola definición para todas las páginas
+        from engine import navegacion
+        pagina = pagina.replace("/*NAV_ESTILOS*/", navegacion.ESTILOS)
+        pagina = pagina.replace("<!--NAV-->", navegacion.barra("hoy", en_index=True) + navegacion.SCRIPT_COMPACTAR)
         with open(os.path.join(RAIZ, "site", "index.html"), "w", encoding="utf-8") as f:
             f.write(pagina.replace("/*PULSO*/", datos))
     return ruta

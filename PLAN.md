@@ -240,7 +240,7 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 
 | # | Sesión | Qué deja funcionando |
 |---|---|---|
-| 17 | La aplicación con barra lateral | Barra de navegación (Hoy, Línea de tiempo, Episodios, Bolivia y el mundo, Cómo se calcula, Archivo); el Pulso actual pasa a ser "Hoy"; direcciones que se pueden compartir (`#/episodio/...`); en el celular, barra inferior |
+| 17 ✅ | La aplicación con barra lateral (hecha el 13-dic-2026: barra izquierda estilo YouTube con modo compacto, barra inferior en el celular, direcciones `#/hoy`, `#/episodios`, `#/episodio/AAAA`; grilla de episodios con miniaturas generadas desde la prueba histórica y ficha de cada uno con título-conclusión, "En 1 minuto", gráfico ±10 años, valores con su fuente y episodios cercanos; las secciones que vienen dicen qué traerán y en qué sesión; 4 pruebas nuevas, 127 en total) | Barra de navegación (Hoy, Línea de tiempo, Episodios, Bolivia y el mundo, Cómo se calcula, Archivo); el Pulso actual pasa a ser "Hoy"; direcciones que se pueden compartir (`#/episodio/...`); en el celular, barra inferior |
 | 18 | Datos de largo plazo (1900 → hoy) | Series históricas con fuente y contrato: PIB por habitante, inflación, exportaciones y su composición (plata → estaño → gas → minerales y soya), tipo de cambio, deuda y población |
 | 19 | Catálogo de episodios | Formato de cada episodio (qué pasó, causas, consecuencias, qué arrastramos, cifras clave verificadas y fuentes) y los primeros ~25 episodios de 1900 a 2026, revisados por una persona |
 | 20 | La línea de tiempo | 1900-2026 con carriles (económico, político, social, mundo), eras de fondo, series detrás y zoom por década; un clic abre el episodio |

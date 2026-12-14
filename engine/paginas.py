@@ -23,29 +23,32 @@ E = html.escape
 
 
 def _estilos() -> str:
-    """Los mismos estilos (y el modo oscuro) del Pulso, tomados de la plantilla."""
+    """Los mismos estilos (y el modo oscuro) del Pulso, tomados de la plantilla, con los de la barra lateral."""
+    from engine import navegacion
     with open(os.path.join(SITIO, "plantilla.html"), encoding="utf-8") as f:
         m = re.search(r"<style>(.*?)</style>", f.read(), re.S)
-    return m.group(1) if m else ""
+    return (m.group(1) if m else "").replace("/*NAV_ESTILOS*/", navegacion.ESTILOS)
 
 
-def _pagina(titulo: str, cuerpo: str, script: str = "") -> str:
+def _pagina(titulo: str, cuerpo: str, script: str = "", activo: str = "") -> str:
+    """Página con la misma aplicación que el Pulso: barra lateral (sesión 17) y ventana principal."""
+    from engine import navegacion
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titulo)} · Pulso · Economista Boliviano</title>
 <link rel="alternate" type="application/rss+xml" title="Informes semanales del Pulso" href="informes.xml">
 <style>{_estilos()}
 .doc{{max-width:880px}} .doc h2{{margin-top:30px}} .doc p,.doc li{{line-height:1.6}} .doc table{{margin:8px 0 4px}}
-.nav{{font-size:13px;display:flex;gap:16px;flex-wrap:wrap;margin-bottom:6px}}
 .doc td.n{{white-space:nowrap}}
 </style></head>
-<body><div class="wrap doc">
-<div class="nav"><a href="index.html">← Pulso de hoy</a><a href="metodologia.html">Cómo se calcula</a><a href="archivo.html">Archivo</a></div>
+<body><div class="app">
+{navegacion.barra(activo, en_index=False)}{navegacion.SCRIPT_COMPACTAR}
+<main id="principal"><div class="wrap doc">
 <h1>{E(titulo)}</h1>
 {cuerpo}
 <footer>Generada automáticamente el {fe(date.today().isoformat())} a partir del código y los datos del
 <a href="{REPO}">repositorio público</a>. Esta es una herramienta de análisis, no una recomendación financiera.</footer>
-</div>{script}</body></html>
+</div></main></div>{script}</body></html>
 """
 
 
@@ -181,7 +184,7 @@ promedio.</li>
 <li>El índice mide señales: <b>no predice</b> ni recomienda qué hacer con el dinero.</li>
 </ul>
 """
-    return _pagina("Cómo se calcula el índice", cuerpo)
+    return _pagina("Cómo se calcula el índice", cuerpo, activo="metodologia")
 
 
 # ---------- Archivo ----------
@@ -249,7 +252,7 @@ function mostrar(){{
 inp.addEventListener('change', mostrar); mostrar();
 }})();
 </script>"""
-    return _pagina("Archivo", cuerpo, script)
+    return _pagina("Archivo", cuerpo, script, activo="archivo")
 
 
 def guardar(contratos: dict, filas_indice: list[dict], anual: list[dict], informes: list[dict] | None = None,

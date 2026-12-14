@@ -90,7 +90,8 @@ def main(argv=None) -> dict:
     anual = historia.prueba_retrospectiva(series, 1980, a.hoy.year - 1)
     with open(os.path.join(store.RAIZ, "reports", "historia.md"), "w", encoding="utf-8") as fh:
         fh.write(historia.informe(anual))
-    pul["historia_anual"] = [{k: r[k] for k in ("anio", "indice", "estado", "votan", "de", "episodio")} for r in anual]
+    pul["historia_anual"] = [{k: r[k] for k in ("anio", "indice", "estado", "votan", "de", "episodio", "valores", "senales", "fuentes")}
+                           for r in anual]  # valores y señales: para la ficha de cada episodio (sesión 17)
     # Candidatos a nuevos indicadores (sesión 15): evaluación con la historia y contexto que no vota
     with open(os.path.join(store.RAIZ, "reports", "candidatos.md"), "w", encoding="utf-8") as fh:
         fh.write(candidatos.informe(series))

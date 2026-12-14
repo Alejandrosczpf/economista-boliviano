@@ -116,19 +116,45 @@ footer{margin-top:40px;font-size:12px;color:var(--text-muted)}
 .chart .ref.adentro text{paint-order:stroke;stroke:var(--surface-1);stroke-width:3px}
 .aprendiz-off .solo-aprendiz{display:none}
 .solo-aprendiz{font-size:12px;color:var(--text-secondary);background:var(--surface-2);border-radius:6px;padding:8px 10px;margin-top:10px}
+/*NAV_ESTILOS*/
+main{min-width:0}
+.vista[hidden]{display:none}
+.titulo-vista{font-size:22px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--text-primary);margin:6px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface-1);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--text-primary);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text-primary);color:var(--bg);border-color:var(--text-primary)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 16px}
+.tarjeta{display:block;color:inherit;text-decoration:none;border-radius:12px}
+.tarjeta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.miniatura{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+.miniatura svg{width:100%;height:100%;display:block}
+.miniatura .duracion{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:600;padding:2px 6px;border-radius:4px}
+.tarjeta:hover .miniatura{border-color:var(--text-muted)}
+.tarjeta h3{font-size:15px;line-height:1.35;margin:10px 0 4px;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tarjeta .meta{font-size:13px;color:var(--text-muted)}
+.detalle{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+@media (max-width:1000px){.detalle{grid-template-columns:minmax(0,1fr)}}
+.detalle .relacionados .tarjeta h3{font-size:13px}
+.relacionados{display:flex;flex-direction:column;gap:16px}
+.pronto{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--surface-1)}
+.pronto ul{margin:8px 0 0;padding-left:20px}
+.migas{font-size:13px;margin-bottom:6px}
 </style>
 </head>
 <body>
+<div class="app">
+<!--NAV-->
+<main id="principal" tabindex="-1">
 <div class="wrap" id="app">
   <header>
     <div>
       <h1>Pulso · Economista Boliviano</h1>
       <div class="sub" id="meta"></div>
-      <div class="sub" style="margin-top:4px"><a href="metodologia.html">Cómo se calcula</a> · <a href="archivo.html">Archivo de informes y del índice</a></div>
     </div>
     <label class="toggle"><input type="checkbox" id="aprendiz" checked> Modo aprendiz (explicaciones visibles)</label>
   </header>
 
+  <section class="vista" data-vista="hoy" aria-label="Hoy">
   <section class="card resumen" id="resumen" aria-label="En pocas palabras"></section>
 
   <section class="card informe" id="informe" aria-label="Informe de la semana" style="display:none"></section>
@@ -173,8 +199,25 @@ footer{margin-top:40px;font-size:12px;color:var(--text-muted)}
 
   <h2>Salud del sistema</h2>
   <div class="card" id="salud"></div>
+  </section>
+
+  <section class="vista" data-vista="episodios" aria-label="Episodios" hidden>
+    <h2 class="titulo-vista">Episodios</h2>
+    <div class="sub">Los momentos en que la economía boliviana se puso a prueba, calculados con datos oficiales desde 1980. Haga clic en uno para ver qué marcaba el índice.</div>
+    <div class="chips" id="filtros-episodios" role="group" aria-label="Filtrar por estado"></div>
+    <div class="grilla" id="grilla-episodios"></div>
+    <div class="pronto" style="margin-top:28px"><b>Lo que viene:</b> el catálogo completo desde 1900 (sesión 19), con contexto, causas,
+      consecuencias, qué arrastramos, fuentes, "prediga antes de ver" y preguntas para recordar (sesión 21).</div>
+  </section>
+
+  <section class="vista" data-vista="episodio" aria-label="Episodio" hidden><div id="episodio"></div></section>
+  <section class="vista" data-vista="linea" aria-label="Línea de tiempo" hidden><div id="vista-linea"></div></section>
+  <section class="vista" data-vista="hilos" aria-label="Lo que arrastramos" hidden><div id="vista-hilos"></div></section>
+  <section class="vista" data-vista="mundo" aria-label="Bolivia y el mundo" hidden><div id="vista-mundo"></div></section>
 
   <footer id="pie"></footer>
+</div>
+</main>
 </div>
 <div class="ttip" id="ttip"></div>
 
@@ -495,9 +538,10 @@ function dibujarTodo(){
   dibujarMemoria();
   dibujarHistoria();
 }
-dibujarTodo();
 let ultimoAncho = innerWidth, espera;
-addEventListener('resize', ()=>{ if(innerWidth===ultimoAncho) return; ultimoAncho=innerWidth; clearTimeout(espera); espera=setTimeout(dibujarTodo,150); });
+const hoyVisible = () => !document.querySelector('[data-vista="hoy"].vista').hidden;
+addEventListener('resize', ()=>{ if(innerWidth===ultimoAncho) return; ultimoAncho=innerWidth; clearTimeout(espera);
+  espera=setTimeout(()=>{ if(hoyVisible()) dibujarTodo(); if(ruta().v==='episodio') mostrarEpisodio(ruta().id); },150); });
 
 // salud
 const S=P.salud;
@@ -517,6 +561,128 @@ document.getElementById('salud').innerHTML = `
   <div class="solo-aprendiz">Cada dato tiene un contrato (rango posible y salto creíble). Si lo rompe, queda en cuarentena y no entra al cálculo hasta que alguien lo revise.</div>`;
 document.getElementById('pie').innerHTML = `Datos: BCB, INE, FMI, Banco Mundial, JP Morgan (vía prensa). Dólar paralelo: <a href="https://paralelo.bo" target="_blank" rel="noopener">paralelo.bo (https://paralelo.bo)</a>, datos bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC-BY 4.0</a>. Cada cifra enlaza a su fuente desde su tarjeta.
   Este tablero es una herramienta de análisis, no una recomendación financiera.`;
+
+// ---------- Secciones de la aplicación (sesión 17): enrutador, episodios y lo que viene ----------
+// Diseño según docs/diseno-presentacion.md: título-conclusión en cada tarjeta, "En 1 minuto" arriba,
+// el suceso destacado sobre el gráfico y la tabla de datos debajo.
+const ESTL2 = {calma:['good','calma'], vigilancia:['warning','vigilancia'], alerta:['critical','alerta']};
+const TITULOS = Object.fromEntries(P.tarjetas.map(t=>[t.id, t]));
+const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
+const A = P.historia_anual || [];
+const EPIS = A.filter(r=>r.episodio);
+
+function miniatura(r){
+  // miniatura 16:9 generada: barras del índice anual 1980-2025, con el año del episodio en su color
+  const W=320, H=180, ml=10, mr=10, mt=46, mb=14, n=A.length, paso=(W-ml-mr)/n, bw=Math.max(1.5,paso-1.2);
+  const Y = v => mt+(1-v/100)*(H-mt-mb);
+  const barras = A.map((x,i)=>{ const yo = x.anio===r.anio, h = Math.max(1.5,(H-mb)-Y(x.indice));
+    return `<rect x="${(ml+i*paso).toFixed(1)}" y="${((H-mb)-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${yo?`var(--${ESTL2[x.estado][0]})`:'var(--line)'}"/>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Índice anual de 1980 a 2025 con ${r.anio} destacado">
+    <rect width="${W}" height="${H}" fill="var(--surface-2)"/>${barras}
+    <line x1="${ml}" x2="${W-mr}" y1="${Y(60)}" y2="${Y(60)}" stroke="var(--text-muted)" stroke-dasharray="3 3" stroke-width="1"/>
+    <text x="12" y="34" style="font-size:28px;font-weight:700;fill:var(--text-primary)">${r.anio}</text></svg>`;
+}
+// en la historia anual, el crecimiento es el OBSERVADO ese año (sustituto de la proyección; ver engine/historia.py)
+const TITULO_HISTORIA = {pib_proy: 'Crecimiento del PIB (observado ese año)'};
+const tituloEp = r => `${cap(r.episodio)}: el índice marcó ${nf(r.indice,0)} de 100`;
+function tarjeta(r){
+  const [k,l] = ESTL2[r.estado];
+  return `<a class="tarjeta" href="#/episodio/${r.anio}"><div class="miniatura">${miniatura(r)}<span class="duracion">${nf(r.indice,0)}/100</span></div>
+    <h3>${tituloEp(r)}</h3><div class="meta">${r.anio} · ${icono(k)} ${l} · votaron ${r.votan} de ${r.de}</div></a>`;
+}
+
+let filtroEstado = 'todos';
+function mostrarEpisodios(){
+  const est = ['todos','alerta','vigilancia','calma'];
+  const f = document.getElementById('filtros-episodios');
+  f.innerHTML = est.map(e=>`<button type="button" class="chip" data-f="${e}" aria-pressed="${e===filtroEstado}">${e==='todos'?'Todos':cap(e)}</button>`).join('');
+  f.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ filtroEstado=b.dataset.f; mostrarEpisodios(); }));
+  const lista = EPIS.filter(r=>filtroEstado==='todos' || r.estado===filtroEstado).slice().reverse();
+  document.getElementById('grilla-episodios').innerHTML = lista.map(tarjeta).join('') || '<div class="sub">Ningún episodio con ese estado.</div>';
+}
+
+function mostrarEpisodio(anio){
+  const el = document.getElementById('episodio'), r = A.find(x=>String(x.anio)===String(anio));
+  if (!r) { el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div><p>No hay datos para ese año.</p>`; return; }
+  const [k,l] = ESTL2[r.estado];
+  const filas = Object.entries(r.valores||{}).map(([id,v])=>{
+    const t = TITULOS[id], s = (r.senales||{})[id], fuente = (r.fuentes||{})[id] || '';
+    const sem = s==null ? ['none','sin voto'] : s===0 ? ['good','verde'] : s===0.5 ? ['warning','amarillo'] : ['critical','rojo'];
+    const titulo = TITULO_HISTORIA[id] || (t ? t.titulo : id);
+    return `<tr><td>${titulo}<div class="nota" style="margin:2px 0 0">${fuente}</div></td><td class="n">${nf(v, Math.abs(v)>=100?0:1)} ${t?t.unidad:''}</td><td>${icono(sem[0])} ${sem[1]}</td></tr>`;
+  }).join('');
+  const rel = EPIS.filter(x=>x.anio!==r.anio).sort((a,b)=>Math.abs(a.anio-r.anio)-Math.abs(b.anio-r.anio)).slice(0,4);
+  el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div>
+   <div class="detalle"><div>
+    <h2 class="titulo-vista">${tituloEp(r)}</h2>
+    <div class="sub">${r.anio} · ${icono(k)} ${l}</div>
+    <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> ${r.anio}: ${r.episodio}. Con datos oficiales (FMI, BCB, Banco Mundial),
+      el índice de riesgo de ese año marcó <b>${nf(r.indice,1)} de 100</b>, en <b>${l}</b>. Votaron ${r.votan} de ${r.de} indicadores.</div>
+    <div class="card chart" id="ep-grafico" style="margin-top:14px"></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Qué marcaba cada indicador en ${r.anio}</h3>
+      <table><thead><tr><th>Indicador</th><th>Valor</th><th>Señal</th></tr></thead><tbody>${filas}</tbody></table>
+      <div class="nota">Valores anuales de la prueba histórica (FMI WEO, BCB, Banco Mundial). Ver <a href="metodologia.html">Cómo se calcula</a>.</div></div>
+    <div class="pronto" style="margin-top:14px">Este episodio tendrá su página completa con el catálogo (sesiones 19 y 21): contexto, qué pasó,
+      causas, consecuencias, qué arrastramos hasta hoy, fuentes, "prediga antes de ver" y preguntas para recordar.</div>
+   </div>
+   <aside class="relacionados" aria-label="Episodios cercanos"><div class="sub">Episodios cercanos</div>${rel.map(tarjeta).join('')}</aside></div>`;
+  // gráfico: índice anual ±10 años, el episodio destacado y su valor escrito sobre la barra
+  const g = document.getElementById('ep-grafico');
+  const tramo = A.filter(x=>Math.abs(x.anio-r.anio)<=10);
+  const W = anchoUtil(g), H = 200, ml = 32, mr = 10, mt = 18, mb = 26, paso = (W-ml-mr)/tramo.length, bw = Math.max(3,Math.min(26,paso-4));
+  const X = i => ml+paso*i+paso/2, Y = v => mt+(1-v/100)*(H-mt-mb);
+  const barras = tramo.map((x,i)=>{ const v = Math.max(x.indice,1.5), yo = x.anio===r.anio;
+    return `<rect x="${X(i)-bw/2}" y="${Y(v)}" width="${bw}" height="${Y(0)-Y(v)}" rx="2" fill="var(--${ESTL2[x.estado][0]})" opacity="${yo?1:0.4}"/>`
+      + `<text x="${X(i)}" y="${H-8}" text-anchor="middle" style="font-size:10px;fill:var(--text-muted);font-weight:${yo?700:400}">${(x.anio%2===0||yo)?x.anio:''}</text>`; }).join('');
+  const ir = tramo.findIndex(x=>x.anio===r.anio);
+  g.innerHTML = `<h3 style="margin:0 0 4px;font-size:15px">${r.anio} frente a la década anterior y la siguiente</h3>
+    <div class="sub">Índice anual de 0 a 100. La barra intensa es ${r.anio}.</div>
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Índice anual alrededor de ${r.anio}">
+      <g class="ref adentro"><line x1="${ml}" x2="${W-mr}" y1="${Y(60)}" y2="${Y(60)}"/><text x="${ml+4}" y="${Y(60)-4}">alerta desde 60</text>
+        <line x1="${ml}" x2="${W-mr}" y1="${Y(35)}" y2="${Y(35)}"/><text x="${ml+4}" y="${Y(35)-4}">vigilancia desde 35</text></g>
+      ${barras}
+      ${ir>=0 ? `<text x="${X(ir)}" y="${Y(r.indice)-6}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--text-primary)">${nf(r.indice,0)}</text>` : ''}
+    </svg>`;
+}
+
+// Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
+const PROXIMAS = {
+  linea: ['Línea de tiempo', 20, ['Bolivia de 1900 a hoy, con carriles: económico, político, social y mundo.',
+    'Eras de fondo (estaño, revolución de 1952, hiperinflación, gas, flotación) y las series largas detrás.', 'Zoom por década; un clic abre el episodio.']],
+  hilos: ['Lo que arrastramos', 22, ['Hilos que cruzan el siglo: dependencia de materias primas, déficit fiscal, escasez de dólares, informalidad, instituciones.',
+    'Cada hilo: su historia, cómo está hoy (enlazado al Pulso) y las condiciones que podrían empeorarlo o mejorarlo, sin predicciones.']],
+  mundo: ['Bolivia y el mundo', 23, ['Análisis de incidencia: cuánto pesan en Bolivia los Estados Unidos, China, Brasil, Argentina, Chile, Perú y cada materia prima (comercio y relación estadística desde 1980).',
+    'Precios de gas, petróleo, estaño, zinc, plata, oro y soya desde 1960.', 'Grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022) y su canal de transmisión hacia Bolivia.']],
+};
+function mostrarProxima(v){
+  const [titulo, sesion, puntos] = PROXIMAS[v];
+  document.getElementById('vista-'+v).innerHTML = `<h2 class="titulo-vista">${titulo}</h2>
+    <div class="pronto"><b>En construcción: llega en la sesión ${sesion}.</b><ul>${puntos.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <div class="sub" style="margin-top:10px">Mientras tanto: <a href="#/episodios">Episodios</a> · <a href="#/hoy">Hoy</a></div></div>`;
+}
+
+// Enrutador: #/hoy, #/episodios, #/episodio/1985, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
+const VISTAS = ['hoy','episodios','episodio','linea','hilos','mundo'];
+const NOMBRES = {hoy:'Pulso', episodios:'Episodios', episodio:'Episodio', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo'};
+function ruta(){ const [v,id] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id}; }
+let primeraVez = true;
+function navegar(){
+  const r = ruta();
+  document.querySelectorAll('.vista').forEach(s=>{ s.hidden = s.dataset.vista !== r.v; });
+  const activa = r.v==='episodio' ? 'episodios' : r.v;
+  document.querySelectorAll('.lateral a[data-vista]').forEach(a=>{
+    if (a.dataset.vista===activa) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if (r.v==='hoy') dibujarTodo();
+  if (r.v==='episodios') mostrarEpisodios();
+  if (r.v==='episodio') mostrarEpisodio(r.id);
+  if (PROXIMAS[r.v]) mostrarProxima(r.v);
+  document.title = NOMBRES[r.v] + ' · Economista Boliviano';
+  if (!primeraVez) { window.scrollTo(0,0); document.getElementById('principal').focus({preventScroll:true}); }
+  primeraVez = false;
+}
+addEventListener('hashchange', navegar);
+navegar();
+
 })();
 </script>
 </body>
