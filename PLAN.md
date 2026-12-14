@@ -191,6 +191,58 @@ La fase 1 dejó el sistema funcionando solo. La fase 2 cierra los huecos que que
 - Cada cambio se documenta y debe seguir pasando las pruebas históricas.
 - **Propuesta pendiente de la sesión 15:** M2/reservas y exportaciones avisan bien por sí solos, pero diluyen el índice en crisis de otro tipo. Se puede probar un **peso según su calidad** (proporcional a 1 / ruido-señal, como en Kaminsky-Lizondo-Reinhart), o que voten solo en el régimen flotante. Para no acomodar las reglas a los datos, la decisión debe tomarse con los **datos nuevos de dic-2026 a jun-2027**, que no se usaron para diseñar la propuesta.
 
+### Auditoría del 13-dic-2026
+
+Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
+- **Datos:** sanos. No hubo fuentes con error ni datos en cuarentena, y no venció ninguna serie del índice. El índice bajó de 47,8 a 43,5 y sigue en vigilancia.
+- **Rutinas:** comentaron todos los lunes en la bitácora.
+- **Revisión de propuestas:** los informes #9 y #10 pasaron la verificación. El aviso de "propuesta sin revisar" (#11) se abrió solo, como estaba diseñado.
+- **Problema encontrado y corregido:** GitHub atrasó las corridas programadas **hasta 17 horas**. El robot fechaba en UTC, así que los datos del lunes quedaban como martes y la rutina del informe del lunes no encontraba la ficha del día. Ahora el robot fecha con la **hora de Bolivia** y hace **tres intentos diarios** (07:17, 09:17 y 11:17); la primera corrida trabaja y las demás se saltan.
+- **Detalle menor:** la base monetaria vence, porque el BCB todavía no publicó el Programa Monetario de noviembre y la dirección de sus PDF cambió. No vota en el índice.
+
+### Fase 3: entender la economía boliviana en el tiempo y en el mundo
+
+**Idea:** convertir el Pulso en una **aplicación de aprendizaje**:
+- a la izquierda, una barra de navegación;
+- a la derecha, la ventana principal;
+- **línea de tiempo de Bolivia desde 1900**, en lo económico, lo político, lo social y lo externo;
+- **episodios** presentados como tarjetas estilo YouTube: título y miniatura; al abrir una, el contexto y gráficos sencillos;
+- **hilos** de "los problemas que arrastramos";
+- **Bolivia y el mundo** (Estados Unidos, China, Brasil, Argentina, Chile, Perú y las materias primas);
+- un **modo video**, para grabar explicaciones para un canal.
+
+**Lo que se buscó antes de diseñar (13-dic-2026):**
+- **No existe una plataforma interactiva de historia económica boliviana.** Hay textos y cronologías estáticas (BCB, IISEC-UCB, prensa). Es una oportunidad.
+- **Ideas para rescatar:**
+  - [TimelineJS](https://timeline.knightlab.com) (Knight Lab, código abierto): narrar por "diapositivas" con imagen y texto.
+  - Histography: cada evento es un punto en el tiempo.
+  - Our World in Data: cada gráfico con su fuente y su tabla.
+
+  Las líneas de tiempo y los gráficos se dibujan con el SVG propio del Pulso, para mantener el estilo, el modo oscuro y la accesibilidad.
+- **Datos de largo plazo:**
+  - [MOxLAD](https://ideas.repec.org/a/taf/rehdxx/v33y2018i3p209-224.html), la base de historia económica de América Latina de Montevideo y Oxford: Bolivia en el siglo XX (PIB, comercio, precios, población). Hay que confirmar su acceso y su licencia.
+  - [Maddison Project 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023): PIB por habitante de largo plazo, CC-BY 4.0.
+  - UDAPE (Dossier de estadísticas) y la serie histórica del INE.
+  - Lo que ya está en el sistema: Banco Mundial desde 1960, FMI desde 1980 y BCB.
+- **Mundo:**
+  - precios mensuales de materias primas del Banco Mundial (*Pink Sheet*) desde 1960: gas, petróleo, estaño, zinc, plata, oro y soya;
+  - FMI WEO y Banco Mundial para Estados Unidos, China, Brasil, Argentina, Chile y Perú;
+  - la tasa de la Reserva Federal (FRED).
+
+**Principios que siguen valiendo:** cada hecho lleva su fuente; cada cifra de un episodio se verifica contra las series; nada de predicciones (se muestran *condiciones* y *riesgos* con datos); la IA redacta borradores como *pull request* y una persona aprueba.
+
+| # | Sesión | Qué deja funcionando |
+|---|---|---|
+| 17 | La aplicación con barra lateral | Barra de navegación (Hoy, Línea de tiempo, Episodios, Bolivia y el mundo, Cómo se calcula, Archivo); el Pulso actual pasa a ser "Hoy"; direcciones que se pueden compartir (`#/episodio/...`); en el celular, barra inferior |
+| 18 | Datos de largo plazo (1900 → hoy) | Series históricas con fuente y contrato: PIB por habitante, inflación, exportaciones y su composición (plata → estaño → gas → minerales y soya), tipo de cambio, deuda y población |
+| 19 | Catálogo de episodios | Formato de cada episodio (qué pasó, causas, consecuencias, qué arrastramos, cifras clave verificadas y fuentes) y los primeros ~25 episodios de 1900 a 2026, revisados por una persona |
+| 20 | La línea de tiempo | 1900-2026 con carriles (económico, político, social, mundo), eras de fondo, series detrás y zoom por década; un clic abre el episodio |
+| 21 | Episodios estilo YouTube | Tarjetas con miniatura generada (mini gráfico, años y título), filtros por tema y década, y una vista de detalle con "en 1 minuto", un tablero de 3 o 4 gráficos alrededor del episodio, una cadena causa → efecto y episodios relacionados |
+| 22 | Los problemas que arrastramos | Hilos temáticos: dependencia de materias primas, déficit fiscal crónico, escasez de dólares y tipo de cambio, informalidad, institucionalidad. Cada uno con su historia, su estado hoy (enlazado al Pulso) y las condiciones que podrían empeorarlo o mejorarlo |
+| 23 | Bolivia y el mundo | Precios de materias primas desde 1960, socios (Estados Unidos, China, Brasil, Argentina, Chile y Perú) y los grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022), cada uno con su **canal de transmisión** hacia Bolivia |
+| 24 | Modo video | Presentación de un episodio o hilo en pantalla completa: diapositivas 16:9 (o 9:16), letra grande, avance con el teclado, gráficos exportables como imagen y un guion con las cifras verificadas |
+| 16 | Revisión de umbrales | Junio de 2027, sin cambios |
+
 ---
 
 ## 1. Fuentes que no fallan ✅
