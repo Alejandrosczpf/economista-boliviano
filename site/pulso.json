@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13",
+ "generado": "2026-12-14",
  "regimen": "flotante",
  "regimen_desde": "2026-06-29",
  "indice": 43.5,
@@ -182,11 +182,11 @@
    "que": "Cuánto subió (o bajó) el dólar oficial en los últimos ~30 días.",
    "lectura": "Con flotación, moverse es normal; más de 5 % en un mes indica presión.",
    "familia": "Un dólar que sube rápido encarece lo importado en pocas semanas.",
-   "valor": 1.71,
-   "fecha": "2026-12-13",
+   "valor": 1.79,
+   "fecha": "2026-12-14",
    "fuente": "BCB",
    "url": "https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php",
-   "nota": "de Bs 11,71 (11 nov 2026) a Bs 11,91",
+   "nota": "de Bs 11,70 (12 nov 2026) a Bs 11,91",
    "semaforo": "verde",
    "peso": 1.5,
    "puntos": 0.0,
@@ -883,6 +883,10 @@
    },
    {
     "fecha": "2026-12-13",
+    "valor": 11.91
+   },
+   {
+    "fecha": "2026-12-14",
     "valor": 11.91
    }
   ],
@@ -5608,15 +5612,15 @@
   ]
  },
  "salud": {
-  "fecha": "2026-12-13",
-  "datos_nuevos": 0,
+  "fecha": "2026-12-14",
+  "datos_nuevos": 1,
   "en_cuarentena": [],
   "fuentes_con_error": {},
   "frescura": [
    {
     "serie": "tco",
     "nombre": "Tipo de cambio oficial",
-    "ultimo": "2026-12-13",
+    "ultimo": "2026-12-14",
     "edad_dias": 0,
     "limite_dias": 5,
     "estado": "fresco"
@@ -5625,7 +5629,7 @@
     "serie": "paralelo",
     "nombre": "Dólar paralelo/digital (promedio compra-venta)",
     "ultimo": "2026-12-13",
-    "edad_dias": 0,
+    "edad_dias": 1,
     "limite_dias": 5,
     "estado": "fresco"
    },
@@ -5633,7 +5637,7 @@
     "serie": "rin",
     "nombre": "Reservas internacionales netas",
     "ultimo": "2026-11-30",
-    "edad_dias": 13,
+    "edad_dias": 14,
     "limite_dias": 70,
     "estado": "fresco"
    },
@@ -5641,7 +5645,7 @@
     "serie": "rin_brutas",
     "nombre": "Reservas internacionales brutas",
     "ultimo": "2026-11-30",
-    "edad_dias": 13,
+    "edad_dias": 14,
     "limite_dias": 70,
     "estado": "fresco"
    },
@@ -5649,7 +5653,7 @@
     "serie": "rin_divisas",
     "nombre": "Reservas en divisas (parte líquida de las brutas)",
     "ultimo": "2026-11-30",
-    "edad_dias": 13,
+    "edad_dias": 14,
     "limite_dias": 70,
     "estado": "fresco"
    },
@@ -5657,7 +5661,7 @@
     "serie": "inflacion_12m",
     "nombre": "Inflación a 12 meses",
     "ultimo": "2026-11-30",
-    "edad_dias": 13,
+    "edad_dias": 14,
     "limite_dias": 45,
     "estado": "fresco"
    },
@@ -5665,7 +5669,7 @@
     "serie": "inflacion_mensual",
     "nombre": "Inflación del mes",
     "ultimo": "2026-11-30",
-    "edad_dias": 13,
+    "edad_dias": 14,
     "limite_dias": 45,
     "estado": "fresco"
    },
@@ -5673,7 +5677,7 @@
     "serie": "embi",
     "nombre": "Riesgo país (EMBI)",
     "ultimo": "2026-11-02",
-    "edad_dias": 41,
+    "edad_dias": 42,
     "limite_dias": 90,
     "estado": "fresco"
    },
@@ -5681,7 +5685,7 @@
     "serie": "pib_proy_fmi",
     "nombre": "Proyección PIB del año (FMI)",
     "ultimo": "2026-10-13",
-    "edad_dias": 61,
+    "edad_dias": 62,
     "limite_dias": 200,
     "estado": "fresco"
    },
@@ -5689,7 +5693,7 @@
     "serie": "pib_proy_bcb",
     "nombre": "Proyección PIB del año (BCB)",
     "ultimo": "2026-10-08",
-    "edad_dias": 66,
+    "edad_dias": 67,
     "limite_dias": 120,
     "estado": "fresco"
    },
@@ -5697,7 +5701,7 @@
     "serie": "pib_proy_bm",
     "nombre": "Proyección PIB del año (Banco Mundial)",
     "ultimo": "2026-10-07",
-    "edad_dias": 67,
+    "edad_dias": 68,
     "limite_dias": 200,
     "estado": "fresco"
    },
@@ -5705,7 +5709,7 @@
     "serie": "deficit_fiscal",
     "nombre": "Déficit fiscal",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 400,
     "estado": "fresco"
    },
@@ -5713,7 +5717,7 @@
     "serie": "base_monetaria_var_acum",
     "nombre": "Variación acumulada de la base monetaria en el año",
     "ultimo": "2026-10-31",
-    "edad_dias": 43,
+    "edad_dias": 44,
     "limite_dias": 45,
     "estado": "fresco"
    },
@@ -5721,7 +5725,7 @@
     "serie": "wb_inflacion",
     "nombre": "Inflación anual (Banco Mundial)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5729,7 +5733,7 @@
     "serie": "wb_pib_crec",
     "nombre": "Crecimiento PIB real (Banco Mundial)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5737,7 +5741,7 @@
     "serie": "wb_reservas",
     "nombre": "Reservas totales con oro (Banco Mundial)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5745,7 +5749,7 @@
     "serie": "wb_exportaciones",
     "nombre": "Exportaciones de bienes y servicios (Banco Mundial)",
     "ultimo": "2024-12-31",
-    "edad_dias": 712,
+    "edad_dias": 713,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5753,7 +5757,7 @@
     "serie": "wb_dinero_amplio_pib",
     "nombre": "Dinero en sentido amplio (% del PIB)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5761,7 +5765,7 @@
     "serie": "fmi_weo_pib",
     "nombre": "Crecimiento PIB real (FMI DataMapper)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5769,7 +5773,7 @@
     "serie": "fmi_weo_inflacion",
     "nombre": "Inflación promedio (FMI DataMapper)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5777,7 +5781,7 @@
     "serie": "fmi_weo_inflacion_fin",
     "nombre": "Inflación a fin de año (FMI WEO)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5785,7 +5789,7 @@
     "serie": "fmi_weo_balance",
     "nombre": "Balance fiscal del gobierno general (FMI WEO)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5793,7 +5797,7 @@
     "serie": "wb_credito_privado_pib",
     "nombre": "Crédito al sector privado (% del PIB, Banco Mundial)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5801,7 +5805,7 @@
     "serie": "wb_m2_bs",
     "nombre": "Dinero en sentido amplio M2 (bolivianos corrientes, Banco Mundial)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5809,7 +5813,7 @@
     "serie": "wb_tc_oficial",
     "nombre": "Tipo de cambio oficial, promedio anual (Banco Mundial)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    },
@@ -5817,7 +5821,7 @@
     "serie": "fmi_weo_cuenta_corriente",
     "nombre": "Saldo de la cuenta corriente (% del PIB, FMI WEO)",
     "ultimo": "2025-12-31",
-    "edad_dias": 347,
+    "edad_dias": 348,
     "limite_dias": 800,
     "estado": "fresco"
    }
@@ -7336,6 +7340,15 @@
     "de": 9,
     "origen": "en vivo",
     "suficiente": true
+   },
+   {
+    "fecha": "2026-12-14",
+    "valor": 43.5,
+    "estado": "vigilancia",
+    "votan": 9,
+    "de": 9,
+    "origen": "en vivo",
+    "suficiente": true
    }
   ],
   "cambios": [
@@ -7362,32 +7375,26 @@
  },
  "estado_sin_histeresis": "vigilancia",
  "semana": {
-  "desde": "2026-12-06",
-  "hasta": "2026-12-13",
-  "indice_antes": 47.8,
+  "desde": "2026-12-07",
+  "hasta": "2026-12-14",
+  "indice_antes": 43.5,
   "indice_hoy": 43.5,
   "estado_antes": "vigilancia",
   "estado_hoy": "vigilancia",
-  "cambios": [
-   {
-    "id": "inflacion_mensual",
-    "antes": 1.0,
-    "despues": 0.5
-   }
-  ]
+  "cambios": []
  },
  "a_un_paso": [
   {
    "id": "depreciacion_30d",
    "titulo": "Dólar oficial: cambio en un mes",
    "unidad": "%",
-   "valor": 1.71,
+   "valor": 1.79,
    "senal": "verde",
    "direccion": "peor",
    "pasaria_a": "amarillo",
    "umbral": 2,
-   "distancia": 0.29,
-   "cercania": 0.1,
+   "distancia": 0.21,
+   "cercania": 0.07,
    "cerca": true,
    "indice_si_cambia": 50.0,
    "cambio_indice": 6.5,
@@ -8885,8 +8892,8 @@
  "resumen": [
   "El índice de riesgo está en 44 de 100, en vigilancia: hay señales de tensión que conviene seguir de cerca, aunque no las de una crisis inminente.",
   "Lo que más preocupa: el déficit del Estado (11,0 % del PIB); la parte de las reservas en divisas listas para usar (21,0 % del total); el crecimiento esperado de la economía (-3,1 %). También en amarillo: la inflación anual (7,8 %); la inflación del último mes (1,1 %).",
-  "Lo que ayuda: las reservas netas del BCB, que cambiaron 46,9 % en un año; la diferencia entre el dólar paralelo y el oficial (0,2 %); el dólar oficial, que cambió 1,7 % en un mes.",
-  "En la última semana el índice bajó 4,3 puntos."
+  "Lo que ayuda: las reservas netas del BCB, que cambiaron 46,9 % en un año; la diferencia entre el dólar paralelo y el oficial (0,2 %); el dólar oficial, que cambió 1,8 % en un mes.",
+  "En la última semana el índice no cambió."
  ],
  "informe": null
 }
