@@ -5,7 +5,12 @@ on:
     branches: [main]
     paths: ["informes/**"]
   schedule:
-    - cron: "17 13 * * 1-5"   # lunes a viernes, 09:17 hora de Bolivia (tras la cotización del BCB)
+    # Lunes a viernes, tres intentos: 07:17, 09:17 y 11:17 hora de Bolivia. GitHub atrasa las corridas
+    # programadas (se vieron atrasos de hasta 17 horas): la primera que corre hace el trabajo y las demás
+    # se saltan si ese día de Bolivia ya tiene datos.
+    - cron: "17 11 * * 1-5"
+    - cron: "17 13 * * 1-5"
+    - cron: "17 15 * * 1-5"
   workflow_dispatch:           # botón "Run workflow" para correrlo a mano
     inputs:
       simular_falla:
@@ -27,10 +32,26 @@ jobs:
   recolectar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      ya: ${{ steps.hoy.outputs.ya }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 30
+
+      - name: ¿Este día de Bolivia ya tiene datos? (solo para las corridas programadas)
+        id: hoy
+        run: |
+          HOY=$(TZ=America/La_Paz date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && git log -30 --format=%s | grep -qx "Datos $HOY"; then
+            echo "Ya hay datos del $HOY: esta corrida programada se salta."
+            echo "ya=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ya=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-python@v7
+        if: steps.hoy.outputs.ya != 'true'
         with:
           python-version: "3.12"
 
@@ -41,27 +62,32 @@ jobs:
           exit 1
 
       - name: Pruebas (si fallan, no se publica nada)
+        if: steps.hoy.outputs.ya != 'true'
         run: |
           pip install pytest pillow   # pillow: solo para la imagen de vista previa (og.png)
           python -m pytest -q
 
       - name: Recolectar, validar y calcular
+        if: steps.hoy.outputs.ya != 'true'
         run: python run.py
 
       - name: Guardar datos nuevos en el repositorio (cada commit es una "vintage")
+        if: steps.hoy.outputs.ya != 'true'
         run: |
           git config user.name "economista-bot"
           git config user.email "economista-bot@users.noreply.github.com"
           git add data/ site/pulso.json reports/salud.md reports/historia.md reports/candidatos.md
-          git diff --cached --quiet || git commit -m "Datos $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Datos $(TZ=America/La_Paz date +%F)"
           git pull --rebase --autostash -q   # por si alguien subió cambios mientras corría el robot
           git push
 
       - uses: actions/upload-pages-artifact@v5
+        if: steps.hoy.outputs.ya != 'true'
         with:
           path: site
 
       - name: Avisos (abrir, actualizar o cerrar issues)
+        if: steps.hoy.outputs.ya != 'true'
         continue-on-error: true    # un problema con los issues no debe impedir publicar el Pulso
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -77,15 +103,16 @@ jobs:
           gh label create robot --color 5319e7 --description "Avisos automáticos del robot recolector" --force
           n=$(gh issue list --label robot --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
           if [ -n "$n" ]; then
-            gh issue comment "$n" --body "Volvió a fallar el $(date -u +%F): $url"
+            gh issue comment "$n" --body "Volvió a fallar el $(TZ=America/La_Paz date +%F): $url"
           else
-            gh issue create --label robot --title "$titulo" --body "La corrida del $(date -u +%F) no terminó: no se publicaron datos nuevos. Detalle: $url
+            gh issue create --label robot --title "$titulo" --body "La corrida del $(TZ=America/La_Paz date +%F) no terminó: no se publicaron datos nuevos. Detalle: $url
 
           Este issue no se cierra solo: ciérrelo cuando la corrida vuelva a salir en verde."
           fi
 
   publicar:
     needs: recolectar
+    if: needs.recolectar.outputs.ya != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

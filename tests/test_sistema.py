@@ -429,3 +429,10 @@ def test_un_indicador_caido_no_borra_los_demas():
 
 def test_verificador_ignora_anios():
     assert numeros("En 2026, como en 1985") == []
+
+
+def test_la_fecha_del_dia_es_la_de_bolivia():
+    # auditoría del 13-dic-2026: GitHub atrasó corridas hasta 17 horas y los datos del lunes quedaban fechados martes
+    from datetime import datetime, timedelta, timezone
+    from run import hoy_bolivia
+    assert hoy_bolivia() == (datetime.now(timezone.utc) - timedelta(hours=4)).date()

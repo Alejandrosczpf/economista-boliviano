@@ -9,12 +9,19 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from collectors.fuentes import RECOLECTORES, FallaParcial
 from engine import candidatos, cercania, compartir, hechos, historia, memoria, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
+
+BOLIVIA = timezone(timedelta(hours=-4))
+
+
+def hoy_bolivia() -> date:
+    return datetime.now(BOLIVIA).date()
+
 
 RED = ["bcb_tco", "paralelo", "ine_ipc", "bcb_rin", "banco_mundial", "fmi"]
 
@@ -22,7 +29,9 @@ RED = ["bcb_tco", "paralelo", "ine_ipc", "bcb_rin", "banco_mundial", "fmi"]
 def main(argv=None) -> dict:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sin-red", action="store_true")
-    ap.add_argument("--hoy", type=date.fromisoformat, default=date.today())
+    # La fecha del día es la de BOLIVIA (UTC−4, sin horario de verano), no la del servidor: GitHub atrasa las
+    # corridas programadas hasta muchas horas, y una corrida del lunes a las 20:00 de Bolivia ya es martes en UTC.
+    ap.add_argument("--hoy", type=date.fromisoformat, default=hoy_bolivia())
     a = ap.parse_args(argv)
 
     contratos = store.cargar_contratos()
