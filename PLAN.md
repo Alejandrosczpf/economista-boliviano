@@ -229,6 +229,13 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
   - FMI WEO y Banco Mundial para Estados Unidos, China, Brasil, Argentina, Chile y Perú;
   - la tasa de la Reserva Federal (FRED).
 
+**Aclaraciones del usuario (13-dic-2026):**
+- "Estilo YouTube" se refiere a **la organización de la pantalla**: barra a la izquierda y grilla de tarjetas con miniatura en la ventana principal; un clic abre el suceso con sus gráficos. **No se generan videos** (costo altísimo).
+- El "modo video" queda como una presentación **vertical 9:16** que el usuario graba con su pantalla. Es opcional y va al final.
+- Se hace **todo**, Bolivia y el mundo.
+- La forma de presentar se basa en **estudios**: ver [docs/diseno-presentacion.md](docs/diseno-presentacion.md). Títulos-conclusión, anotaciones, pasos al ritmo del lector, "prediga antes de ver", guiado y luego libre, y preguntas para recordar.
+- Los países y factores del mundo se eligen **con datos**: participación en el comercio de Bolivia y relación estadística (correlaciones y regresiones simples, 1980-2025) con el crecimiento y las exportaciones bolivianas. Entra lo que pese, documentado.
+
 **Principios que siguen valiendo:** cada hecho lleva su fuente; cada cifra de un episodio se verifica contra las series; nada de predicciones (se muestran *condiciones* y *riesgos* con datos); la IA redacta borradores como *pull request* y una persona aprueba.
 
 | # | Sesión | Qué deja funcionando |
@@ -239,8 +246,8 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 | 20 | La línea de tiempo | 1900-2026 con carriles (económico, político, social, mundo), eras de fondo, series detrás y zoom por década; un clic abre el episodio |
 | 21 | Episodios estilo YouTube | Tarjetas con miniatura generada (mini gráfico, años y título), filtros por tema y década, y una vista de detalle con "en 1 minuto", un tablero de 3 o 4 gráficos alrededor del episodio, una cadena causa → efecto y episodios relacionados |
 | 22 | Los problemas que arrastramos | Hilos temáticos: dependencia de materias primas, déficit fiscal crónico, escasez de dólares y tipo de cambio, informalidad, institucionalidad. Cada uno con su historia, su estado hoy (enlazado al Pulso) y las condiciones que podrían empeorarlo o mejorarlo |
-| 23 | Bolivia y el mundo | Precios de materias primas desde 1960, socios (Estados Unidos, China, Brasil, Argentina, Chile y Perú) y los grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022), cada uno con su **canal de transmisión** hacia Bolivia |
-| 24 | Modo video | Presentación de un episodio o hilo en pantalla completa: diapositivas 16:9 (o 9:16), letra grande, avance con el teclado, gráficos exportables como imagen y un guion con las cifras verificadas |
+| 23 | Bolivia y el mundo | **Análisis de incidencia**: participación de cada socio en el comercio y relación de su crecimiento y de cada materia prima con la economía boliviana desde 1980; se incluye lo que pese. Precios de materias primas desde 1960, socios elegidos con ese análisis y grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022), cada uno con su **canal de transmisión** hacia Bolivia |
+| 24 | Modo vertical (9:16) | La misma presentación de un episodio o hilo en formato vertical, con letra grande y avance con el teclado, para que el usuario la grabe con su pantalla. No se generan videos |
 | 16 | Revisión de umbrales | Junio de 2027, sin cambios |
 
 ---
