@@ -12,7 +12,7 @@ import os
 from datetime import date, datetime, timedelta, timezone
 
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, hechos, historia, largo_plazo, memoria, paginas
+from engine import candidatos, cercania, compartir, episodios, hechos, historia, largo_plazo, memoria, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -111,6 +111,9 @@ def main(argv=None) -> dict:
     # Series de largo plazo (desde 1900), empalmadas con las del Banco Mundial: para la línea de tiempo
     largo = largo_plazo.exportar(series)
     largo_plazo.guardar(largo)
+    # Catálogo de episodios: solo los que pasan la revisión (los borradores van marcados como tales)
+    revision = episodios.revisar(recientes=series)
+    episodios.guardar([ep for ep in episodios.cargar() if not revision.get(ep.get("id"))])
     paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo)
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)

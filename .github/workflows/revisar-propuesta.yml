@@ -1,9 +1,10 @@
-name: Revisar propuesta de datos manuales o informe
+name: Revisar propuesta de datos manuales, informe o episodios
 
 # Cada pull request que toca los datos manuales, sus aprobaciones o un informe semanal se revisa solo:
 # - pruebas del sistema;
 # - datos manuales: fila por fila (fuente, enlace, fecha, contrato de la serie);
 # - informes: cada cifra contra la ficha de hechos de su fecha (engine/verificador.py);
+# - episodios: formato, fuentes con enlace y cada cifra contra su serie (engine/episodios.py);
 # - nadie fuera del robot puede tocar las fichas de hechos (data/hechos/).
 # El resultado queda como comentario en el pull request. Una persona aprueba después de leerlo.
 on:
@@ -12,6 +13,7 @@ on:
       - "data/manual/**"
       - "informes/**"
       - "data/hechos/**"
+      - "data/episodios/**"
 
 permissions:
   contents: read
@@ -67,7 +69,17 @@ jobs:
             echo "Además de las cifras, una persona debe leer el texto: el verificador no juzga el tono ni las conclusiones." >> "$informe"
           fi
 
-          [ -s "$informe" ] || echo "No hay datos manuales ni informes que revisar." > "$informe"
+          if echo "$cambiados" | grep -q '^data/episodios/'; then
+            echo "### Revisión del catálogo de episodios" >> "$informe"
+            echo '```' >> "$informe"
+            python -m engine.episodios >> "$informe" 2>&1 || codigo=1
+            echo '```' >> "$informe"
+            echo "El revisor automático comprueba el formato, que cada fuente tenga enlace y que cada cifra coincida con su serie." >> "$informe"
+            echo "Una persona debe leer cada episodio y, si está de acuerdo, cambiar \"estado\" a \"revisado\"." >> "$informe"
+            echo >> "$informe"
+          fi
+
+          [ -s "$informe" ] || echo "No hay datos manuales, informes ni episodios que revisar." > "$informe"
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
 
       - name: Comentar el resultado en el pull request
