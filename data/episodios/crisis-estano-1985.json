@@ -1,0 +1,108 @@
+{
+ "id": "crisis-estano-1985",
+ "anio_inicio": 1985,
+ "anio_fin": 1987,
+ "titulo": "Tras el colapso del estaño en 1985, COMIBOL pasó de unos 30.000 a 7.000 trabajadores",
+ "en_1_minuto": "El 24 de octubre de 1985 el Consejo Internacional del Estaño, que sostenía el precio comprando el metal, anunció que no podía pagar sus deudas y el mercado colapsó. En Bolivia producir estaño costaba más de lo que se pagaba por él. COMIBOL pasó de unos 30.000 trabajadores en 1985 a cerca de 7.000 en 1987. Miles de mineros 'relocalizados' migraron a El Alto, las ciudades y el Chapare, y el movimiento minero, protagonista de la política desde 1952, perdió fuerza.",
+ "carriles": [
+  "economico",
+  "social",
+  "mundo",
+  "politico"
+ ],
+ "que_paso": "El Consejo Internacional del Estaño reunía a países productores y consumidores e intervenía en el mercado para sostener el precio. El 24 de octubre de 1985 anunció que no podía pagar sus deudas con bancos y corredores (casi 900 millones de libras esterlinas) y el mercado se derrumbó. Según un artículo de Nueva Sociedad de 1986, a fines de 1985 la libra fina de estaño se pagaba entre 3,5 y 5,5 dólares, mientras producirla en las minas bolivianas costaba entre 9 y 16. Según Cajías (2010), COMIBOL anunció un déficit de 46 millones de dólares.\n\nEl DS 21060 ya preveía un 'beneficio de relocalización' (un pago por despido). Entre septiembre de 1985 y agosto de 1986 unos 8.000 mineros dejaron las minas. En agosto de 1986 la 'Marcha por la Vida', de Oruro a La Paz, llegó a reunir unas 10.000 personas y fue cercada por el ejército en Calamarca. Entre septiembre de 1986 y mayo de 1987 se cerraron las minas de COMIBOL para evaluarlas y algunas no reabrieron. Los ex mineros formaron cooperativas o migraron a El Alto, Cochabamba, Santa Cruz y el Chapare, adonde llegaron unos 2.000, muchos para cultivar coca.",
+ "causas": [
+  "Exceso de oferta mundial: China, Brasil y otros producían estaño más barato",
+  "Menor demanda: plásticos y otros sustitutos",
+  "Quiebra del Consejo Internacional del Estaño, que sostenía el precio",
+  "Vetas agotadas y costos altos en las minas de COMIBOL"
+ ],
+ "consecuencias": [
+  "COMIBOL redujo su personal de unos 30.000 a cerca de 7.000 trabajadores (1985-1987)",
+  "La producción de estaño cayó a la mitad entre 1985 y 1987",
+  "Migración de mineros a El Alto, las ciudades del eje y el Chapare",
+  "Debilitamiento de la Federación de Mineros (FSTMB) y del sindicalismo minero",
+  "Fin de la era del estaño: el gas, que ya superaba a los minerales desde 1982, quedó como principal exportación"
+ ],
+ "hilos": [
+  "materias_primas",
+  "territorio",
+  "informalidad",
+  "fiscal",
+  "desigualdad"
+ ],
+ "cifras": [
+  {
+   "texto": "Producción de estaño en 1985",
+   "valor": 16.136,
+   "unidad": "miles de toneladas",
+   "anio": 1985,
+   "serie": "clio_estano"
+  },
+  {
+   "texto": "Producción de estaño en 1987, la mitad que en 1985",
+   "valor": 8.128,
+   "unidad": "miles de toneladas",
+   "anio": 1987,
+   "serie": "clio_estano"
+  },
+  {
+   "texto": "Peso de los minerales en lo exportado en 1986 (35,31 % en 1984)",
+   "valor": 20.45,
+   "unidad": "% de las exportaciones de bienes",
+   "anio": 1986,
+   "serie": "atlas_part_minerales"
+  },
+  {
+   "texto": "Trabajadores de COMIBOL en 1987 (unos 30.000 en 1985)",
+   "valor": 7000,
+   "unidad": "trabajadores",
+   "anio": 1987,
+   "fuente": "Morales y Sachs (1987), IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "texto": "Mineros que dejaron las minas entre septiembre de 1985 y agosto de 1986 (primera ola de relocalización)",
+   "valor": 8000,
+   "unidad": "trabajadores",
+   "anio": 1986,
+   "fuente": "Cajías de la Vega (2010), Si Somos Americanos",
+   "url": "https://www.redalyc.org/pdf/3379/337930338003.pdf"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Prest, M. (1986). The Collapse of the International Tin Agreement. IDS Bulletin 17(4): 1-8 (24 de octubre de 1985; deudas de casi 900 millones de libras esterlinas).",
+   "url": "https://www.ids.ac.uk/publications/the-collapse-of-the-international-tin-agreement"
+  },
+  {
+   "cita": "Córdova Claure, T. (1986). Bolivia: la maldición del estaño. Nueva Sociedad 81, pp. 4-7 (precio y costos del estaño a fines de 1985, competencia de China y Brasil).",
+   "url": "https://storage.googleapis.com/nuso-webapp-production-files/media/articles/downloads/1344_1.pdf"
+  },
+  {
+   "cita": "Cajías de la Vega, M. (2010). Crisis, diáspora y reconstitución de la memoria histórica de los mineros bolivianos: 1986-2003. Si Somos Americanos X(2): 61-96 (déficit de COMIBOL, relocalización, Marcha por la Vida, migración al Chapare).",
+   "url": "https://www.redalyc.org/pdf/3379/337930338003.pdf"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. IISEC-UCB (empleo de COMIBOL de 30.000 en 1985 a 7.000 en 1987).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "Biblioteca del Congreso de EE.UU., Bolivia: A Country Study (minería: cierre de minas de COMIBOL de septiembre de 1986 a mayo de 1987).",
+   "url": "https://countrystudies.us/bolivia/62.htm"
+  }
+ ],
+ "series": [
+  "clio_estano",
+  "atlas_part_minerales",
+  "atlas_part_gas"
+ ],
+ "relacionados": [
+  "decreto-21060",
+  "revolucion-1952",
+  "gran-depresion-1929",
+  "hiperinflacion-1985"
+ ],
+ "pregunta": "¿Qué cree que pasó con la producción de estaño de Bolivia entre 1985 y 1987, después del colapso del precio?",
+ "estado": "borrador"
+}

@@ -1,0 +1,104 @@
+{
+ "id": "pandemia-2020",
+ "anio_inicio": 2020,
+ "anio_fin": 2021,
+ "titulo": "La pandemia hizo caer el PIB más de 8 % en 2020 y el déficit fiscal llegó a 11 %",
+ "en_1_minuto": "En 2020 llegó el COVID-19 y el gobierno transitorio dictó una cuarentena rígida, que pesó sobre todo entre abril y junio. Cayó la actividad y el desempleo urbano llegó a 10,8 % en el tercer trimestre. El PIB cayó 8,7 % según la cifra que informó el INE, y 12,7 % según las series que hoy publican el Banco Mundial y el FMI. El Estado pagó bonos y pidió un crédito de emergencia al FMI; su déficit llegó a 11 % del PIB. En 2021 la economía rebotó, pero las reservas siguieron bajando.",
+ "carriles": [
+  "economico",
+  "social",
+  "politico",
+  "mundo"
+ ],
+ "que_paso": "Durante la cuarentena rígida del segundo trimestre de 2020 hubo, según UDAPE, 515.000 personas ocupadas menos que en el primer trimestre, y el desempleo urbano subió de 5,8 % a comienzos del año a 10,8 % en el tercer trimestre. A la vez cayeron los precios de la energía y, según el FMI, también la entrada de capitales.\n\nEl gobierno de Jeanine Áñez amplió el gasto social con bonos y en abril obtuvo del FMI unos 327 millones de dólares de financiamiento rápido. El gobierno de Luis Arce, que asumió tras las elecciones de octubre, pagó desde diciembre el Bono contra el Hambre de Bs 1.000 a más de 4 millones de personas y devolvió el crédito del FMI en febrero de 2021: el BCB dijo que imponía condiciones y era oneroso, algo que el exdirector del BCB José Gabriel Espinoza negó. El déficit fiscal llegó a 11 % del PIB según el FMI. Sobre el tamaño de la caída hay dos cifras: el INE informó −8,7 % (dato preliminar citado por UDAPE en 2022); el Banco Mundial y el FMI registran hoy −12,7 %. Nuestras fuentes no explican la diferencia.",
+ "causas": [
+  "Pandemia de COVID-19 y cuarentena rígida en 2020",
+  "Caída de los precios de la energía y de la demanda mundial",
+  "Economía que ya venía frenándose y con déficits desde 2014"
+ ],
+ "consecuencias": [
+  "La mayor caída del PIB desde al menos 1961 (serie del Banco Mundial) y fuerte pérdida de empleos",
+  "Déficit fiscal de alrededor de 11 % del PIB",
+  "Bonos masivos, como el Bono contra el Hambre (más de 4 millones de personas)",
+  "Rebote del PIB en 2021, con reservas que siguieron cayendo",
+  "Devolución del crédito del FMI y debate sobre sus condiciones"
+ ],
+ "hilos": [
+  "fiscal",
+  "informalidad",
+  "deuda",
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Crecimiento del PIB en 2020 (serie actual del Banco Mundial; el INE informó −8,7 %)",
+   "valor": -12.7194690092717,
+   "unidad": "% real",
+   "anio": 2020,
+   "serie": "wb_pib_crec"
+  },
+  {
+   "texto": "Crecimiento del PIB en 2021 (rebote)",
+   "valor": 10.0290488827886,
+   "unidad": "% real",
+   "anio": 2021,
+   "serie": "wb_pib_crec"
+  },
+  {
+   "texto": "Saldo fiscal del Gobierno general en 2020",
+   "valor": -10.999071,
+   "unidad": "% del PIB",
+   "anio": 2020,
+   "serie": "fmi_weo_balance"
+  },
+  {
+   "texto": "Desempleo urbano en el tercer trimestre de 2020",
+   "valor": 10.8,
+   "unidad": "% de la población activa",
+   "anio": 2020,
+   "fuente": "UDAPE, 'El empleo en Bolivia durante los años 2019, 2020 y 2021' (2022), con datos de la Encuesta Continua de Empleo del INE",
+   "url": "https://www.udape.gob.bo/archivos/290420"
+  },
+  {
+   "texto": "Personas que cobraron el Bono contra el Hambre (Bs 1.000)",
+   "valor": 4035773,
+   "unidad": "personas",
+   "anio": 2021,
+   "fuente": "Correo del Sur, 1-jun-2021",
+   "url": "https://correodelsur.com/economia/20210601/bono-contra-el-hambre-arce-informa-que-se-inyectaron-mas-de-bs-4-millones-al-mercado-nacional.html"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "UDAPE, 'El empleo en Bolivia durante los años 2019, 2020 y 2021' (2022): PIB 2020 de −8,7 % según el INE y desempleo urbano por trimestre",
+   "url": "https://www.udape.gob.bo/archivos/290420"
+  },
+  {
+   "cita": "FMI, 'El Directorio Ejecutivo del FMI aprueba US$327 millones para Bolivia para enfrentar la pandemia de la COVID-19', 17 de abril de 2020",
+   "url": "https://www.imf.org/es/news/articles/2020/04/17/pr20170-bolivia-imf-executive-board-approvesemergency-support-to-address-covid-19/index.md"
+  },
+  {
+   "cita": "El Tiempo (Colombia), 'Las razones de Bolivia para devolverle al FMI un crédito millonario', 18 de febrero de 2021",
+   "url": "https://www.eltiempo.com/mundo/latinoamerica/las-razones-de-bolivia-para-devolverle-al-fmi-un-credito-millonario-para-enfrentar-la-pandemia-567812"
+  },
+  {
+   "cita": "Banco Central de Bolivia, Comunicado CP26/2021 'Bolivia no tiene deudas pendientes con el FMI', 14 de mayo de 2021",
+   "url": "https://www.bcb.gob.bo/webdocs/10_notas_prensa/COMUNICADONUEVOFMI.pdf"
+  },
+  {
+   "cita": "Correo del Sur, 'Bono contra el Hambre: Arce informa que se inyectaron más de Bs 4 millones al mercado nacional', 1 de junio de 2021",
+   "url": "https://correodelsur.com/economia/20210601/bono-contra-el-hambre-arce-informa-que-se-inyectaron-mas-de-bs-4-millones-al-mercado-nacional.html"
+  }
+ ],
+ "series": [
+  "wb_pib_crec",
+  "fmi_weo_balance"
+ ],
+ "relacionados": [
+  "crisis-politica-2019",
+  "crisis-mundial-2008",
+  "escasez-dolares-2023"
+ ],
+ "pregunta": "¿Qué cree que pasó con el PIB de Bolivia en 2020 y en 2021?",
+ "estado": "borrador"
+}

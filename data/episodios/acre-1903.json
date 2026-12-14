@@ -1,0 +1,91 @@
+{
+ "id": "acre-1903",
+ "anio_inicio": 1899,
+ "anio_fin": 1903,
+ "titulo": "Bolivia perdió el Acre, su zona de goma, a cambio de 2 millones de libras y un tren",
+ "en_1_minuto": "A fines del siglo XIX, la goma (caucho) del Amazonas tenía precios altísimos y atrajo a muchos caucheros brasileños al Acre, territorio boliviano. Cuando Bolivia quiso cobrar impuestos y entregó la administración de la región a capitalistas estadounidenses, los caucheros se rebelaron. Con el Tratado de Petrópolis (1903), Bolivia cedió unos 191.000 km² a Brasil a cambio de 2 millones de libras esterlinas, algunas tierras y la promesa de un ferrocarril.",
+ "carriles": [
+  "economico",
+  "politico",
+  "mundo"
+ ],
+ "que_paso": "El auge de la goma dio grandes ganancias a casas comerciales del norte boliviano. Según la historiadora J. Valerie Fifer, se debió más a los altos precios mundiales que a un gran volumen de producción, y la casa Suárez llegó a controlar cerca del 60 % de la goma boliviana. En el Acre vivían muchos caucheros brasileños que rechazaron los nuevos impuestos bolivianos y el contrato de 1901 con capitalistas estadounidenses para administrar la región. En 1902, liderados por José Plácido de Castro, tomaron la aduana boliviana.\n\nEl 17 de noviembre de 1903, ambos países firmaron el Tratado de Petrópolis. Bolivia cedió el Acre. Brasil le pagó 2 millones de libras esterlinas en dos cuotas, le entregó unos 5.200 km² junto a los ríos Madeira y Paraguay y se comprometió a construir el ferrocarril Madeira-Mamoré, para que la goma boliviana evitara los rápidos del río Madeira. El tratado pedía usar ese dinero sobre todo en ferrocarriles y otras obras de comunicación.",
+ "causas": [
+  "Precios internacionales muy altos de la goma",
+  "Mayoría de caucheros brasileños en un territorio boliviano lejano y poco conectado",
+  "Nuevos impuestos bolivianos y contrato de 1901 con capitalistas estadounidenses para administrar el Acre",
+  "Débil presencia del Estado boliviano en la Amazonía"
+ ],
+ "consecuencias": [
+  "Bolivia perdió unos 191.000 km² ricos en goma",
+  "Recibió 2 millones de libras, destinados sobre todo a ferrocarriles y obras de comunicación",
+  "Brasil se comprometió a construir el ferrocarril Madeira-Mamoré",
+  "Según Fifer, el auge de la goma terminó cuando los precios cayeron en 1912-1913"
+ ],
+ "hilos": [
+  "materias_primas",
+  "territorio"
+ ],
+ "cifras": [
+  {
+   "texto": "Compensación que Brasil pagó a Bolivia por el Tratado de Petrópolis (art. III, en dos cuotas)",
+   "valor": 2000000,
+   "unidad": "libras esterlinas",
+   "anio": 1903,
+   "fuente": "Tratado de Petrópolis, art. III (texto en Wikisource)",
+   "url": "https://pt.wikisource.org/wiki/Tratado_de_Petrópolis"
+  },
+  {
+   "texto": "Territorio del Acre cedido a Brasil",
+   "valor": 191000,
+   "unidad": "km²",
+   "anio": 1903,
+   "fuente": "Library of Congress, Bolivia: A Country Study",
+   "url": "https://countrystudies.us/bolivia/13.htm"
+  },
+  {
+   "texto": "Producción boliviana estimada de goma en 1890",
+   "valor": 289,
+   "unidad": "toneladas",
+   "anio": 1890,
+   "fuente": "Fifer, Journal of Latin American Studies (1970), nota 36",
+   "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/S0022216X00005095"
+  },
+  {
+   "texto": "Producción boliviana estimada de goma en 1913",
+   "valor": 5143,
+   "unidad": "toneladas",
+   "anio": 1913,
+   "fuente": "Fifer, Journal of Latin American Studies (1970), nota 36",
+   "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/S0022216X00005095"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Tratado de Petrópolis, 17 de noviembre de 1903 (texto en portugués, Wikisource)",
+   "url": "https://pt.wikisource.org/wiki/Tratado_de_Petrópolis"
+  },
+  {
+   "cita": "J. Valerie Fifer, \"The Empire Builders: A History of the Bolivian Rubber Boom and the Rise of the House of Suárez\", Journal of Latin American Studies 2(2), 1970",
+   "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/S0022216X00005095"
+  },
+  {
+   "cita": "Encyclopedia of Latin American History and Culture, \"Petrópolis, Treaty of (1903)\"",
+   "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/petropolis-treaty-1903"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Liberal Party and the Rise of Tin\"",
+   "url": "https://countrystudies.us/bolivia/13.htm"
+  }
+ ],
+ "series": [
+  "maddison_pib_pc"
+ ],
+ "relacionados": [
+  "guerra-federal-1899",
+  "tratado-chile-1904",
+  "guerra-chaco-1932"
+ ],
+ "pregunta": "¿Cuántas veces cree que creció la producción boliviana de goma entre 1890 y 1913?",
+ "estado": "borrador"
+}

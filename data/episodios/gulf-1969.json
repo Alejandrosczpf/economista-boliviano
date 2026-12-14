@@ -1,0 +1,105 @@
+{
+ "id": "gulf-1969",
+ "anio_inicio": 1964,
+ "anio_fin": 1970,
+ "titulo": "Los militares abrieron paso a la Gulf y en 1969 otro gobierno militar la nacionalizó",
+ "en_1_minuto": "El 4 de noviembre de 1964, los generales René Barrientos y Alfredo Ovando tomaron el poder. Barrientos dio a la Gulf Oil, empresa estadounidense, permiso para exportar petróleo y gas, y la economía creció a buen ritmo, mientras se recortaban los salarios mineros. Tras la muerte de Barrientos, Ovando nacionalizó la Gulf en octubre de 1969. En 1970 se fijó pagarle unos 78,6 millones de dólares con parte de las exportaciones de hidrocarburos.",
+ "carriles": [
+  "politico",
+  "economico",
+  "social",
+  "mundo"
+ ],
+ "que_paso": "Barrientos y Ovando ocuparon el palacio de gobierno el 4 de noviembre de 1964; Barrientos ganó la elección de 1966 y se apoyó en el Pacto Militar-Campesino. Su gobierno bajó el salario minero al equivalente de 0,80 dólares por día y redujo en 10 % el personal minero y la burocracia de COMIBOL, que en 1966 tuvo su primera ganancia; en 1967 el ejército masacró a mineros y sus familias en Catavi-Siglo XX. Un código del petróleo de los años 50 había reabierto el sector a empresas de EE.UU., y la Gulf obtuvo permiso para exportar: el petróleo pasó de menos de 1 % de lo exportado en 1964 a 10 % en 1967.\n\nBarrientos murió el 27 de abril de 1969 y Ovando tomó el poder el 26 de septiembre con apoyo de oficiales reformistas. El Decreto Supremo 8956 (firmado el 17 de octubre de 1969) devolvió al Estado las concesiones de la Bolivian Gulf Oil y nacionalizó todos sus bienes. La Gulf decía que el valor amortizado de su inversión era de 96 millones de dólares. El Decreto 9381 (10 de septiembre de 1970) fijó un pago neto de 78,6 millones, con el 25 % de lo exportado de los campos Caranda, Colpa y Río Grande, a partir de 1973 o del inicio de la venta de gas a Argentina.",
+ "causas": [
+  "Reapertura del petróleo a empresas de EE.UU. con un código de los años 50",
+  "Permiso de Barrientos a la Gulf para exportar petróleo y gas",
+  "Nacionalismo de los militares reformistas tras la muerte de Barrientos (1969)",
+  "Visión de la Gulf como un poder excesivo (el decreto la llamó un 'nuevo superestado')"
+ ],
+ "consecuencias": [
+  "YPFB tomó el control de los campos y las instalaciones de la Gulf",
+  "Pago neto de 78,6 millones de dólares con el 25 % de las exportaciones de los campos nacionalizados",
+  "Tensión con EE.UU., que evaluó sanciones (Enmienda Hickenlooper) y en abril de 1970 no vio necesidad de aplicarlas mientras se negociaba",
+  "Las exportaciones de gas aparecen en nuestros datos desde 1972"
+ ],
+ "hilos": [
+  "materias_primas",
+  "instituciones",
+  "dolares"
+ ],
+ "cifras": [
+  {
+   "texto": "Petróleo como parte de lo exportado en 1964",
+   "valor": 0.86,
+   "unidad": "% de las exportaciones de bienes",
+   "anio": 1964,
+   "serie": "atlas_part_petroleo"
+  },
+  {
+   "texto": "Petróleo como parte de lo exportado en 1967",
+   "valor": 10.01,
+   "unidad": "% de las exportaciones de bienes",
+   "anio": 1967,
+   "serie": "atlas_part_petroleo"
+  },
+  {
+   "texto": "Crecimiento del PIB en 1968",
+   "valor": 8.52944308831106,
+   "unidad": "%",
+   "anio": 1968,
+   "serie": "wb_pib_crec"
+  },
+  {
+   "texto": "Valor amortizado de la inversión de la Gulf en Bolivia, según la empresa",
+   "valor": 96,
+   "unidad": "millones de USD",
+   "anio": 1969,
+   "fuente": "FRUS 1969-1976, vol. E-10, doc. 83",
+   "url": "https://history.state.gov/historicaldocuments/frus1969-76ve10/d83"
+  },
+  {
+   "texto": "Pago neto fijado para la Bolivian Gulf Oil (DS 9381, art. 2)",
+   "valor": 78622171.44,
+   "unidad": "USD",
+   "anio": 1970,
+   "fuente": "Decreto Supremo 9381, 10 de septiembre de 1970",
+   "url": "https://www.pixilegal.com/normativa/decreto-9381-1970-09-10"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Decreto Supremo 8956, octubre de 1969 (firmado el 17; nacionalización de la Bolivian Gulf Oil), Lexivox",
+   "url": "https://www.lexivox.org/norms/BO-DS-8956.html"
+  },
+  {
+   "cita": "Decreto Supremo 9381, 10 de septiembre de 1970 (indemnización a la Bolivian Gulf Oil)",
+   "url": "https://www.pixilegal.com/normativa/decreto-9381-1970-09-10"
+  },
+  {
+   "cita": "FRUS 1969-1976, vol. E-10, doc. 89, \"Status of the Bolivian-Gulf Oil Company Nationalization Problem\" (7-abr-1970)",
+   "url": "https://history.state.gov/historicaldocuments/frus1969-76ve10/d89"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study (sección sobre los gobiernos de Barrientos y Ovando)",
+   "url": "https://countrystudies.us/bolivia/21.htm"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Unfinished Revolution\" (nuevo código del petróleo abierto a inversión de EE.UU.)",
+   "url": "https://countrystudies.us/bolivia/20.htm"
+  }
+ ],
+ "series": [
+  "atlas_part_petroleo",
+  "atlas_part_minerales",
+  "wb_pib_crec"
+ ],
+ "relacionados": [
+  "ypfb-1937",
+  "banzer-1971",
+  "nacionalizacion-2006",
+  "estabilizacion-1956"
+ ],
+ "pregunta": "¿Qué cree que pasó con la parte del petróleo en las exportaciones bolivianas cuando la Gulf empezó a exportar en los años 60?",
+ "estado": "borrador"
+}

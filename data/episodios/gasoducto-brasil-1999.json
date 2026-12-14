@@ -1,0 +1,106 @@
+{
+ "id": "gasoducto-brasil-1999",
+ "anio_inicio": 1996,
+ "anio_fin": 2005,
+ "titulo": "El gasoducto a Brasil (1999) hizo del gas el primer producto de exportación de Bolivia",
+ "en_1_minuto": "En agosto de 1996 YPFB firmó con Petrobras un contrato de venta de gas que vencía en 2019, y en 1999 empezó a funcionar el gasoducto Bolivia-Brasil. El contrato fijó una compra mínima de 24 millones de metros cúbicos diarios y un máximo de 30,08. El gas pasó de ser el 3 % de lo exportado en 1999 al 42 % en 2005, y cambió la economía y la política del país.",
+ "carriles": [
+  "economico",
+  "mundo",
+  "politico"
+ ],
+ "que_paso": "Bolivia ya vendía gas a Argentina desde los años 70 por el gasoducto Yabog. En agosto de 1996 YPFB y Petrobras firmaron el contrato de compraventa de gas (conocido como GSA). Según Petrobras, la construcción del gasoducto Bolivia-Brasil (Gasbol) empezó en 1997, la operación en 1999, y la empresa financió el tramo boliviano con casi US$ 400 millones. El contrato fijaba una compra mínima de 24 millones de metros cúbicos al día y un máximo de 30,08. Según UDAPE, los envíos a Brasil subieron de 14.136 millones de pies cúbicos en 1999 a 288.585 en 2005, mientras los del contrato con Argentina cayeron en 1999 y no aparecen desde 2000.\n\nNuestras series del Atlas de Complejidad Económica muestran el giro: el gas bajó al 3 % de las exportaciones de bienes en 1999 y luego subió al 21 % en 2001, al 42 % en 2005 y al 51 % en 2008. Las exportaciones de bienes pasaron de US$ 783 millones (1999) a US$ 2.681 millones (2005). Con el gas como fuente principal de divisas se abrió el debate sobre quién debía quedarse con la renta del gas y por dónde exportarlo, que estalló en 2003.",
+ "causas": [
+  "Demanda de gas en Brasil, comprador del contrato con Petrobras",
+  "La capitalización de YPFB tenía entre sus objetivos concluir el proyecto de gas con Brasil (Quintana, 2006)",
+  "Bolivia ya tenía experiencia exportando gas a Argentina",
+  "Petrobras financió el tramo boliviano del gasoducto"
+ ],
+ "consecuencias": [
+  "Desde 2003 el gas superó a la soya y sus derivados y pasó a ser el principal grupo de exportación (Atlas)",
+  "Mayores ingresos fiscales por regalías e impuestos al gas, sobre todo tras la Ley 3058 (2005)",
+  "Dependencia de un comprador principal: Brasil",
+  "Debate sobre la renta del gas y su salida al mar, que llevó a la Guerra del Gas (2003)",
+  "Base del auge exportador de 2006-2014"
+ ],
+ "hilos": [
+  "materias_primas",
+  "dolares",
+  "fiscal",
+  "territorio"
+ ],
+ "cifras": [
+  {
+   "texto": "Gas natural como parte de las exportaciones de bienes en 1999, año en que arrancó el gasoducto",
+   "valor": 3.11,
+   "unidad": "% de lo exportado",
+   "anio": 1999,
+   "serie": "atlas_part_gas"
+  },
+  {
+   "texto": "Gas natural como parte de las exportaciones de bienes en 2005",
+   "valor": 42.12,
+   "unidad": "% de lo exportado",
+   "anio": 2005,
+   "serie": "atlas_part_gas"
+  },
+  {
+   "texto": "Exportaciones de bienes en 2005 (en 1999 eran 782,7)",
+   "valor": 2681,
+   "unidad": "millones de USD",
+   "anio": 2005,
+   "serie": "atlas_exportaciones"
+  },
+  {
+   "texto": "Volumen de gas exportado a Brasil bajo el contrato GSA en 2005 (en 1999 fue 14.136)",
+   "valor": 288585,
+   "unidad": "millones de pies cúbicos",
+   "anio": 2005,
+   "fuente": "UDAPE, Dossier de estadísticas 2023, Cuadro 2.2.11.1",
+   "url": "https://udape.gob.bo/portales_html/dossierweb2023/htms/CAP02/c02021101.htm"
+  },
+  {
+   "texto": "Volumen mínimo de compra fijado en el contrato con Brasil (máximo: 30,08)",
+   "valor": 24,
+   "unidad": "millones de m³ por día",
+   "anio": 1996,
+   "fuente": "Correo del Sur, 4 de abril de 2019",
+   "url": "https://correodelsur.com/economia/20190404/petrobras-confirma-que-ypfb-pago-multa-de-bs-133-millones.html"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Petrobras, Petrobras en Bolivia (contrato de agosto de 1996, construcción desde 1997, operación desde 1999, financiamiento del tramo boliviano)",
+   "url": "https://petrobras.com.br/bolivia"
+  },
+  {
+   "cita": "UDAPE, Dossier de estadísticas 2023, Cuadro 2.2.11.1: Volumen de exportación de gas natural por contrato",
+   "url": "https://udape.gob.bo/portales_html/dossierweb2023/htms/CAP02/c02021101.htm"
+  },
+  {
+   "cita": "Correo del Sur (2019). Petrobras confirma que YPFB pagó multa (volúmenes y vencimiento del contrato)",
+   "url": "https://correodelsur.com/economia/20190404/petrobras-confirma-que-ypfb-pago-multa-de-bs-133-millones.html"
+  },
+  {
+   "cita": "The Growth Lab at Harvard University, International Trade Data (SITC Rev. 2), doi:10.7910/DVN/H8SFD2",
+   "url": "https://doi.org/10.7910/DVN/H8SFD2"
+  },
+  {
+   "cita": "Wikipedia, Yabog pipeline (gasoducto a Argentina, en servicio desde 1972; solo como apoyo)",
+   "url": "https://en.wikipedia.org/wiki/Yabog_pipeline"
+  }
+ ],
+ "series": [
+  "atlas_part_gas",
+  "atlas_exportaciones",
+  "atlas_part_oleaginosas"
+ ],
+ "relacionados": [
+  "capitalizacion-1994",
+  "crisis-2003",
+  "nacionalizacion-2006",
+  "bonanza-2006"
+ ],
+ "pregunta": "¿Qué parte de lo que Bolivia exportaba cree que era gas en 1999, cuando arrancó el gasoducto a Brasil, y cuál seis años después?",
+ "estado": "borrador"
+}

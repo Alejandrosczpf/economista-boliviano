@@ -138,10 +138,46 @@ def guardar(eps: list[dict], ruta: str = SALIDA) -> None:
                   separators=(",", ":"))
 
 
+def markdown(eps: list[dict], revision: dict[str, list[str]] | None = None) -> str:
+    """Versión legible del catálogo, para revisar en GitHub sin abrir los JSON."""
+    def num(v):
+        return f"{v:,.2f}".rstrip("0").rstrip(".").replace(",", "X").replace(".", ",").replace("X", ".")
+
+    def lista(items):
+        return "\n".join(f"- {x}" for x in items)
+
+    partes = ["# Catálogo de episodios (para revisar)",
+              "Cada episodio está en `data/episodios/<id>.json`. Para aprobarlo, cambie `\"estado\": \"borrador\"` por "
+              "`\"estado\": \"revisado\"`. Este archivo se genera con `python -m engine.episodios --markdown`.",
+              "| Años | Episodio | Estado | Revisión automática |" + "\n" + "|---|---|---|---|" + "\n" + "\n".join(
+                  f"| {ep['anio_inicio']}–{ep['anio_fin']} | [{ep['titulo']}](#{ep['id']}) | {ep['estado']} | "
+                  + ("✅" if not (revision or {}).get(ep["id"]) else "❌ " + "; ".join(revision[ep["id"]])) + " |"
+                  for ep in eps)]
+    for ep in eps:
+        cifras = [f"{c['texto']} ({c['anio']}): **{num(float(c['valor']))} {c['unidad']}** — "
+                  + (f"serie `{c['serie']}`" if c.get("serie") else f"[{c.get('fuente', '')}]({c.get('url', '')})")
+                  for c in ep["cifras"]]
+        partes += ["---", f'<a id="{ep["id"]}"></a>' + "\n" + f"## {ep['anio_inicio']}–{ep['anio_fin']}: {ep['titulo']}",
+                   f"`{ep['id']}` · {', '.join(CARRILES[c] for c in ep['carriles'] if c in CARRILES)} · "
+                   f"arrastra: {', '.join(HILOS.get(h, h) for h in ep['hilos'])}",
+                   f"**En 1 minuto.** {ep['en_1_minuto']}", f"**Qué pasó.** {ep['que_paso']}",
+                   "**Causas**" + "\n" + lista(ep["causas"]), "**Consecuencias**" + "\n" + lista(ep["consecuencias"]),
+                   "**Cifras clave**" + "\n" + lista(cifras)]
+        if ep.get("pregunta"):
+            partes.append(f"**Prediga antes de ver:** {ep['pregunta']}")
+        partes.append("**Fuentes**" + "\n" + lista(f"[{f['cita']}]({f['url']})" for f in ep["fuentes"]))
+    return "\n\n".join(partes) + "\n"
+
+
 if __name__ == "__main__":
     import sys
     from pipeline import store
     res = revisar(recientes=store.por_serie(store.leer()))
+    if "--markdown" in sys.argv:
+        ruta = os.path.join(largo_plazo._BASE, "reports", "episodios.md")
+        with open(ruta, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(markdown(cargar(), res))
+        print(f"escrito {ruta}")
     malos = {k: v for k, v in res.items() if v}
     for k, v in res.items():
         print(("✅ " if not v else "❌ ") + k + ("" if not v else "\n   - " + "\n   - ".join(v)))

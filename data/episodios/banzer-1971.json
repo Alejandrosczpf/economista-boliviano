@@ -1,0 +1,93 @@
+{
+ "id": "banzer-1971",
+ "anio_inicio": 1971,
+ "anio_fin": 1978,
+ "titulo": "Con Banzer hubo bonanza, pero el gasto superó a los ingresos y se cubrió con deuda externa",
+ "en_1_minuto": "Entre 1971 y 1978 Bolivia vivió años de bonanza: subieron los precios del estaño y del petróleo, se empezó a vender gas a Argentina y la economía creció rápido. Pero el gobierno militar de Hugo Banzer gastó más de lo que recaudaba y cubrió la diferencia con préstamos del exterior, que entonces eran fáciles de conseguir. En octubre de 1972 el peso se devaluó de unos 12 a 20 por dólar. La deuda externa pública se multiplicó y quedó como herencia para los gobiernos siguientes.",
+ "carriles": [
+  "economico",
+  "politico",
+  "mundo"
+ ],
+ "que_paso": "Hugo Banzer llegó al poder en 1971 con un golpe respaldado por militares, la Falange Socialista Boliviana (FSB) y el MNR, y gobernó siete años: hasta 1974 con apoyo de partidos y desde entonces con militares, empresarios y técnicos. Coincidió con un auge mundial de materias primas: en 1974 las exportaciones de bienes casi se duplicaron y el petróleo llegó a ser más de una cuarta parte de lo exportado. Desde 1972 Bolivia vendía gas a Argentina. En octubre de 1972 el gobierno devaluó el peso (bajó su valor frente al dólar) de unos 12 a 20 pesos por dólar, lo que contribuyó a la inflación de 1973-1974.\n\nSegún Morales y Sachs (1987), los ingresos del Estado crecieron pero el gasto creció más, y la brecha se cerró con créditos externos. La deuda externa pública pasó de 482 millones de dólares en 1970 a 825 millones en 1975 y a 2.229 millones en 1980. Parte financió proyectos exitosos (el gas a Argentina); otros, como las inversiones en petróleo y en fundiciones de estaño, rindieron mucho menos; y parte, según esos autores, benefició a grupos cercanos al poder, como los créditos algodoneros en Santa Cruz que no se devolvieron.",
+ "causas": [
+  "Auge de los precios del estaño y del petróleo en los mercados mundiales",
+  "Bancos internacionales con mucho dinero para prestar a países en desarrollo",
+  "Un Estado que no subió impuestos ni los precios de sus empresas y cubrió el déficit con deuda",
+  "Plan quinquenal de 1975 basado en inversión estatal en hidrocarburos"
+ ],
+ "consecuencias": [
+  "Crecimiento alto: el PIB por persona subió cerca de 23 % entre 1971 y 1978 (Maddison)",
+  "Deuda externa pública 4,6 veces mayor en 1980 que en 1970",
+  "Fuerte impulso económico a Santa Cruz y al oriente",
+  "Una economía muy expuesta a una caída de precios o del crédito externo, que llegó en 1979-1982"
+ ],
+ "hilos": [
+  "materias_primas",
+  "deuda",
+  "fiscal",
+  "dolares",
+  "territorio"
+ ],
+ "cifras": [
+  {
+   "texto": "Deuda externa pública de mediano y largo plazo en 1970",
+   "valor": 481.7,
+   "unidad": "millones de USD",
+   "anio": 1970,
+   "fuente": "Morales y Sachs (1987), IISEC-UCB, Cuadro 6",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "texto": "Deuda externa pública de mediano y largo plazo en 1980, 4,6 veces la de 1970",
+   "valor": 2228.6,
+   "unidad": "millones de USD",
+   "anio": 1980,
+   "fuente": "Morales y Sachs (1987), IISEC-UCB, Cuadro 6",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "texto": "Peso del petróleo en lo exportado en 1974, su máximo",
+   "valor": 26.17,
+   "unidad": "% de las exportaciones de bienes",
+   "anio": 1974,
+   "serie": "atlas_part_petroleo"
+  },
+  {
+   "texto": "Tipo de cambio oficial promedio de 1973 tras la devaluación de 1972: equivale a 20,01 pesos de entonces por dólar (11,88 en 1971)",
+   "valor": 2.001e-05,
+   "unidad": "bolivianos de hoy por USD",
+   "anio": 1973,
+   "serie": "wb_tc_oficial"
+  },
+  {
+   "texto": "PIB por persona en 1978, máximo antes de la crisis (3.513 en 1971)",
+   "valor": 4328,
+   "unidad": "USD de 2011 PPA",
+   "anio": 1978,
+   "serie": "maddison_pib_pc"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC, Universidad Católica Boliviana (Cuadro 2: cronología política; Cuadro 6: deuda externa 1970-1985, con datos de World Debt Tables del Banco Mundial; sección sobre el gobierno de Bánzer).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "Wikipedia (apoyo): Bolivian peso, devaluación del 39,4 % del 27 de octubre de 1972, a 20 pesos por dólar.",
+   "url": "https://en.wikipedia.org/wiki/Bolivian_peso"
+  }
+ ],
+ "series": [
+  "atlas_part_petroleo",
+  "clio_deuda_pib",
+  "maddison_pib_pc"
+ ],
+ "relacionados": [
+  "gulf-1969",
+  "crisis-deuda-1982",
+  "hiperinflacion-1985"
+ ],
+ "pregunta": "Entre 1971 y 1979, cuando los precios de lo que Bolivia exportaba estaban altos, ¿qué cree que pasó con la deuda del país como porcentaje del PIB: bajó, se mantuvo o subió?",
+ "estado": "borrador"
+}

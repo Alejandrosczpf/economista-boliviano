@@ -1,0 +1,101 @@
+{
+ "id": "crisis-politica-2019",
+ "anio_inicio": 2019,
+ "anio_fin": 2020,
+ "titulo": "Las elecciones de 2019 se anularon entre denuncias de fraude, una renuncia y muertes",
+ "en_1_minuto": "En 2016 un referéndum rechazó, con 51,3 %, que Evo Morales pudiera volver a postular; en 2017 el Tribunal Constitucional lo habilitó. Tras las elecciones del 20 de octubre de 2019 hubo denuncias de fraude y protestas. Después de un informe preliminar de la OEA y de que los jefes de la Policía y de las Fuerzas Armadas le sugirieran renunciar, Morales dimitió el 10 de noviembre; Jeanine Áñez asumió y una ley anuló los comicios. Si hubo fraude o golpe sigue en disputa. La economía creció apenas 1,5 % en 2019.",
+ "carriles": [
+  "politico",
+  "social",
+  "economico"
+ ],
+ "que_paso": "La noche del 20 de octubre se suspendió el conteo rápido (TREP); al reanudarse mostró a Morales con ventaja suficiente para ganar sin segunda vuelta. Siguieron semanas de protestas, bloqueos, choques y un motín policial. El 10 de noviembre la OEA publicó hallazgos preliminares según los cuales no había certeza sobre el margen de victoria; ese día Morales renunció. Áñez asumió como presidenta interina el 12 de noviembre, y el 24 de noviembre la Ley 1266 dejó sin efecto las elecciones. En operativos de la Policía y las Fuerzas Armadas contra protestas en Sacaba (15 de noviembre) y Senkata (19 de noviembre) murieron 19 personas; el GIEI, un grupo de expertos creado por acuerdo entre la CIDH y el Estado boliviano, calificó ambos hechos de masacres.\n\nLas interpretaciones están en disputa. El informe final de la OEA (4 de diciembre de 2019) habló de 'manipulación dolosa'; los investigadores Idrobo, Kronick y Rodríguez cuestionaron el análisis estadístico del cambio de tendencia en el conteo. Unos llaman a lo ocurrido fraude y otros golpe de Estado. Las elecciones se repitieron el 18 de octubre de 2020 y ganó Luis Arce (MAS) con 55,1 %.",
+ "causas": [
+  "Habilitación de Morales por el Tribunal Constitucional (2017) pese al 'No' en el referéndum de 2016",
+  "Suspensión del conteo rápido y desconfianza en el órgano electoral",
+  "Motín policial y pedido de renuncia de los jefes de la Policía y de las Fuerzas Armadas"
+ ],
+ "consecuencias": [
+  "Anulación de las elecciones (Ley 1266, 24 de noviembre de 2019) y gobierno transitorio de Jeanine Áñez",
+  "19 muertos en Sacaba y Senkata, según el GIEI",
+  "Nuevas elecciones en octubre de 2020, ganadas por Luis Arce",
+  "Las reservas siguieron cayendo: de 8.946 a 6.468 millones de dólares durante 2019",
+  "Debate abierto hasta hoy sobre si hubo fraude o golpe"
+ ],
+ "hilos": [
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Votos por el 'No' en el referéndum del 21 de febrero de 2016",
+   "valor": 51.3,
+   "unidad": "% de votos",
+   "anio": 2016,
+   "fuente": "La Nación (Argentina), 28-nov-2017",
+   "url": "https://www.lanacion.com.ar/el-mundo/en-un-polemico-fallo-la-corte-boliviana-autoriza-a-evo-a-competir-en-2019-nid2086519/"
+  },
+  {
+   "texto": "Crecimiento del PIB en 2019",
+   "valor": 1.50672102666863,
+   "unidad": "% real",
+   "anio": 2019,
+   "serie": "wb_pib_crec"
+  },
+  {
+   "texto": "Reservas internacionales netas del BCB a fines de 2019",
+   "valor": 6467.53,
+   "unidad": "millones de USD",
+   "anio": 2019,
+   "serie": "rin"
+  },
+  {
+   "texto": "Personas muertas en Senkata (19 de noviembre de 2019; y 9 en Sacaba el 15)",
+   "valor": 10,
+   "unidad": "personas",
+   "anio": 2019,
+   "fuente": "GIEI-Bolivia, Informe final (2021)",
+   "url": "https://GIEIBolivia.org/wp-content/uploads/2021/08/informe_GIEI_BOLIVIA_final.pdf"
+  },
+  {
+   "texto": "Votos de Luis Arce en las elecciones de 2020 (cómputo oficial)",
+   "valor": 55.1,
+   "unidad": "% de votos",
+   "anio": 2020,
+   "fuente": "Correo del Sur, 23-oct-2020 (cómputo oficial al 100 %)",
+   "url": "https://correodelsur.com/politica/20201023/computo-oficial-al-100-confirma-victoria-de-luis-arce.html"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Ley 1266 de régimen excepcional y transitorio para la realización de elecciones generales, 24 de noviembre de 2019 (art. 2), en Lexivox",
+   "url": "https://www.lexivox.org/norms/BO-L-N1266.xhtml"
+  },
+  {
+   "cita": "GIEI-Bolivia, Informe final sobre los hechos de violencia y vulneración de los derechos humanos del 1 de septiembre al 31 de diciembre de 2019 (2021)",
+   "url": "https://GIEIBolivia.org/wp-content/uploads/2021/08/informe_GIEI_BOLIVIA_final.pdf"
+  },
+  {
+   "cita": "Los Tiempos, 'OEA entrega al Gobierno el informe final sobre el fraude electoral y señala manipulación dolosa', 4 de diciembre de 2019",
+   "url": "https://www.lostiempos.com/node/480059"
+  },
+  {
+   "cita": "Idrobo, Kronick y Rodríguez, 'Do Shifts in Late-Counted Votes Signal Fraud? Evidence from Bolivia', MPRA 105118 (2020); luego publicado en The Journal of Politics (DOI 10.1086/719639)",
+   "url": "https://ideas.repec.org/p/pra/mprapa/105118.html"
+  },
+  {
+   "cita": "La Nación, 'En un polémico fallo, la Corte boliviana habilita a Evo a buscar un cuarto mandato', 28 de noviembre de 2017",
+   "url": "https://www.lanacion.com.ar/el-mundo/en-un-polemico-fallo-la-corte-boliviana-autoriza-a-evo-a-competir-en-2019-nid2086519/"
+  }
+ ],
+ "series": [
+  "wb_pib_crec",
+  "wb_reservas"
+ ],
+ "relacionados": [
+  "crisis-2003",
+  "caida-gas-2014",
+  "pandemia-2020"
+ ],
+ "pregunta": "¿Qué cree que pasó con el crecimiento económico de Bolivia en 2019, el año de la crisis electoral?",
+ "estado": "borrador"
+}

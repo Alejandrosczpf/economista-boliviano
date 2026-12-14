@@ -1,0 +1,100 @@
+{
+ "id": "bonanza-2006",
+ "anio_inicio": 2006,
+ "anio_fin": 2014,
+ "titulo": "Con precios altos del gas y los minerales (2006-2014), Bolivia acumuló reservas récord",
+ "en_1_minuto": "Entre 2006 y 2014 los precios de las materias primas que vende Bolivia estuvieron altos. Las exportaciones de bienes crecieron más de cuatro veces, el Estado tuvo superávit casi todos los años y las reservas internacionales llegaron a unos US$ 15.000 millones en 2014. La economía creció cerca de 5 % por año y, según el FMI, la pobreza bajó un tercio. El gas llegó a ser más de la mitad de lo exportado.",
+ "carriles": [
+  "economico",
+  "mundo",
+  "social"
+ ],
+ "que_paso": "Según el FMI, los altos precios internacionales de las materias primas impulsaron el crecimiento de esos años. Con la Ley 3058 y la nacionalización, una parte mayor de la renta del gas quedó en el Estado. Las exportaciones de bienes pasaron de US$ 2.681 millones en 2005 a US$ 12.323 millones en 2014, y el gas llegó al 54 % de lo exportado en 2013. La cuenta corriente (lo que entra y sale del país en comercio, rentas y remesas) tuvo superávit de cerca de 10 % del PIB en 2006-2008.\n\nLas reservas internacionales subieron de US$ 1.795 millones en 2005 a US$ 15.129 millones en 2014; en 2013 el FMI las estimaba en casi la mitad del PIB. El sector público tuvo superávit en casi todos los años de 2006 a 2013. El crecimiento promedió cerca de 5 % y llegó a 6,8 % en 2013. Hubo tensiones: la inflación llegó a 14 % en 2008. El boliviano se apreció de 8,07 por dólar (promedio de 2005) a 6,91 en 2012 y quedó fijo. Cuánto del auge se debió a los precios externos y cuánto a las políticas internas sigue en discusión. En 2014 el saldo fiscal ya fue negativo, y el FMI advirtió en 2016 que los superávits se estaban volviendo grandes déficits gemelos.",
+ "causas": [
+  "Precios internacionales altos de las materias primas (FMI)",
+  "Mayor parte de la renta del gas para el Estado (Ley 3058 de 2005 y DS 28701 de 2006)",
+  "Más gas vendido a Brasil: el volumen del contrato GSA siguió subiendo hasta 2008 (UDAPE)",
+  "Deuda reducida por el alivio HIPC y MDRI"
+ ],
+ "consecuencias": [
+  "Reservas internacionales récord: unos US$ 15.000 millones en 2014",
+  "Crecimiento cercano a 5 % anual y baja de la pobreza, según el FMI",
+  "Mayor dependencia del gas: más de la mitad de lo exportado en 2013",
+  "Tipo de cambio fijo desde 2011, sostenido con reservas",
+  "Al caer los precios, los superávits fiscal y externo se volvieron déficits gemelos (FMI, 2016)"
+ ],
+ "hilos": [
+  "materias_primas",
+  "fiscal",
+  "dolares",
+  "desigualdad"
+ ],
+ "cifras": [
+  {
+   "texto": "Reservas internacionales a fines de 2014 (en 2005 eran 1.795 millones)",
+   "valor": 15129277524.0077,
+   "unidad": "USD",
+   "anio": 2014,
+   "serie": "wb_reservas"
+  },
+  {
+   "texto": "Exportaciones de bienes en 2014",
+   "valor": 12322.7,
+   "unidad": "millones de USD",
+   "anio": 2014,
+   "serie": "atlas_exportaciones"
+  },
+  {
+   "texto": "Gas natural como parte de las exportaciones de bienes en 2013",
+   "valor": 53.84,
+   "unidad": "% de lo exportado",
+   "anio": 2013,
+   "serie": "atlas_part_gas"
+  },
+  {
+   "texto": "Saldo de la cuenta corriente en 2007 (positivo = superávit)",
+   "valor": 10.672201,
+   "unidad": "% del PIB",
+   "anio": 2007,
+   "serie": "fmi_weo_cuenta_corriente"
+  },
+  {
+   "texto": "Inflación en 2008, la más alta del período",
+   "valor": 14.0068107702519,
+   "unidad": "%",
+   "anio": 2008,
+   "serie": "wb_inflacion"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "FMI, Comunicado de prensa 16/577 (22 de diciembre de 2016): concluye la consulta del Artículo IV de 2016 con Bolivia",
+   "url": "https://www.imf.org/en/News/Articles/2016/12/22/PR16577-Bolivia-IMF-Executive-Board-Concludes-2016-Article-IV-Consultation"
+  },
+  {
+   "cita": "FMI, Comunicado de prensa 14/45 (10 de febrero de 2014): concluye la consulta del Artículo IV de 2013 con Bolivia",
+   "url": "https://www.imf.org/external/spanish/np/sec/pr/2014/pr1445s.htm"
+  },
+  {
+   "cita": "UDAPE, Dossier de estadísticas 2023, Cuadro 2.2.11.1: Volumen de exportación de gas natural por contrato",
+   "url": "https://udape.gob.bo/portales_html/dossierweb2023/htms/CAP02/c02021101.htm"
+  },
+  {
+   "cita": "The Growth Lab at Harvard University, International Trade Data (SITC Rev. 2), doi:10.7910/DVN/H8SFD2",
+   "url": "https://doi.org/10.7910/DVN/H8SFD2"
+  }
+ ],
+ "series": [
+  "wb_reservas",
+  "atlas_exportaciones",
+  "fmi_weo_balance"
+ ],
+ "relacionados": [
+  "nacionalizacion-2006",
+  "crisis-mundial-2008",
+  "tipo-cambio-fijo-2011",
+  "caida-gas-2014"
+ ],
+ "pregunta": "¿Cuántas veces cree que se multiplicaron las reservas internacionales de Bolivia entre 2005 y 2014?",
+ "estado": "borrador"
+}

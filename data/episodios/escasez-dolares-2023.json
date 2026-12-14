@@ -1,0 +1,104 @@
+{
+ "id": "escasez-dolares-2023",
+ "anio_inicio": 2023,
+ "anio_fin": 2024,
+ "titulo": "Sin dólares para sostener el tipo de cambio, en 2023 llegaron filas y un dólar paralelo",
+ "en_1_minuto": "Tras años de déficits, a inicios de 2023 al Banco Central casi no le quedaban dólares en efectivo. La gente hizo filas en bancos y en el propio BCB para comprarlos, y apareció un mercado paralelo donde el dólar costaba más que los Bs 6,96 oficiales. Con pocos dólares también costaba pagar las importaciones de diésel y gasolina, que el Estado vendía subvencionadas, y desde 2023 hubo filas en los surtidores. A fines de 2024 las divisas del BCB eran apenas 47 millones de dólares y el dólar paralelo rondaba Bs 11.",
+ "carriles": [
+  "economico",
+  "social"
+ ],
+ "que_paso": "El 8 de febrero de 2023 las reservas en efectivo del BCB habían caído a 372 millones de dólares, frente a unos 1.200 millones un año antes; el resto era sobre todo oro. En marzo hubo filas de tres cuadras frente al BCB, que empezó a vender dólares al público, mientras en el mercado negro se pagaba Bs 7,15. Ese año quebró el Banco Fassil; según el FMI, su quiebra llevó a los bancos a restringir retiros de depósitos en dólares. En mayo la Ley 1503 autorizó al BCB a comprar oro nacional y a convertir oro de las reservas en divisas, guardando al menos 22 toneladas.\n\nSegún el FMI, el fondo del problema era un déficit fiscal grande y cada vez más financiado por el BCB, menos producción y exportación de gas, altas importaciones de combustibles y un tipo de cambio sobrevaluado (más caro de lo que justificaba la economía). La deuda pública llegó a casi 84 % del PIB a fines de 2023. Con menos dólares, la falta de diésel y gasolina se volvió frecuente, y en noviembre de 2024 los bloqueos de carreteras la agravaron. La inflación pasó de 2,1 % en 2023 a casi 10 % en 2024 (diciembre contra diciembre).",
+ "causas": [
+  "Déficits fiscales desde 2014, financiados en parte con reservas y créditos del BCB",
+  "Caída de la producción y la exportación de gas",
+  "Subvención a combustibles importados, que consumía dólares",
+  "Tipo de cambio fijo que el FMI consideraba sobrevaluado"
+ ],
+ "consecuencias": [
+  "Mercado paralelo del dólar y filas en bancos desde 2023",
+  "Quiebra del Banco Fassil (2023) y límites a retiros en dólares",
+  "Filas por diésel y gasolina desde 2023",
+  "Uso del oro de las reservas para obtener divisas (Ley 1503)",
+  "Inflación en alza y caída del PIB en 2024"
+ ],
+ "hilos": [
+  "dolares",
+  "fiscal",
+  "materias_primas",
+  "inflacion",
+  "deuda"
+ ],
+ "cifras": [
+  {
+   "texto": "Reservas internacionales netas del BCB a fines de 2023 (15.123 millones en 2014)",
+   "valor": 1708.59,
+   "unidad": "millones de USD",
+   "anio": 2023,
+   "serie": "rin"
+  },
+  {
+   "texto": "Divisas (sin oro) en las reservas del BCB a fines de 2024",
+   "valor": 46.81,
+   "unidad": "millones de USD",
+   "anio": 2024,
+   "serie": "rin_divisas"
+  },
+  {
+   "texto": "Dólar paralelo (mediana P2P USDT) el 31 de diciembre de 2024",
+   "valor": 10.93,
+   "unidad": "Bs por USD",
+   "anio": 2024,
+   "serie": "paralelo"
+  },
+  {
+   "texto": "Inflación de 2024, diciembre contra diciembre",
+   "valor": 9.97385,
+   "unidad": "%",
+   "anio": 2024,
+   "serie": "fmi_weo_inflacion_fin"
+  },
+  {
+   "texto": "Peso del gas en las exportaciones de bienes en 2023 (53,8 % en 2013)",
+   "valor": 21.99,
+   "unidad": "% de lo exportado",
+   "anio": 2023,
+   "serie": "atlas_part_gas"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "FMI, Comunicado 25/018: concluye la consulta del Artículo IV de 2024 con Bolivia (reservas casi agotadas, Banco Fassil, deuda de 84 % del PIB)",
+   "url": "https://www.imf.org/en/news/articles/2025/01/28/pr25018-bolivia-imf-executive-board-concludes-2024-article-iv-consultation-with-bolivia"
+  },
+  {
+   "cita": "Bloomberg Línea, 'Bolivianos nerviosos hacen fila y buscan dólares en Banco Central', 8 de marzo de 2023",
+   "url": "https://www.bloomberglinea.com/2023/03/08/bolivianos-nerviosos-hacen-fila-y-buscan-dolares-en-banco-central/"
+  },
+  {
+   "cita": "Ley 1503 de 5 de mayo de 2023, de compra de oro destinado al fortalecimiento de las reservas internacionales, en Lexivox",
+   "url": "https://www.lexivox.org/norms/BO-L-N1503.xhtml"
+  },
+  {
+   "cita": "Los Tiempos, 'Reducen la provisión de combustibles a surtidores y crecen las filas en el eje', 5 de noviembre de 2024",
+   "url": "https://www.lostiempos.com/actualidad/economia/20241105/reducen-provision-combustibles-surtidores-crecen-filas-eje"
+  },
+  {
+   "cita": "Correo del Sur, 'Bolivia, con segundos precios más bajos de los carburantes desde 2005 y filas desde 2023', 16 de agosto de 2026",
+   "url": "https://correodelsur.com/economia/20260816/bolivia-con-segundos-precios-mas-bajos-de-los-carburantes-desde-2005-y-filas-desde-2023.html"
+  }
+ ],
+ "series": [
+  "wb_reservas",
+  "atlas_part_gas",
+  "fmi_weo_inflacion_fin"
+ ],
+ "relacionados": [
+  "caida-gas-2014",
+  "tipo-cambio-fijo-2011",
+  "inflacion-2025",
+  "crisis-2003"
+ ],
+ "pregunta": "¿Qué cree que pasó con los dólares (divisas) del Banco Central entre 2014 y 2024?",
+ "estado": "borrador"
+}

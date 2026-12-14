@@ -1,0 +1,80 @@
+{
+ "id": "tratado-chile-1904",
+ "anio_inicio": 1904,
+ "anio_fin": 1904,
+ "titulo": "Con el tratado de 1904, Bolivia reconoció la pérdida del litoral a cambio de tren y dinero",
+ "en_1_minuto": "Después de la Guerra del Pacífico (1879-1884), Chile ocupaba el litoral boliviano. En 1904, ambos países firmaron el Tratado de Paz y Amistad: Bolivia reconoció la soberanía chilena sobre ese territorio. A cambio, Chile se comprometió a construir el ferrocarril Arica-La Paz, pagar 300.000 libras esterlinas, asumir ciertas deudas bolivianas y garantizar a Bolivia el libre tránsito comercial por su territorio y sus puertos.",
+ "carriles": [
+  "politico",
+  "economico",
+  "mundo"
+ ],
+ "que_paso": "El tratado se firmó en Santiago el 20 de octubre de 1904 y se ratificó en 1905. Su artículo II reconoció como 'del dominio absoluto y perpetuo de Chile' los territorios ocupados desde el Pacto de Tregua de 1884. El artículo III obligó a Chile a construir el ferrocarril de Arica al Alto de La Paz y a garantizar intereses de otros ferrocarriles bolivianos hasta un tope de 1,7 millones de libras. El artículo IV fijó un pago de 300.000 libras en dos cuotas, el V hizo que Chile asumiera deudas bolivianas con ciertas empresas y acreedores, y el VI reconoció el libre tránsito comercial de Bolivia a perpetuidad; el VII permitió agencias aduaneras bolivianas, al inicio en Arica y Antofagasta.\n\nEl ferrocarril se inauguró en 1913 y unió La Paz con el Pacífico para atender el comercio exterior boliviano. Según la Biblioteca del Congreso de EE.UU., el pago chileno se usó para ampliar el transporte, y hacia 1920 la mayoría de las ciudades principales estaban unidas por tren. El tratado sigue en el centro de la relación entre ambos países, porque Bolivia mantiene su reclamo de una salida soberana al mar.",
+ "causas": [
+  "Derrota de Bolivia en la Guerra del Pacífico y ocupación chilena del litoral",
+  "Necesidad boliviana de una salida ferroviaria para su comercio exterior",
+  "Interés de Chile en volver definitiva la frontera",
+  "Prioridad del gobierno liberal por los ferrocarriles"
+ ],
+ "consecuencias": [
+  "Bolivia reconoció la pérdida definitiva de su litoral",
+  "Ferrocarril Arica-La Paz (1913) y libre tránsito por territorio y puertos chilenos",
+  "Recursos para transporte: hacia 1920 casi todas las ciudades principales estaban conectadas por tren",
+  "El reclamo boliviano de una salida soberana al mar sigue vigente"
+ ],
+ "hilos": [
+  "territorio",
+  "materias_primas"
+ ],
+ "cifras": [
+  {
+   "texto": "Pago en efectivo de Chile a Bolivia (art. IV, en dos cuotas de 150.000)",
+   "valor": 300000,
+   "unidad": "libras esterlinas",
+   "anio": 1904,
+   "fuente": "Tratado de Paz y Amistad de 1904 (Wikisource)",
+   "url": "https://es.wikisource.org/wiki/Tratado_de_Paz_y_Amistad_entre_Chile_y_Bolivia"
+  },
+  {
+   "texto": "Tope total de las garantías de interés de Chile a otros ferrocarriles bolivianos (art. III)",
+   "valor": 1700000,
+   "unidad": "libras esterlinas",
+   "anio": 1904,
+   "fuente": "Tratado de Paz y Amistad de 1904 (Wikisource)",
+   "url": "https://es.wikisource.org/wiki/Tratado_de_Paz_y_Amistad_entre_Chile_y_Bolivia"
+  },
+  {
+   "texto": "Indemnización total estimada, de la que se descontó el valor del tramo boliviano del ferrocarril",
+   "valor": 8.5,
+   "unidad": "millones de USD",
+   "anio": 1904,
+   "fuente": "Library of Congress, Bolivia: A Country Study",
+   "url": "https://countrystudies.us/bolivia/13.htm"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Tratado de Paz y Amistad entre Chile y Bolivia, 20 de octubre de 1904 (texto en Wikisource)",
+   "url": "https://es.wikisource.org/wiki/Tratado_de_Paz_y_Amistad_entre_Chile_y_Bolivia"
+  },
+  {
+   "cita": "Memoria Chilena (Biblioteca Nacional de Chile), \"Ferrocarril Arica-La Paz\"",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-92273.html"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Liberal Party and the Rise of Tin\"",
+   "url": "https://countrystudies.us/bolivia/13.htm"
+  }
+ ],
+ "series": [
+  "clio_estano",
+  "maddison_pib_pc"
+ ],
+ "relacionados": [
+  "acre-1903",
+  "guerra-federal-1899",
+  "guerra-chaco-1932"
+ ],
+ "pregunta": "¿Qué cree que pasó con la producción de estaño en los años después de que el tren Arica-La Paz empezó a funcionar en 1913?",
+ "estado": "borrador"
+}

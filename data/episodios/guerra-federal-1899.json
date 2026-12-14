@@ -1,0 +1,94 @@
+{
+ "id": "guerra-federal-1899",
+ "anio_inicio": 1898,
+ "anio_fin": 1899,
+ "titulo": "La Guerra Federal llevó el poder a La Paz, centro del nuevo negocio del estaño",
+ "en_1_minuto": "Entre 1898 y 1899, los liberales de La Paz y los conservadores de Sucre pelearon por la sede del gobierno. Ganaron los liberales, con el apoyo de comunidades aymaras dirigidas por Pablo Zárate Willka. Desde entonces, La Paz es la sede del Ejecutivo y del Legislativo, aunque Sucre siguió siendo la capital. El cambio coincidió con el paso de una economía basada en la plata a otra basada en el estaño.",
+ "carriles": [
+  "politico",
+  "economico",
+  "social"
+ ],
+ "que_paso": "En noviembre de 1898, el Congreso, reunido en Sucre, aprobó la Ley de Radicatoria, que fijaba a Sucre como sede permanente del gobierno. Los paceños la rechazaron y, con el Partido Liberal de José Manuel Pando, formaron una Junta Federal en La Paz. La guerra terminó el 10 de abril de 1899 con la victoria liberal en el Segundo Crucero de Paria. Las comunidades aymaras de Zárate Willka fueron decisivas, pero después sus líderes fueron perseguidos y varios, entre ellos el propio Zárate Willka, fueron ejecutados.\n\nDetrás había un cambio económico. Los conservadores estaban ligados a los dueños de minas de plata con base en Sucre; los liberales, al estaño, favorecido por el ferrocarril que llegó a Oruro en la década de 1890. Con los liberales en el poder (1899-1920), el estaño se volvió la base de las exportaciones y sus impuestos se hicieron clave para el Estado. Hacia 1924, Simón Patiño controlaba la mitad de la producción nacional de estaño.",
+ "causas": [
+  "Disputa entre las élites de Sucre y de La Paz por la sede del gobierno (Ley de Radicatoria de 1898)",
+  "Rivalidad entre conservadores ligados a la plata y liberales ligados al estaño",
+  "El ferrocarril a Oruro (década de 1890) volvió rentable la minería del estaño",
+  "Alianza de comunidades aymaras con los liberales"
+ ],
+ "consecuencias": [
+  "La Paz pasó a ser la sede del gobierno; Sucre quedó como capital y sede de la Corte Suprema",
+  "Unos 20 años de gobiernos liberales, de los más estables de la historia boliviana",
+  "El estaño reemplazó a la plata como principal producto minero de exportación",
+  "Represión de los aliados indígenas y ejecución de Zárate Willka",
+  "No se creó el Estado federal que había sido la bandera de la revuelta"
+ ],
+ "hilos": [
+  "materias_primas",
+  "territorio",
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Producción de plata en 1900",
+   "valor": 341.6,
+   "unidad": "toneladas",
+   "anio": 1900,
+   "serie": "clio_plata"
+  },
+  {
+   "texto": "Producción de plata en 1910",
+   "valor": 144.4,
+   "unidad": "toneladas",
+   "anio": 1910,
+   "serie": "clio_plata"
+  },
+  {
+   "texto": "Producción de estaño en 1900",
+   "valor": 9.2,
+   "unidad": "miles de toneladas",
+   "anio": 1900,
+   "serie": "clio_estano"
+  },
+  {
+   "texto": "Producción de estaño en 1913",
+   "valor": 26.4,
+   "unidad": "miles de toneladas",
+   "anio": 1913,
+   "serie": "clio_estano"
+  },
+  {
+   "texto": "Parte de la producción nacional de estaño en manos de Simón Patiño hacia 1924",
+   "valor": 50,
+   "unidad": "%",
+   "anio": 1924,
+   "fuente": "Library of Congress, Bolivia: A Country Study (1989)",
+   "url": "https://countrystudies.us/bolivia/13.htm"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Encyclopedia of Latin American History and Culture, \"Federalist War (1898-1899)\"",
+   "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/federalist-war-1898-1899"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Liberal Party and the Rise of Tin\" (1989)",
+   "url": "https://countrystudies.us/bolivia/13.htm"
+  },
+  {
+   "cita": "Wikipedia, \"Bolivian Civil War\" (apoyo: fechas de la Ley de Radicatoria, la Junta Federal y la batalla del 10 de abril de 1899)",
+   "url": "https://en.wikipedia.org/wiki/Bolivian_Civil_War"
+  }
+ ],
+ "series": [
+  "clio_estano",
+  "clio_plata"
+ ],
+ "relacionados": [
+  "acre-1903",
+  "tratado-chile-1904",
+  "gran-depresion-1929"
+ ],
+ "pregunta": "¿Qué cree que pasó con la producción de plata y con la de estaño entre 1900 y 1913?",
+ "estado": "borrador"
+}

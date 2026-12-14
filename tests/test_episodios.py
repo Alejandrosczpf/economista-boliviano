@@ -91,3 +91,13 @@ def test_catalogo_del_repositorio_esta_sano():
     res = EP.revisar(recientes=store.por_serie(store.leer()))
     malos = {k: v for k, v in res.items() if v}
     assert not malos, malos
+
+
+def test_markdown_legible():
+    ep = copy.deepcopy(BASE)
+    ep["cifras"].append({"texto": "inflación dic-dic", "valor": 8170.5, "unidad": "%", "anio": 1985,
+                         "fuente": "INE", "url": "https://www.ine.gob.bo"})
+    md = EP.markdown([ep], {"hiperinflacion-1985": []})
+    assert "## 1982–1985: La hiperinflación de 1985" in md
+    assert "**11.749,6 %** — serie `clio_inflacion`" in md and "[INE](https://www.ine.gob.bo)" in md
+    assert "| ✅ |" in md and "Inflación y confianza en la moneda" in md

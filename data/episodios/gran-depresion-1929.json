@@ -1,0 +1,104 @@
+{
+ "id": "gran-depresion-1929",
+ "anio_inicio": 1929,
+ "anio_fin": 1932,
+ "titulo": "La Gran Depresión hundió el estaño y llevó a Bolivia a dejar de pagar su deuda en 1931",
+ "en_1_minuto": "Entre 1918 y 1929, Bolivia producía cerca de una cuarta parte del estaño del mundo y su economía dependía de él. Con la Gran Depresión, el precio y la demanda se desplomaron: la producción cayó de 47.100 toneladas en 1929 a 15.000 en 1933. Con menos divisas e impuestos, el Estado dejó de pagar su deuda externa en 1931. Para sostener el precio, se formó un cartel internacional que redujo la producción con cuotas.",
+ "carriles": [
+  "economico",
+  "mundo",
+  "politico"
+ ],
+ "que_paso": "En la década de 1920, Bolivia creció con el estaño y se endeudó en Estados Unidos. El préstamo de banqueros estadounidenses de 1922 (conocido como préstamo Nicolaus), de 33 millones de dólares, según la Biblioteca del Congreso de EE.UU. dio a ese país control sobre la recaudación de impuestos; en 1927 llegó otro préstamo, de Dillon, Read. Según el historiador Manuel Contreras, las exportaciones de estaño se quintuplicaron entre 1900 y 1929.\n\nLa crisis mundial golpeó de lleno. Según John Hillman, desde 1929 el precio del estaño cayó hacia 200 libras por tonelada. La producción boliviana se redujo a un tercio entre 1929 y 1933 y el PIB por persona cayó más de un quinto entre 1929 y 1932. Con exportaciones e ingresos fiscales en picada, en 1931 dejaron de pagarse los bonos en dólares, que siguieron impagos hasta un acuerdo de 1948. A comienzos de 1931 se organizó un cartel internacional del estaño que redujo la producción; según Hillman, Bolivia fue su mayor beneficiaria y hacia 1934 los precios y los ingresos reales volvieron a niveles parecidos a los de mediados de los años 20.",
+ "causas": [
+  "Dependencia extrema del estaño",
+  "Fuerte endeudamiento externo en los años 20 (préstamos de 1922 y 1927)",
+  "Desplome de la demanda mundial y del precio del estaño desde 1929",
+  "Ingresos del Estado muy atados a los impuestos mineros"
+ ],
+ "consecuencias": [
+  "Cesación de pagos de la deuda externa en 1931, que duró hasta el acuerdo de 1948",
+  "Producción de estaño reducida a un tercio (1929-1933)",
+  "Caída de más de un quinto del PIB por persona (1929-1932)",
+  "Cartel internacional del estaño (1931), del que Bolivia fue la mayor beneficiaria según Hillman",
+  "Malestar social y político que precedió a la Guerra del Chaco"
+ ],
+ "hilos": [
+  "materias_primas",
+  "deuda",
+  "fiscal",
+  "dolares"
+ ],
+ "cifras": [
+  {
+   "texto": "Producción de estaño en 1929 (máximo de la época)",
+   "valor": 47.1,
+   "unidad": "miles de toneladas",
+   "anio": 1929,
+   "serie": "clio_estano"
+  },
+  {
+   "texto": "Producción de estaño en 1933",
+   "valor": 15,
+   "unidad": "miles de toneladas",
+   "anio": 1933,
+   "serie": "clio_estano"
+  },
+  {
+   "texto": "PIB por persona en 1932 (era 2.426 en 1929)",
+   "valor": 1879,
+   "unidad": "USD de 2011 PPA",
+   "anio": 1932,
+   "serie": "maddison_pib_pc"
+  },
+  {
+   "texto": "Deuda pública en 1932",
+   "valor": 170.1772164,
+   "unidad": "% del PIB",
+   "anio": 1932,
+   "serie": "clio_deuda_pib"
+  },
+  {
+   "texto": "Préstamo de banqueros estadounidenses de 1922 (préstamo Nicolaus)",
+   "valor": 33,
+   "unidad": "millones de USD",
+   "anio": 1922,
+   "fuente": "Library of Congress, Bolivia: A Country Study",
+   "url": "https://countrystudies.us/bolivia/14.htm"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Manuel E. Contreras, \"Debt, Taxes, and War: The Political Economy of Bolivia, c. 1920-1935\", Journal of Latin American Studies 22, 1990",
+   "url": "https://www.cambridge.org/core/journals/journal-of-latin-american-studies/article/debt-taxes-and-war-the-political-economy-of-bolivia-c-19201935/3B68B193633EFE25118E10F94BBAE538"
+  },
+  {
+   "cita": "John Hillman, \"Bolivia and the International Tin Cartel, 1931-1941\", Journal of Latin American Studies 20(1), 1988",
+   "url": "https://www.cambridge.org/core/journals/journal-of-latin-american-studies/article/bolivia-and-the-international-tin-cartel-19311941/63492A987C5E34C4A3F07FFB14DD1559"
+  },
+  {
+   "cita": "Foreign Relations of the United States 1948, vol. IX, doc. 242: \"These bonds have been in default since 1931\"",
+   "url": "https://history.state.gov/historicaldocuments/frus1948v09/d242"
+  },
+  {
+   "cita": "FRUS 1922, vol. I, \"Contract for a loan to Bolivia by American bankers, May 31, 1922\"",
+   "url": "https://history.state.gov/historicaldocuments/frus1922v01/ch19"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Republican Party and the Great Depression\"",
+   "url": "https://countrystudies.us/bolivia/14.htm"
+  }
+ ],
+ "series": [
+  "clio_estano",
+  "maddison_pib_pc",
+  "clio_deuda_pib"
+ ],
+ "relacionados": [
+  "guerra-chaco-1932",
+  "guerra-federal-1899",
+  "crisis-estano-1985"
+ ],
+ "pregunta": "¿Qué cree que pasó con la producción de estaño de Bolivia entre 1929 y 1933?",
+ "estado": "borrador"
+}

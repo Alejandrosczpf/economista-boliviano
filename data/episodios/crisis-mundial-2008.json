@@ -1,0 +1,87 @@
+{
+ "id": "crisis-mundial-2008",
+ "anio_inicio": 2008,
+ "anio_fin": 2009,
+ "titulo": "La crisis mundial de 2009 golpeó las exportaciones, pero Bolivia siguió creciendo",
+ "en_1_minuto": "En 2008 estalló en Estados Unidos una crisis financiera que llevó al mundo a una recesión. Bolivia la sintió por el comercio: bajaron los precios de sus materias primas, Brasil compró menos gas y llegaron menos remesas. Pero sus bancos casi no estaban conectados con los mercados financieros internacionales y el país tenía reservas acumuladas en la bonanza. Por eso, en 2009 la economía creció 3,4 %, la tasa más alta de América del Sur según el Banco Central de Bolivia (BCB).",
+ "carriles": [
+  "economico",
+  "mundo"
+ ],
+ "que_paso": "La crisis financiera que estalló en Estados Unidos en 2008 se convirtió en una recesión mundial. A Bolivia el golpe le llegó por tres vías: precios más bajos de minerales y gas, menos compras de gas de Brasil y caída de las remesas (el dinero que envían los bolivianos que trabajan en el exterior), que según el BCB bajaron 6,8 % en 2009. Las exportaciones de bienes pasaron de 6.164 millones de dólares en 2008 a 4.627 millones en 2009.\n\nAun así, el impacto fue menor que en otros países. Según el FMI, el sistema financiero apenas fue afectado porque estaba poco integrado a los mercados internacionales de capital. El Gobierno protegió el gasto social y la inversión pública, y desde octubre de 2008 el BCB mantuvo el boliviano prácticamente fijo frente al dólar. La inflación, que en 2008 había promediado 14 %, bajó a 0,3 % a fines de 2009, y las reservas siguieron creciendo.",
+ "causas": [
+  "Crisis financiera en Estados Unidos y Europa (2008) que derivó en una recesión mundial",
+  "Caída de los precios internacionales de minerales, petróleo y gas",
+  "Menor demanda de gas de Brasil y menos remesas de los migrantes"
+ ],
+ "consecuencias": [
+  "Las exportaciones de bienes cayeron cerca de una cuarta parte en 2009",
+  "El crecimiento se moderó, pero Bolivia no entró en recesión",
+  "Desde octubre de 2008 el tipo de cambio quedó prácticamente fijo",
+  "Las reservas siguieron subiendo y llegaron a 8.580 millones de dólares a fines de 2009"
+ ],
+ "hilos": [
+  "materias_primas",
+  "dolares"
+ ],
+ "cifras": [
+  {
+   "texto": "Crecimiento del PIB en 2009",
+   "valor": 3.35699958346049,
+   "unidad": "% real",
+   "anio": 2009,
+   "serie": "wb_pib_crec"
+  },
+  {
+   "texto": "Exportaciones de bienes en 2008",
+   "valor": 6164,
+   "unidad": "millones de USD",
+   "anio": 2008,
+   "serie": "atlas_exportaciones"
+  },
+  {
+   "texto": "Exportaciones de bienes en 2009",
+   "valor": 4626.9,
+   "unidad": "millones de USD",
+   "anio": 2009,
+   "serie": "atlas_exportaciones"
+  },
+  {
+   "texto": "Inflación promedio de 2008",
+   "valor": 14.0068107702519,
+   "unidad": "%",
+   "anio": 2008,
+   "serie": "wb_inflacion"
+  },
+  {
+   "texto": "Reservas internacionales netas del BCB a fines de 2009",
+   "valor": 8580.1,
+   "unidad": "millones de USD",
+   "anio": 2009,
+   "serie": "rin"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "FMI, Nota de Información al Público 10/09: concluye la consulta del Artículo IV de 2009 con Bolivia (enero de 2010)",
+   "url": "https://www.imf.org/en/news/articles/2015/09/28/04/53/pn1009"
+  },
+  {
+   "cita": "Banco Central de Bolivia, Memoria 2009, capítulo 1: entorno internacional (crecimiento más alto de América del Sur en 2009; remesas −6,8 %)",
+   "url": "https://www.bcb.gob.bo/webdocs/publicacionesbcb/gestion2009_cap1.pdf"
+  }
+ ],
+ "series": [
+  "wb_pib_crec",
+  "atlas_exportaciones",
+  "wb_reservas"
+ ],
+ "relacionados": [
+  "bonanza-2006",
+  "nacionalizacion-2006",
+  "caida-gas-2014",
+  "pandemia-2020"
+ ],
+ "pregunta": "¿Qué cree que pasó con el crecimiento de Bolivia en 2009, cuando la economía mundial entró en recesión?",
+ "estado": "borrador"
+}

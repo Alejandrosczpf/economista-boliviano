@@ -1,0 +1,107 @@
+{
+ "id": "nacionalizacion-2006",
+ "anio_inicio": 2005,
+ "anio_fin": 2006,
+ "titulo": "Con el perdón de deuda y la nacionalización del gas, el Estado ganó renta y redujo deuda",
+ "en_1_minuto": "En pocos años coincidieron dos cambios. Los organismos internacionales perdonaron gran parte de la deuda externa de Bolivia (iniciativas HIPC y MDRI). Y el Estado subió su parte de la renta del gas: primero con un impuesto de 32 % en 2005 y luego con el Decreto 28701 del 1 de mayo de 2006, que nacionalizó los hidrocarburos y obligó a las petroleras a firmar contratos nuevos.",
+ "carriles": [
+  "economico",
+  "politico",
+  "mundo"
+ ],
+ "que_paso": "Bolivia entró a la iniciativa para países pobres muy endeudados (HIPC). En junio de 2001 cumplió sus condiciones: según el FMI, el alivio de todos sus acreedores sería de US$ 1.200 millones en pagos futuros, unos US$ 2.000 millones con el alivio anterior, y la deuda externa se reducía a la mitad. En diciembre de 2005 el FMI aprobó perdonar el 100 % de lo que Bolivia le debía por préstamos anteriores a 2005 (MDRI, unos US$ 231 millones). Según Clio Infra, la deuda del gobierno central pasó de 83 % del PIB en 2005 a 41 % en 2007.\n\nEn el gas, la Ley 3058 (mayo de 2005) creó el Impuesto Directo a los Hidrocarburos (IDH) de 32 %, que se sumó a las regalías de 18 %; el presidente Carlos Mesa no la promulgó y lo hizo el presidente del Congreso, Hormando Vaca Díez. Ya con Evo Morales, el DS 28701 \"Héroes del Chaco\" (1 de mayo de 2006) declaró que el Estado recuperaba la propiedad y el control de los hidrocarburos: YPFB pasó a vender toda la producción; en los grandes campos el Estado se quedaba con el 82 % del valor en la transición; las empresas tenían 180 días para firmar contratos nuevos, y YPFB debía controlar al menos 50 % más una acción de Chaco, Andina, Transredes y otras.",
+ "causas": [
+  "Deuda externa alta tras décadas de préstamos y crisis",
+  "Programas internacionales de alivio de deuda para países pobres (HIPC y MDRI)",
+  "Demanda social desde 2003 de recuperar la renta del gas",
+  "Ley de Hidrocarburos 3058 de 2005, aprobada tras la crisis de 2003",
+  "Llegada de un gobierno que prometió nacionalizar los hidrocarburos"
+ ],
+ "consecuencias": [
+  "Caída fuerte de la deuda pública como proporción del PIB",
+  "El FMI registra superávit fiscal en 2006 (4 % del PIB) tras años de déficit",
+  "Las petroleras debían firmar contratos nuevos con YPFB en 180 días o dejar de operar",
+  "YPFB volvió a ser la empresa central del sector",
+  "Las acciones de los bolivianos en Chaco, Andina y Transredes pasaron gratis a YPFB (DS 28701, art. 6)"
+ ],
+ "hilos": [
+  "deuda",
+  "fiscal",
+  "materias_primas",
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Deuda bruta del gobierno central en 2005",
+   "valor": 82.66336,
+   "unidad": "% del PIB",
+   "anio": 2005,
+   "serie": "clio_deuda_pib"
+  },
+  {
+   "texto": "Deuda bruta del gobierno central en 2007",
+   "valor": 40.8016,
+   "unidad": "% del PIB",
+   "anio": 2007,
+   "serie": "clio_deuda_pib"
+  },
+  {
+   "texto": "Alivio del FMI a Bolivia bajo la MDRI (100 % de la deuda contraída antes de 2005)",
+   "valor": 231,
+   "unidad": "millones de USD (aprox.)",
+   "anio": 2005,
+   "fuente": "FMI, Comunicado de prensa 05/289",
+   "url": "https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr05289"
+  },
+  {
+   "texto": "Parte del valor de la producción para el Estado en los grandes campos de gas, durante la transición",
+   "valor": 82,
+   "unidad": "%",
+   "anio": 2006,
+   "fuente": "DS 28701, art. 4",
+   "url": "https://www.lexivox.org/norms/BO-DS-28701.html"
+  },
+  {
+   "texto": "Saldo fiscal del gobierno general en 2006 (positivo = superávit)",
+   "valor": 3.992605,
+   "unidad": "% del PIB",
+   "anio": 2006,
+   "serie": "fmi_weo_balance"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Decreto Supremo 28701 \"Héroes del Chaco\", 1 de mayo de 2006 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-DS-28701.html"
+  },
+  {
+   "cita": "Ley 3058 de Hidrocarburos, 17 de mayo de 2005 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-L-3058.html"
+  },
+  {
+   "cita": "FMI, Comunicado de prensa 01/29 (8 de junio de 2001): Bolivia alcanza el punto de culminación de la iniciativa HIPC ampliada",
+   "url": "https://www.imf.org/en/news/articles/2015/09/14/01/49/pr0129"
+  },
+  {
+   "cita": "FMI, Comunicado de prensa 05/289 (23 de diciembre de 2005): alivio del 100 % de la deuda de Bolivia con el FMI (MDRI)",
+   "url": "https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr05289"
+  },
+  {
+   "cita": "CIDOB, Biografías de líderes políticos: Carlos Mesa Gisbert (Ley de Hidrocarburos de 2005)",
+   "url": "https://www.cidob.org/biografias_lideres_politicos/america_del_sur/bolivia/carlos_mesa_gisbert"
+  }
+ ],
+ "series": [
+  "clio_deuda_pib",
+  "fmi_weo_balance",
+  "atlas_part_gas"
+ ],
+ "relacionados": [
+  "crisis-2003",
+  "capitalizacion-1994",
+  "bonanza-2006",
+  "ypfb-1937"
+ ],
+ "pregunta": "¿Qué cree que pasó con la deuda del gobierno como porcentaje del PIB entre 2005 y 2007?",
+ "estado": "borrador"
+}

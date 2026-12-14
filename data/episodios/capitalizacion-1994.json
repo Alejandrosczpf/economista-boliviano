@@ -1,0 +1,107 @@
+{
+ "id": "capitalizacion-1994",
+ "anio_inicio": 1994,
+ "anio_fin": 1997,
+ "titulo": "Las reformas de 1994-1996 trajeron inversión privada y dejaron un costo fiscal duradero",
+ "en_1_minuto": "Entre 1994 y 1996 Bolivia cambió tres reglas grandes. Con la Ley de Capitalización, inversionistas privados pusieron capital nuevo en cinco empresas públicas a cambio de la mitad de sus acciones y de su manejo. La Participación Popular mandó el 20 % de los impuestos nacionales a los municipios. Y la reforma de pensiones reemplazó el sistema de jubilación antiguo por cuentas individuales manejadas por las AFP.",
+ "carriles": [
+  "economico",
+  "politico",
+  "social"
+ ],
+ "que_paso": "La Ley 1544 (marzo de 1994) autorizó convertir empresas estatales en sociedades mixtas y \"capitalizarlas\". Capitalizar no era vender: el inversionista ponía dinero nuevo dentro de la empresa (no en el Tesoro) a cambio del 50 % de las acciones y de su administración. Se capitalizaron YPFB, ENDE, ENTEL, ENFE y el LAB. Según Quintana (2006), con datos de Fundación Milenio, los aportes sumaron US$ 1.671 millones; la mitad, en hidrocarburos. El otro 50 % de las acciones se transfirió a los bolivianos mayores de edad, y sus dividendos se destinaron al Bonosol, un pago anual a los mayores de 65 años.\n\nLa Ley 1551 de Participación Popular (abril de 1994) entregó a los gobiernos municipales el 20 % de la recaudación nacional, repartido según su población. La Ley de Pensiones 1732 (noviembre de 1996) creó cuentas individuales: cada trabajador aporta el 10 % de su salario a una cuenta propia manejada por una AFP (administradora de fondos de pensiones). Según Jemio y Wiebelt (2003), el costo de transición de esta reforma (el Estado siguió pagando las jubilaciones del sistema antiguo) subió el déficit fiscal en 4 % del PIB.",
+ "causas": [
+  "Empresas estatales con déficit: en conjunto perdieron US$ 99,8 millones en 1993 (Quintana, Cuadro 1)",
+  "La capitalización era parte del programa de gobierno \"Plan de Todos\" de Gonzalo Sánchez de Lozada, según Quintana",
+  "Necesidad de capital en YPFB, entre otras cosas para concluir el proyecto de gas con Brasil (Quintana)",
+  "Sistemas de jubilación de reparto (los activos pagan a los jubilados) en crisis por el envejecimiento, según los defensores de la reforma citados por Quintana"
+ ],
+ "consecuencias": [
+  "Inversión de las empresas capitalizadas: US$ 2.074 millones entre 1996 y junio de 2001, frente a US$ 956 millones en 1990-1995 (Quintana, sin contar el LAB)",
+  "Los municipios de todo el país pasaron a recibir el 20 % de la recaudación nacional según su población",
+  "Costo de transición de pensiones que pesó en los déficits fiscales de fines de los 90 y comienzos de los 2000 (Jemio y Wiebelt, 2003)",
+  "Según el analista Scott-Moreno, citado por Quintana, en 1997 las AFP tuvieron que prestarse más de US$ 40 millones para pagar el Bonosol",
+  "La capitalización de hidrocarburos fue revertida en 2006: el DS 28701 pasó a YPFB las acciones de los bolivianos en Chaco, Andina y Transredes"
+ ],
+ "hilos": [
+  "instituciones",
+  "fiscal",
+  "territorio",
+  "materias_primas"
+ ],
+ "cifras": [
+  {
+   "texto": "Aportes comprometidos por los inversionistas en las cinco empresas capitalizadas",
+   "valor": 1671.27,
+   "unidad": "millones de USD",
+   "anio": 1997,
+   "fuente": "Quintana Orsini (2006), Cuadro 5, con datos de Salinas, Lema y Espinoza, La capitalización cinco años después (Fundación Milenio, 2002)",
+   "url": "https://repositorio.uasb.edu.ec/bitstream/10644/200/1/SM75-Quintana-La%20capitalizaci%c3%b3n%20boliviana%201994-2005.pdf"
+  },
+  {
+   "texto": "Parte de la recaudación nacional que la Participación Popular entrega a los municipios",
+   "valor": 20,
+   "unidad": "%",
+   "anio": 1994,
+   "fuente": "Ley 1551 de Participación Popular, art. 20",
+   "url": "https://www.lexivox.org/norms/BO-L-1551.html"
+  },
+  {
+   "texto": "Aporte mensual del trabajador a su cuenta individual de pensiones",
+   "valor": 10,
+   "unidad": "% del salario",
+   "anio": 1996,
+   "fuente": "Ley 1732 de Pensiones, art. 14",
+   "url": "https://www.lexivox.org/norms/BO-L-1732.html"
+  },
+  {
+   "texto": "Aumento del déficit fiscal atribuido al costo de transición de la reforma de pensiones (estimación publicada en 2003)",
+   "valor": 4,
+   "unidad": "% del PIB",
+   "anio": 2003,
+   "fuente": "Jemio y Wiebelt (2003), Documento de Trabajo IISEC-UCB 01/03",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/2003-1.pdf"
+  },
+  {
+   "texto": "Saldo fiscal del gobierno general en 1998 (negativo = déficit)",
+   "valor": -4.563276,
+   "unidad": "% del PIB",
+   "anio": 1998,
+   "serie": "fmi_weo_balance"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Ley 1544 de Capitalización, 21 de marzo de 1994 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-L-1544.html"
+  },
+  {
+   "cita": "Ley 1551 de Participación Popular, 20 de abril de 1994 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-L-1551.html"
+  },
+  {
+   "cita": "Ley 1732 de Pensiones, 29 de noviembre de 1996 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-L-1732.html"
+  },
+  {
+   "cita": "Quintana Orsini, C. (2006). La capitalización boliviana (1994-2005). Serie Magíster 75, Universidad Andina Simón Bolívar, Quito",
+   "url": "https://repositorio.uasb.edu.ec/bitstream/10644/200/1/SM75-Quintana-La%20capitalizaci%c3%b3n%20boliviana%201994-2005.pdf"
+  },
+  {
+   "cita": "Jemio, L. C. y Wiebelt, M. (2003). ¿Existe espacio para políticas anti-shocks en Bolivia? Documento de Trabajo 01/03, IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/2003-1.pdf"
+  }
+ ],
+ "series": [
+  "fmi_weo_balance",
+  "wb_pib_crec"
+ ],
+ "relacionados": [
+  "decreto-21060",
+  "gasoducto-brasil-1999",
+  "crisis-2003",
+  "nacionalizacion-2006"
+ ],
+ "pregunta": "Después de la reforma de pensiones de 1996, ¿qué cree que pasó con el déficit fiscal del Estado entre 1997 y 2002: bajó, se mantuvo o subió?",
+ "estado": "borrador"
+}

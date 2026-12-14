@@ -1,0 +1,86 @@
+{
+ "id": "ypfb-1937",
+ "anio_inicio": 1936,
+ "anio_fin": 1937,
+ "titulo": "Tras el Chaco, el Estado creó YPFB y expropió a la Standard Oil para controlar el petróleo",
+ "en_1_minuto": "Después de la Guerra del Chaco creció el rechazo a la Standard Oil, la petrolera estadounidense que operaba en Bolivia. En diciembre de 1936, el gobierno militar de David Toro creó Yacimientos Petrolíferos Fiscales Bolivianos (YPFB). En marzo de 1937 anuló la concesión de la Standard Oil, acusándola de ocultar producción para no pagar impuestos, y pasó sus bienes al Estado. En 1942, Bolivia aceptó pagarle 1,5 millones de dólares más intereses.",
+ "carriles": [
+  "politico",
+  "economico",
+  "mundo"
+ ],
+ "que_paso": "La Standard Oil Company of Bolivia, filial de la Standard Oil de Nueva Jersey, tenía pozos en el sur del país. Tras la guerra se la acusaba, entre otras cosas, de haber vendido petróleo a Paraguay a través de intermediarios argentinos. El 17 de mayo de 1936, el coronel David Toro tomó el poder con un programa de 'socialismo militar' que prometía control estatal de los recursos naturales.\n\nUn decreto ley del 21 de diciembre de 1936 creó YPFB. El 13 de marzo de 1937, una resolución del gobierno anuló la concesión de la Standard Oil por 'defraudación' al Estado: sostenía que la empresa produjo y exportó petróleo de los pozos de Bermejo en 1925 y 1926 sin pagar impuestos ni regalías. Todos sus bienes pasaron al Estado, y YPFB podía usarlos. Estados Unidos reclamó y hubo años de negociación. El 27 de enero de 1942, en Río de Janeiro, Bolivia firmó un acuerdo para pagar 1,5 millones de dólares más 3 % de interés anual desde 1937 por los derechos, bienes, mapas y estudios geológicos de la empresa; el gobierno lo aprobó en febrero de 1942.",
+ "causas": [
+  "Rechazo a la Standard Oil por su papel durante la Guerra del Chaco",
+  "Acusación de que produjo y exportó petróleo sin pagar impuestos ni regalías (1925-1926)",
+  "Nacionalismo de posguerra y llegada de militares reformistas al poder (1936)",
+  "Búsqueda de control estatal sobre los recursos naturales"
+ ],
+ "consecuencias": [
+  "YPFB pasó a ser la empresa petrolera del Estado",
+  "Conflicto con Estados Unidos, cerrado en 1942 con un pago de 1,5 millones de dólares más intereses",
+  "Primer antecedente de las nacionalizaciones petroleras de 1969 y 2006",
+  "El petróleo quedó ligado a la idea de soberanía económica"
+ ],
+ "hilos": [
+  "materias_primas",
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Pago acordado por Bolivia a la Standard Oil en Río de Janeiro (más 3 % de interés anual desde el 13-mar-1937)",
+   "valor": 1500000,
+   "unidad": "USD",
+   "anio": 1942,
+   "fuente": "Foreign Relations of the United States 1942, vol. V, doc. 542",
+   "url": "https://history.state.gov/historicaldocuments/frus1942v05/d542"
+  },
+  {
+   "texto": "Índice de democracia Polity2 en 1935, antes del golpe militar",
+   "valor": 2,
+   "unidad": "índice de -10 a 10",
+   "anio": 1935,
+   "serie": "clio_polity2"
+  },
+  {
+   "texto": "Índice de democracia Polity2 en 1936, con el gobierno militar de Toro",
+   "valor": -5,
+   "unidad": "índice de -10 a 10",
+   "anio": 1936,
+   "serie": "clio_polity2"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Resolución Ejecutiva del 13 de marzo de 1937 que anula la concesión de la Standard Oil Company of Bolivia (FRUS 1937, vol. V, doc. 293)",
+   "url": "https://history.state.gov/historicaldocuments/frus1937v05/d293"
+  },
+  {
+   "cita": "Estatutos de YPFB, DS 28324 (2005), art. 1: \"YPFB es una empresa creada por Decreto Ley de 21 de diciembre de 1936\"",
+   "url": "https://bolivia.infoleyes.com/norma/22/estatutos-ypfb-28324"
+  },
+  {
+   "cita": "FRUS 1942, vol. V, doc. 542: texto del acuerdo de Río de Janeiro sobre la Standard Oil (27-ene-1942)",
+   "url": "https://history.state.gov/historicaldocuments/frus1942v05/d542"
+  },
+  {
+   "cita": "FRUS 1942, vol. V, doc. 543: el gobierno boliviano aprueba el acuerdo firmado en Río el 27 de enero; puesto en vigor por decreto del 24-feb-1942",
+   "url": "https://history.state.gov/historicaldocuments/frus1942v05/d543"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"Prelude to Revolution, 1935-52\"",
+   "url": "https://countrystudies.us/bolivia/16.htm"
+  }
+ ],
+ "series": [
+  "clio_polity2",
+  "clio_inflacion"
+ ],
+ "relacionados": [
+  "guerra-chaco-1932",
+  "gulf-1969",
+  "nacionalizacion-2006"
+ ],
+ "pregunta": "¿Qué cree que pasó con el índice de democracia de Bolivia cuando los militares tomaron el poder en 1936?",
+ "estado": "borrador"
+}

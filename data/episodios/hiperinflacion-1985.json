@@ -1,0 +1,99 @@
+{
+ "id": "hiperinflacion-1985",
+ "anio_inicio": 1982,
+ "anio_fin": 1985,
+ "titulo": "Sin crédito ni impuestos, el Estado imprimió dinero: inflación de casi 11.750 % en 1985",
+ "en_1_minuto": "Entre 1982 y 1985 Bolivia sufrió una de las peores inflaciones del siglo XX, y según Morales y Sachs la única de ese siglo que no nació de una guerra o una revolución. Sin préstamos externos y con impuestos que casi desaparecían, el gobierno pagaba sus gastos imprimiendo billetes. Los precios llegaron a subir 183 % en un solo mes (febrero de 1985). El gobierno de Siles Zuazo intentó seis planes de estabilización y todos fracasaron.",
+ "carriles": [
+  "economico",
+  "politico",
+  "social"
+ ],
+ "que_paso": "Desde 1982 los préstamos externos casi dejaron de llegar y Bolivia debía seguir pagando intereses. Para cubrir el hueco, el Banco Central prestaba al gobierno y a las empresas estatales emitiendo billetes: ese 'señoraje' (ganancia por imprimir dinero) rondó el 12 % del producto por año hasta 1985. Con la inflación, los impuestos se cobraban tarde y valían cada vez menos: los ingresos del Tesoro cayeron de más de 9 % del PIB en 1980 a 1,4 % a inicios de 1985. Así, más inflación traía menos impuestos y más billetes.\n\nSiles Zuazo lanzó paquetes en noviembre de 1982, noviembre de 1983, abril, agosto y noviembre de 1984 y febrero de 1985. Según Morales (1986), cada uno bajaba la inflación unas pocas semanas, pero la caída de los salarios reales traía conflictos laborales; según Morales y Sachs (1987), la oposición en el Congreso y las huelgas de la COB hicieron fracasar los ajustes. En mayo de 1984 el país dejó de pagar a los bancos extranjeros. Entre abril de 1984 y agosto de 1985 los precios se multiplicaron por 623. Presionado por la oposición, el gobierno adelantó las elecciones a 1985.",
+ "causas": [
+  "Caída del financiamiento externo mientras seguía el pago de intereses de la deuda",
+  "Derrumbe de la recaudación de impuestos por la propia inflación (efecto Olivera-Tanzi)",
+  "Déficit fiscal financiado con emisión de dinero del Banco Central",
+  "Gobierno de coalición débil, Congreso opositor y fuertes demandas salariales",
+  "Indexación de salarios y precios controlados que alimentaban la espiral"
+ ],
+ "consecuencias": [
+  "El PIB cayó todos los años entre 1982 y 1986",
+  "La gente dejó de usar pesos: el dinero amplio bajó de 27 % a 12 % del PIB entre 1982 y 1985",
+  "Pérdida fuerte de salarios reales y huelgas generales",
+  "Elecciones adelantadas en 1985 y llegada de Víctor Paz Estenssoro"
+ ],
+ "hilos": [
+  "inflacion",
+  "fiscal",
+  "deuda",
+  "dolares",
+  "informalidad"
+ ],
+ "cifras": [
+  {
+   "texto": "Inflación promedio de 1985",
+   "valor": 11749.6396321438,
+   "unidad": "%",
+   "anio": 1985,
+   "serie": "wb_inflacion"
+  },
+  {
+   "texto": "Inflación de diciembre de 1984 a diciembre de 1985",
+   "valor": 8170.525199,
+   "unidad": "%",
+   "anio": 1985,
+   "serie": "fmi_weo_inflacion_fin"
+  },
+  {
+   "texto": "Inflación mensual máxima, febrero de 1985",
+   "valor": 182.77,
+   "unidad": "% en un mes",
+   "anio": 1985,
+   "fuente": "Morales (1986), IISEC-UCB, Cuadro 2",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf"
+  },
+  {
+   "texto": "Ingresos del Tesoro en el primer trimestre de 1985 (más de 9 % en 1980)",
+   "valor": 1.4,
+   "unidad": "% del PIB",
+   "anio": 1985,
+   "fuente": "Morales y Sachs (1987), IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "texto": "Dinero amplio en 1985 (27,1 % en 1982): la gente huyó del peso",
+   "valor": 12.1420479980102,
+   "unidad": "% del PIB",
+   "anio": 1985,
+   "serie": "wb_dinero_amplio_pib"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Morales, J. A. (1986). Crisis y política económica en Bolivia de 1982 a 1985. Documento de Trabajo 08/86, IISEC-UCB (Cuadros 1 y 2: inflación, tipo de cambio, déficit e inflación mensual máxima de febrero de 1985).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB (señoraje, caída de la recaudación, planes de estabilización, Cuadro 2).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "Sachs, J. (1986). The Bolivian Hyperinflation and Stabilization. NBER Working Paper 2073 (resumen).",
+   "url": "https://ideas.repec.org/p/nbr/nberwo/2073.html"
+  }
+ ],
+ "series": [
+  "wb_inflacion",
+  "fmi_weo_inflacion_fin",
+  "wb_dinero_amplio_pib"
+ ],
+ "relacionados": [
+  "crisis-deuda-1982",
+  "decreto-21060",
+  "estabilizacion-1956",
+  "inflacion-2025"
+ ],
+ "pregunta": "Cuando los precios suben miles de por ciento al año, ¿qué cree que pasa con la cantidad de dinero que la gente quiere guardar en pesos?",
+ "estado": "borrador"
+}

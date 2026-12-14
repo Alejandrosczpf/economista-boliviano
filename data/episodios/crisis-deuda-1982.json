@@ -1,0 +1,97 @@
+{
+ "id": "crisis-deuda-1982",
+ "anio_inicio": 1978,
+ "anio_fin": 1982,
+ "titulo": "Golpes, fuga de capitales y fin del crédito externo dejaron a Bolivia sin dólares en 1982",
+ "en_1_minuto": "Tras la salida de Banzer, Bolivia tuvo nueve jefes de Estado en cuatro años, entre golpes y elecciones anuladas. A la vez subieron las tasas de interés en el mundo y los bancos dejaron de prestar a América Latina. Sin crédito y con fuga de capitales, faltaron dólares y el gobierno empezó a imprimir dinero. En octubre de 1982 volvió la democracia con Hernán Siles Zuazo, que en noviembre convirtió a pesos las deudas y depósitos en dólares: la desdolarización.",
+ "carriles": [
+  "economico",
+  "politico",
+  "mundo"
+ ],
+ "que_paso": "Las elecciones de 1978 se anularon por acusaciones de fraude y siguieron golpes, presidentes interinos y elecciones sin ganador claro. En 1980 el general Luis García Meza derrocó a la presidenta interina Lydia Gueiler; según Morales y Sachs (1987), la prensa internacional acusó a su gobierno de vínculos con el negocio de la cocaína y quedó casi sin apoyo externo. La fuga de capitales (dinero que sale del país) llegó a 590 millones de dólares en 1980-1981, cerca de 10 % del PIB, y los bancos extranjeros dejaron de prestar. En 1982 se vivía una de las fases más agudas de la crisis mundial de la deuda: el crédito se cerró.\n\nEn febrero de 1982 el peso se devaluó 43 % y en marzo el sistema cambiario colapsó: hubo un dólar oficial y otro libre, y entre febrero y octubre el dólar paralelo se multiplicó por cinco. En octubre de 1982 asumió Siles Zuazo, elegido por el Congreso surgido de las elecciones de 1980. El 3 de noviembre, el DS 19249 convirtió a pesos las deudas y depósitos en dólares y prohibió operar en moneda extranjera dentro del país. Según Morales (1986), la medida alivió a los deudores pero aceleró la fuga de capitales, y los pequeños ahorristas perdieron mucho.",
+ "causas": [
+  "Deuda alta heredada de los años 70 y exportaciones insuficientes para pagarla",
+  "Alza de las tasas de interés internacionales y cierre del crédito externo en 1982",
+  "Inestabilidad política extrema: golpes de Estado y gobiernos sin apoyo internacional",
+  "Fuga de capitales por desconfianza en el peso y en los gobiernos"
+ ],
+ "consecuencias": [
+  "El PIB cayó casi 4 % en 1982 y la inflación superó el 100 %",
+  "Retorno a la democracia en octubre de 1982; desde entonces no hubo más gobiernos militares",
+  "Desdolarización de noviembre de 1982: pérdidas para pequeños ahorristas y más fuga de capitales",
+  "El gobierno pasó a financiarse imprimiendo dinero, camino a la hiperinflación"
+ ],
+ "hilos": [
+  "deuda",
+  "dolares",
+  "instituciones",
+  "inflacion",
+  "fiscal"
+ ],
+ "cifras": [
+  {
+   "texto": "Fuga de capitales (errores y omisiones de la balanza de pagos) en 1980 y 1981 sumados, cerca de 10 % del PIB de 1980",
+   "valor": 590,
+   "unidad": "millones de USD",
+   "anio": 1981,
+   "fuente": "Morales y Sachs (1987), IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "texto": "Dólar paralelo promedio en 1982, frente a 68,7 del oficial",
+   "valor": 144,
+   "unidad": "pesos bolivianos por USD",
+   "anio": 1982,
+   "fuente": "Morales (1986), IISEC-UCB, Cuadro 1",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf"
+  },
+  {
+   "texto": "Crecimiento del PIB en 1982",
+   "valor": -3.93873792499589,
+   "unidad": "% real",
+   "anio": 1982,
+   "serie": "wb_pib_crec"
+  },
+  {
+   "texto": "Inflación promedio de 1982",
+   "valor": 123.535718565329,
+   "unidad": "%",
+   "anio": 1982,
+   "serie": "wb_inflacion"
+  },
+  {
+   "texto": "Índice de democracia Polity2 en 1982 (era -7 en 1981)",
+   "valor": 8,
+   "unidad": "escala -10 a 10",
+   "anio": 1982,
+   "serie": "clio_polity2"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB (cronología política, fuga de capitales de 1980-1981, cierre del crédito).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "Morales, J. A. (1986). Crisis y política económica en Bolivia de 1982 a 1985. Documento de Trabajo 08/86, IISEC-UCB (devaluación de febrero de 1982, colapso cambiario de marzo y desdolarización).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf"
+  },
+  {
+   "cita": "Decreto Supremo 19249 de 3 de noviembre de 1982 (desdolarización), texto en Pixilegal.",
+   "url": "https://www.pixilegal.com/normativa/decreto-19249-1982-11-03"
+  }
+ ],
+ "series": [
+  "wb_pib_crec",
+  "clio_polity2",
+  "wb_inflacion"
+ ],
+ "relacionados": [
+  "banzer-1971",
+  "hiperinflacion-1985",
+  "decreto-21060"
+ ],
+ "pregunta": "Entre 1978 y 1982 Bolivia pasó de dictadura a democracia. ¿Qué cree que pasó con el crecimiento de la economía en esos mismos años?",
+ "estado": "borrador"
+}

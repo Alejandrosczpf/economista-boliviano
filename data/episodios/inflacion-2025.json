@@ -1,0 +1,109 @@
+{
+ "id": "inflacion-2025",
+ "anio_inicio": 2025,
+ "anio_fin": 2026,
+ "titulo": "Con 20 % de inflación en 2025, el nuevo gobierno quitó subsidios y dejó flotar el dólar",
+ "en_1_minuto": "En 2025 los precios subieron 20,4 %, la inflación anual más alta desde 1988. Rodrigo Paz ganó la segunda vuelta de octubre y asumió la presidencia. En diciembre quitó gran parte de la subvención a los combustibles: la gasolina pasó a Bs 6,96 por litro y el diésel a Bs 9,80. El 29 de junio de 2026 terminó el tipo de cambio fijo: el dólar oficial pasó a Bs 9,73 y desde entonces se calcula cada día con las compras reales de dólares. En octubre el FMI aprobó un programa de unos 1.900 millones de dólares.",
+ "carriles": [
+  "economico",
+  "politico",
+  "social"
+ ],
+ "que_paso": "La escasez de dólares y de combustible empujó los precios: la inflación cerró 2025 en 20,4 %, el déficit fiscal fue de 11,4 % del PIB según el FMI y el PIB cayó por segundo año seguido. Rodrigo Paz (PDC) ganó la segunda vuelta del 19 de octubre de 2025 frente a Jorge Quiroga, con 55 % de los votos válidos.\n\nEn diciembre de 2025 el DS 5503 declaró emergencia económica, subió los combustibles, aumentó el salario mínimo 20 % y algunos bonos. Tras marchas y bloqueos de la COB, el DS 5516 (enero de 2026) lo reemplazó, manteniendo el fin de la subvención. El 29 de junio de 2026 el BCB adoptó un tipo de cambio flexible: el oficial es el promedio ponderado de las compras de dólares que los bancos hacen a sus clientes cada día. El FMI aprobó el 2 de octubre un programa de 36 meses y proyecta que el PIB caerá 3 % en 2026. En septiembre el Gobierno quitó la subvención que quedaba al diésel para pequeños consumidores, que subió de Bs 9,80 a Bs 17,95. En noviembre de 2026 la inflación a 12 meses era 7,8 %.",
+ "causas": [
+  "Agotamiento de las divisas del BCB y escasez de dólares",
+  "Déficit fiscal cercano a 11 % del PIB, financiado en parte por el BCB",
+  "Subvención a combustibles importados y caída del gas",
+  "Brecha entre el dólar oficial (Bs 6,96) y el del mercado paralelo"
+ ],
+ "consecuencias": [
+  "Fin de la subvención a la gasolina y al diésel (diciembre de 2025 a septiembre de 2026), con protestas",
+  "Fin del tipo de cambio fijo el 29 de junio de 2026, tras casi 15 años",
+  "Programa de 36 meses con el FMI por unos 1.900 millones de dólares, aprobado el 2 de octubre de 2026",
+  "La inflación a 12 meses bajó a 7,8 % en noviembre de 2026",
+  "El FMI proyecta que el PIB caerá 3 % en 2026"
+ ],
+ "hilos": [
+  "inflacion",
+  "dolares",
+  "fiscal",
+  "deuda",
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Inflación de 2025, diciembre contra diciembre",
+   "valor": 20.399588,
+   "unidad": "%",
+   "anio": 2025,
+   "serie": "fmi_weo_inflacion_fin"
+  },
+  {
+   "texto": "Votos válidos de Rodrigo Paz en la segunda vuelta del 19 de octubre de 2025",
+   "valor": 54.96,
+   "unidad": "% de votos válidos",
+   "anio": 2025,
+   "fuente": "Los Tiempos, 27-oct-2025 ('TSE proclama a Paz y Lara ganadores de las elecciones')",
+   "url": "https://www.lostiempos.com/actualidad/pais/20251027/tse-proclama-paz-lara-ganadores-elecciones"
+  },
+  {
+   "texto": "Primer tipo de cambio oficial flexible (29 de junio de 2026; antes Bs 6,96)",
+   "valor": 9.73,
+   "unidad": "Bs por USD",
+   "anio": 2026,
+   "fuente": "Correo del Sur, 26-jun-2026",
+   "url": "https://correodelsur.com/economia/20260626/el-banco-central-de-bolivia-establece-en-bs-9-73-el-nuevo-tipo-de-cambio-flexible.html"
+  },
+  {
+   "texto": "Precio del diésel tras quitar la subvención restante (septiembre de 2026; antes Bs 9,80)",
+   "valor": 17.95,
+   "unidad": "Bs por litro",
+   "anio": 2026,
+   "fuente": "Emol, 21-sep-2026",
+   "url": "https://www.emol.com/noticias/Economia/2026/09/21/1212023/bolivia-crisis-combustible-precio-diesel.html"
+  },
+  {
+   "texto": "Inflación a 12 meses en noviembre de 2026",
+   "valor": 7.83,
+   "unidad": "%",
+   "anio": 2026,
+   "fuente": "INE, comunicado del IPC de noviembre de 2026",
+   "url": "https://www.ine.gob.bo/index.php/bolivia-registro-una-variacion-positiva-de-110-en-el-ipc-de-noviembre-de-2026/"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Correo del Sur, 'Inflación del 2025 fue la más alta en 36 años' (20,40 %, la más alta desde 1988), 7 de enero de 2026",
+   "url": "https://correodelsur.com/economia/20260107/inflacion-del-2025-fue-la-mas-alta-en-36-anos.html"
+  },
+  {
+   "cita": "Correo del Sur, 'Paz elimina subsidio a los carburantes' (DS 5503), 18 de diciembre de 2025",
+   "url": "https://correodelsur.com/politica/20251218/paz-elimina-subsidio-a-los-carburantes.html"
+  },
+  {
+   "cita": "eju.tv, 'Gobierno mantiene la eliminación a la subvención y fija la libre negociación salarial en decreto que reemplaza al 5503' (DS 5516), 12 de enero de 2026",
+   "url": "https://eju.tv/?p=4863006"
+  },
+  {
+   "cita": "Banco Central de Bolivia, Resolución de Directorio 88/2026, 26 de junio de 2026 (cálculo diario del tipo de cambio oficial como promedio ponderado de las compras de dólares)",
+   "url": "https://www.bcb.gob.bo/webdocs/01_resoluciones/RD%20N%C2%B0%2088-2026%20%2826-06-2026%29%20%283%29.pdf"
+  },
+  {
+   "cita": "FMI, Comunicado 26/317: el Directorio aprueba un acuerdo de 36 meses del Servicio Ampliado para Bolivia, 2 de octubre de 2026",
+   "url": "https://www.imf.org/en/news/articles/2026/10/02/pr26317-bolivia-imf-approves-36-month-eff-arrangement"
+  }
+ ],
+ "series": [
+  "wb_inflacion",
+  "fmi_weo_inflacion_fin",
+  "fmi_weo_balance"
+ ],
+ "relacionados": [
+  "escasez-dolares-2023",
+  "tipo-cambio-fijo-2011",
+  "hiperinflacion-1985",
+  "decreto-21060"
+ ],
+ "pregunta": "¿Qué cree que pasó con la inflación en 2025, el último año completo con el dólar fijo en Bs 6,96?",
+ "estado": "borrador"
+}

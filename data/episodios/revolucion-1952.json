@@ -1,0 +1,107 @@
+{
+ "id": "revolucion-1952",
+ "anio_inicio": 1952,
+ "anio_fin": 1953,
+ "titulo": "La Revolución de 1952 estatizó las grandes minas, repartió tierras y dio el voto a todos",
+ "en_1_minuto": "En abril de 1952, el MNR tomó el poder con una insurrección en La Paz. En poco más de un año cambió las bases del país: estableció el voto universal (julio de 1952), nacionalizó las minas de Patiño, Hochschild y Aramayo (octubre de 1952), que producían el 72 % del estaño, y dictó la Reforma Agraria (agosto de 1953), que declaró extinguido el latifundio y abolió el trabajo gratuito de los campesinos. Los votantes pasaron de unos 200.000 a casi un millón.",
+ "carriles": [
+  "politico",
+  "economico",
+  "social"
+ ],
+ "que_paso": "Antes de 1952, el poder estaba muy concentrado: tres grupos mineros dominaban el estaño y el 92 % de la tierra cultivable estaba en haciendas de 1.000 hectáreas o más. Para votar se exigía saber leer y tener bienes. El MNR ganó las elecciones de 1951 por mayoría relativa, pero el gobierno saliente pidió a los militares impedir que asumiera. El 9 de abril de 1952, el MNR se levantó en La Paz y Víctor Paz Estenssoro asumió la presidencia.\n\nEl Decreto Supremo 3223 (31 de octubre de 1952) nacionalizó las minas y bienes de los tres grupos y los entregó a la Corporación Minera de Bolivia (COMIBOL), con una indemnización provisional basada en el valor contable de sus balances de 1951. El Decreto Ley 3464 (2 de agosto de 1953) declaró 'extinguido el latifundio', repartió tierras a quienes las trabajaban y abolió los servicios personales gratuitos. La Central Obrera Boliviana ganó gran poder, incluso con veto sobre las decisiones de COMIBOL. Según la Biblioteca del Congreso de EE.UU., las minas de COMIBOL producían con pérdidas por falta de capital y de técnica, y la producción de estaño bajó de 32.500 toneladas en 1952 a 18.000 en 1958.",
+ "causas": [
+  "Poder minero concentrado en tres grupos (Patiño, Hochschild y Aramayo)",
+  "Tierra concentrada en grandes haciendas y trabajo gratuito de los campesinos",
+  "Exclusión política: el voto exigía saber leer y tener bienes",
+  "Desprestigio del viejo orden desde la Guerra del Chaco",
+  "Bloqueo militar al triunfo electoral del MNR en 1951"
+ ],
+ "consecuencias": [
+  "El Estado, por medio de COMIBOL, pasó a controlar cerca de dos tercios de la minería",
+  "Reparto de tierras y fin de los servicios personales gratuitos en el campo",
+  "El electorado se multiplicó casi por cinco hacia 1956",
+  "Gran poder de la Central Obrera Boliviana, con veto sobre COMIBOL",
+  "COMIBOL con pérdidas y caída de la producción de estaño en los años siguientes"
+ ],
+ "hilos": [
+  "materias_primas",
+  "instituciones",
+  "desigualdad",
+  "territorio"
+ ],
+ "cifras": [
+  {
+   "texto": "Parte del estaño boliviano que producían Patiño, Hochschild y Aramayo al ser nacionalizados",
+   "valor": 72,
+   "unidad": "%",
+   "anio": 1952,
+   "fuente": "Time, \"Bolivia: Nationalization Day\" (10-nov-1952)",
+   "url": "https://time.com/archive/6619527/bolivia-nationalization-day"
+  },
+  {
+   "texto": "Tierra cultivable en haciendas de 1.000 hectáreas o más antes de la reforma",
+   "valor": 92,
+   "unidad": "%",
+   "anio": 1952,
+   "fuente": "Library of Congress, Bolivia: A Country Study",
+   "url": "https://countrystudies.us/bolivia/18.htm"
+  },
+  {
+   "texto": "Votantes habilitados en las elecciones de 1956 (antes eran unos 200.000)",
+   "valor": 1000000,
+   "unidad": "personas (casi)",
+   "anio": 1956,
+   "fuente": "Library of Congress, Bolivia: A Country Study",
+   "url": "https://countrystudies.us/bolivia/19.htm"
+  },
+  {
+   "texto": "Producción de estaño en 1952",
+   "valor": 32.5,
+   "unidad": "miles de toneladas",
+   "anio": 1952,
+   "serie": "clio_estano"
+  },
+  {
+   "texto": "Producción de estaño en 1958",
+   "valor": 18,
+   "unidad": "miles de toneladas",
+   "anio": 1958,
+   "serie": "clio_estano"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Decreto Supremo 3223, 31 de octubre de 1952 (nacionalización de las minas de Patiño, Hochschild y Aramayo)",
+   "url": "https://bolivia.infoleyes.com/norma/3064/decreto-supremo-3223"
+  },
+  {
+   "cita": "Decreto Ley 3464 de Reforma Agraria, 2 de agosto de 1953, arts. 30 y 144 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-DL-3464.xhtml"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study (sección sobre la Revolución Nacional: voto universal, COMIBOL, COB)",
+   "url": "https://countrystudies.us/bolivia/19.htm"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study (sección sobre 1946-1952: tierra, elecciones de 1951, 9 de abril)",
+   "url": "https://countrystudies.us/bolivia/18.htm"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Unfinished Revolution\" (pérdidas de COMIBOL)",
+   "url": "https://countrystudies.us/bolivia/20.htm"
+  }
+ ],
+ "series": [
+  "clio_estano",
+  "maddison_pib_pc",
+  "clio_inflacion"
+ ],
+ "relacionados": [
+  "guerra-chaco-1932",
+  "estabilizacion-1956",
+  "crisis-estano-1985"
+ ],
+ "pregunta": "¿Qué cree que pasó con la producción de estaño en los años que siguieron a la nacionalización de las minas?",
+ "estado": "borrador"
+}

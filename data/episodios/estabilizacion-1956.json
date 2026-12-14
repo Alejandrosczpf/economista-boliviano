@@ -1,0 +1,99 @@
+{
+ "id": "estabilizacion-1956",
+ "anio_inicio": 1953,
+ "anio_fin": 1963,
+ "titulo": "La inflación de 179 % (1956) cayó a 3 % (1958) con un plan apoyado por EE.UU. y el FMI",
+ "en_1_minuto": "Después de 1952, los precios subieron más de 75 % cada año y llegaron a 179 % en 1956; según la Biblioteca del Congreso de EE.UU., sobre todo por el gasto social. En diciembre de 1956, el gobierno de Hernán Siles Zuazo aplicó un plan de estabilización con apoyo de EE.UU. y el FMI: un solo tipo de cambio, fin de casi todos los controles y salarios congelados por un año. En 1958 la inflación bajó a 3 %. En 1963 empezó a circular el peso boliviano, igual a mil bolivianos.",
+ "carriles": [
+  "economico",
+  "politico",
+  "mundo"
+ ],
+ "que_paso": "Entre 1953 y 1957 los precios subieron más de 75 % cada año, con un pico de 179 % en 1956. Había varios tipos de cambio: el oficial, de 60 bolivianos por dólar en 1952, pasó a 190 en 1953, mientras el dólar se vendía mucho más caro fuera del mercado oficial. En 1957 la ayuda de EE.UU. llegó a cubrir más del 30 % del presupuesto del gobierno central.\n\nEl 15 de diciembre de 1956, el gobierno anunció los decretos de estabilización, preparados con asesores estadounidenses, entre ellos George Eder. Se creó un tipo de cambio único que fluctuaba, y se eliminaron casi todos los controles de cambio, importaciones y precios. El FMI dio un crédito de respaldo de 7,5 millones de dólares y el Fondo de Estabilización Cambiaria de EE.UU. otro de hasta 7,5 millones. La inflación cayó a 3,3 % en 1958, con costos: salarios congelados y un PIB por persona que bajó hasta 1959. El cambio oficial pasó a 7.760 bolivianos por dólar en 1956 y quedó en 11.880 desde 1959. El Decreto Supremo 06161 (13 de julio de 1962) creó el peso boliviano, igual a 1.000 bolivianos, desde el 1 de enero de 1963.",
+ "causas": [
+  "Fuerte gasto público tras la Revolución, sobre todo gasto social según la Biblioteca del Congreso de EE.UU.",
+  "Caída de la producción de estaño y pérdidas de COMIBOL",
+  "Tipos de cambio múltiples y controles de precios e importaciones"
+ ],
+ "consecuencias": [
+  "La inflación bajó de 179 % (1956) a 3,3 % (1958)",
+  "Tipo de cambio único, estable en 11.880 bolivianos por dólar desde 1959",
+  "Salarios congelados y caída del PIB por persona entre 1956 y 1959",
+  "Política económica asesorada por EE.UU. y el FMI; ruptura entre el MNR y la COB",
+  "Creación del peso boliviano (1 peso = 1.000 bolivianos) desde 1963"
+ ],
+ "hilos": [
+  "inflacion",
+  "fiscal",
+  "dolares",
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Inflación en 1956",
+   "valor": 179.001,
+   "unidad": "%",
+   "anio": 1956,
+   "serie": "clio_inflacion"
+  },
+  {
+   "texto": "Inflación en 1958, después del plan",
+   "valor": 3.255814,
+   "unidad": "%",
+   "anio": 1958,
+   "serie": "clio_inflacion"
+  },
+  {
+   "texto": "Tipo de cambio oficial en 1952, en bolivianos de hoy (equivale a 60 bolivianos de entonces por dólar)",
+   "valor": 6e-08,
+   "unidad": "bolivianos de hoy por USD",
+   "anio": 1952,
+   "serie": "clio_tc_usd"
+  },
+  {
+   "texto": "Tipo de cambio oficial en 1956, ya con el plan, en bolivianos de hoy (equivale a 7.760 bolivianos de entonces por dólar)",
+   "valor": 7.76e-06,
+   "unidad": "bolivianos de hoy por USD",
+   "anio": 1956,
+   "serie": "clio_tc_usd"
+  },
+  {
+   "texto": "Crédito de respaldo (stand-by) del FMI para el plan",
+   "valor": 7.5,
+   "unidad": "millones de USD",
+   "anio": 1956,
+   "fuente": "Foreign Relations of the United States 1955-1957, vol. VII, doc. 279",
+   "url": "https://history.state.gov/historicaldocuments/frus1955-57v07/d279"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "FRUS 1955-1957, vol. VII, doc. 279, \"Current Economic Developments\" (19-dic-1956), sobre los decretos de estabilización de Bolivia",
+   "url": "https://history.state.gov/historicaldocuments/frus1955-57v07/d279"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Unfinished Revolution\"",
+   "url": "https://countrystudies.us/bolivia/20.htm"
+  },
+  {
+   "cita": "Decreto Supremo 06161, 13 de julio de 1962 (creación del peso boliviano), arts. 1 y 12",
+   "url": "https://www.pixilegal.com/normativa/decreto-6161-1962-07-13"
+  },
+  {
+   "cita": "Wikipedia, \"History of Bolivia (1920-1964)\" (apoyo)",
+   "url": "https://en.wikipedia.org/wiki/History_of_Bolivia_(1920%E2%80%931964)"
+  }
+ ],
+ "series": [
+  "clio_inflacion",
+  "clio_tc_usd",
+  "maddison_pib_pc"
+ ],
+ "relacionados": [
+  "revolucion-1952",
+  "hiperinflacion-1985",
+  "decreto-21060"
+ ],
+ "pregunta": "¿Qué cree que pasó con la inflación en los dos años siguientes al plan de estabilización de diciembre de 1956?",
+ "estado": "borrador"
+}

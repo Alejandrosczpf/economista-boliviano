@@ -1,0 +1,97 @@
+{
+ "id": "decreto-21060",
+ "anio_inicio": 1985,
+ "anio_fin": 1987,
+ "titulo": "El DS 21060 frenó la hiperinflación en semanas: dólar único, ajuste fiscal y apertura",
+ "en_1_minuto": "El 29 de agosto de 1985, tres semanas después de asumir, Víctor Paz Estenssoro dictó el Decreto Supremo 21060, la 'Nueva Política Económica'. Unificó el tipo de cambio, subió los precios de los carburantes, congeló salarios e inversión del sector público y liberó precios, importaciones e intereses. La inflación se cortó en pocas semanas. El costo social fue alto: salarios más bajos, despidos en el Estado y un modelo que todavía divide opiniones.",
+ "carriles": [
+  "economico",
+  "politico",
+  "social"
+ ],
+ "que_paso": "El decreto creó un tipo de cambio 'único, real y flexible', fijado en ventas públicas de dólares del Banco Central; ordenó que YPFB ajustara cada quince días los precios de los combustibles según el dólar; prohibió aumentos salariales en el sector público hasta fin de 1985; congeló la inversión de las empresas estatales; dejó libres precios, tasas de interés, importaciones y exportaciones, y permitió contratar y despedir libremente (artículo 55). También dividió a COMIBOL y a YPFB en empresas filiales. La COB llamó a huelga general y el gobierno declaró estado de sitio.\n\nSegún Morales y Sachs (1987), lo clave fue estabilizar el dólar y cortar el déficit, y la inflación mensual pasó de más de 50 % a casi cero en una semana. Según Morales (1986), la recaudación se recuperó gracias a un sobreimpuesto a los carburantes, y el Banco Central dejó de financiar al Tesoro. En 1986 una ley creó el IVA y desde el 1 de enero de 1987 el boliviano reemplazó al peso (un boliviano = un millón de pesos, Ley 901). Sobre su autoría hay versiones: Sánchez de Lozada dijo que lo hizo un equipo boliviano que él coordinaba y que Jeffrey Sachs ayudó después; otros dan a Sachs un papel mayor.",
+ "causas": [
+  "Hiperinflación de 1984-1985 y colapso de la recaudación",
+  "Un gobierno nuevo (Paz Estenssoro, MNR) que contó con el apoyo de ADN en el Congreso",
+  "Agotamiento social tras tres años de crisis, que debilitó la resistencia sindical",
+  "Necesidad de renegociar la deuda y volver a recibir créditos de gobiernos y organismos internacionales"
+ ],
+ "consecuencias": [
+  "La inflación de fin de año bajó de 8.171 % (1985) a 65 % (1986) y 11 % (1987)",
+  "Caída de salarios reales y despidos en el sector público, sobre todo en COMIBOL",
+  "Apertura comercial y retiro del Estado de muchas actividades",
+  "Reforma tributaria de 1986 (IVA) y nueva moneda en 1987",
+  "La economía volvió a crecer desde 1987, a ritmo moderado"
+ ],
+ "hilos": [
+  "inflacion",
+  "fiscal",
+  "instituciones",
+  "dolares",
+  "informalidad"
+ ],
+ "cifras": [
+  {
+   "texto": "Inflación de diciembre a diciembre en 1986 (8.171 % en 1985)",
+   "valor": 64.646508,
+   "unidad": "%",
+   "anio": 1986,
+   "serie": "fmi_weo_inflacion_fin"
+  },
+  {
+   "texto": "Inflación de diciembre a diciembre en 1987",
+   "valor": 10.662099,
+   "unidad": "%",
+   "anio": 1987,
+   "serie": "fmi_weo_inflacion_fin"
+  },
+  {
+   "texto": "Tipo de cambio oficial promedio de 1986: equivale a 1,92 millones de pesos de entonces por dólar",
+   "valor": 1.92195833333333,
+   "unidad": "bolivianos de hoy por USD",
+   "anio": 1986,
+   "serie": "wb_tc_oficial"
+  },
+  {
+   "texto": "Crecimiento del PIB en 1987, el primero positivo desde 1981",
+   "valor": 2.46348461969905,
+   "unidad": "% real",
+   "anio": 1987,
+   "serie": "wb_pib_crec"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Decreto Supremo 21060 de 29 de agosto de 1985 (artículos 1, 2, 28, 41, 49, 55, 56, 61, 72, 75, 83, 86 y 102), Lexivox.",
+   "url": "https://www.lexivox.org/norms/BO-DS-21060.html"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB (sección 5: el proceso de estabilización).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "Morales, J. A. (1986). Crisis y política económica en Bolivia de 1982 a 1985. IISEC-UCB (sección c: el final de la inflación; sobreimpuesto a los carburantes).",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf"
+  },
+  {
+   "cita": "Ley 901 de 28 de noviembre de 1986 (crea el boliviano desde el 1 de enero de 1987, igual a un millón de pesos bolivianos), Banco Central de Bolivia.",
+   "url": "https://www.bcb.gob.bo/webdocs/normativa/leyes/1986/LEY901.pdf"
+  },
+  {
+   "cita": "PBS, Commanding Heights: entrevista a Gonzalo Sánchez de Lozada (versión sobre la redacción del decreto y el papel de Sachs).",
+   "url": "https://www.pbs.org/wgbh/commandingheights/shared/minitextlo/int_gonzalodelozada.html"
+  }
+ ],
+ "series": [
+  "fmi_weo_inflacion_fin",
+  "wb_pib_crec"
+ ],
+ "relacionados": [
+  "hiperinflacion-1985",
+  "crisis-estano-1985",
+  "capitalizacion-1994",
+  "estabilizacion-1956"
+ ],
+ "pregunta": "Después del DS 21060, ¿cuánto tiempo cree que tardó la inflación en bajar: semanas, meses o años?",
+ "estado": "borrador"
+}

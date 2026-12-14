@@ -1,0 +1,104 @@
+{
+ "id": "guerra-agua-2000",
+ "anio_inicio": 1999,
+ "anio_fin": 2000,
+ "titulo": "La Guerra del Agua (2000) hizo anular la concesión privada del agua en Cochabamba",
+ "en_1_minuto": "En 1999 el gobierno entregó el servicio de agua de Cochabamba al consorcio Aguas del Tunari y aprobó una nueva ley de agua potable. En enero de 2000 las tarifas subieron en promedio 35 %, y mucho más en algunos casos. Vecinos, regantes y sindicatos protestaron durante meses; en abril de 2000, tras un estado de sitio y enfrentamientos con muertos, el gobierno rescindió el contrato y cambió la ley.",
+ "carriles": [
+  "social",
+  "politico",
+  "economico"
+ ],
+ "que_paso": "En septiembre de 1999 la Superintendencia entregó la empresa municipal SEMAPA a la única empresa que se presentó, Aguas del Tunari: según Crespo (2001), su socio principal era International Water (filial de Bechtel), con 55 %, y Abengoa, con 30 %. A fines de octubre se aprobó la Ley 2029 de Agua Potable y Alcantarillado, que daba al concesionario uso exclusivo de su área y pedía concesión o licencia para perforar pozos; regantes y comités de agua temían perder sus fuentes propias.\n\nEn enero de 2000 las tarifas subieron en promedio 35 % (según Crespo, más de 200 % en muchos casos). La Coordinadora del Agua y la Vida organizó una \"toma simbólica\" de la ciudad en febrero y una consulta popular en marzo. El 4 de abril empezó la \"batalla final\" y el sábado 8 de abril el gobierno de Hugo Banzer dictó el estado de sitio. Las cifras de muertos varían: Crespo habla de un muerto y 30 heridos. El 10 de abril, con casi 50.000 personas en la plaza, el gobierno decidió rescindir el contrato, y el 11 se promulgó la Ley 2066, que modificó la Ley 2029. El consorcio demandó a Bolivia ante el CIADI (arbitraje del Banco Mundial) en 2002; el caso se cerró en 2006 por acuerdo de las partes.",
+ "causas": [
+  "Concesión sin competencia: Aguas del Tunari fue la única empresa que se presentó (Crespo, 2001)",
+  "Aumento de tarifas antes de mejorar el servicio, con tarifas indexadas al dólar (Crespo)",
+  "Escasez crónica de agua en el valle; solo la mitad de la población de la ciudad tenía acceso a la red pública, según Crespo",
+  "Ley 2029 percibida como amenaza a pozos y sistemas comunitarios",
+  "Economía casi estancada desde 1999, que hacía más pesado cualquier aumento de precios"
+ ],
+ "consecuencias": [
+  "Se rescindió el contrato y el servicio volvió a SEMAPA, la empresa municipal",
+  "Ley 2066 de 2000: cambios a la ley de agua negociados con regantes y organizaciones sociales",
+  "Arbitraje internacional ante el CIADI, cerrado en 2006 por acuerdo entre las partes",
+  "Según Crespo (2001), la Coordinadora se volvió un referente de organización para futuros movimientos sociales"
+ ],
+ "hilos": [
+  "instituciones",
+  "territorio",
+  "desigualdad"
+ ],
+ "cifras": [
+  {
+   "texto": "Aumento promedio de las tarifas de agua desde enero de 2000",
+   "valor": 35,
+   "unidad": "%",
+   "anio": 2000,
+   "fuente": "Crespo (2001), La guerra del agua en Cochabamba, Ecología Política 20",
+   "url": "https://www.ecologiapolitica.info/novaweb2/wp-content/uploads/2019/10/020_Crespo_2001.pdf"
+  },
+  {
+   "texto": "Participación de International Water (Bechtel) en Aguas del Tunari",
+   "valor": 55,
+   "unidad": "% de las acciones",
+   "anio": 1999,
+   "fuente": "Crespo (2001)",
+   "url": "https://www.ecologiapolitica.info/novaweb2/wp-content/uploads/2019/10/020_Crespo_2001.pdf"
+  },
+  {
+   "texto": "Plazo máximo de las concesiones de agua según la Ley 2029",
+   "valor": 40,
+   "unidad": "años",
+   "anio": 1999,
+   "fuente": "Ley 2029, art. 29 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-L-2029.html"
+  },
+  {
+   "texto": "Personas en la plaza principal de Cochabamba el 10 de abril de 2000",
+   "valor": 50000,
+   "unidad": "personas (aprox.)",
+   "anio": 2000,
+   "fuente": "Crespo (2001)",
+   "url": "https://www.ecologiapolitica.info/novaweb2/wp-content/uploads/2019/10/020_Crespo_2001.pdf"
+  },
+  {
+   "texto": "Crecimiento del PIB en 2000, con la economía casi estancada",
+   "valor": 2.50781081484664,
+   "unidad": "%",
+   "anio": 2000,
+   "serie": "wb_pib_crec"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Crespo Flores, C. (2001). La guerra del agua en Cochabamba. Ecología Política, 20",
+   "url": "https://www.ecologiapolitica.info/novaweb2/wp-content/uploads/2019/10/020_Crespo_2001.pdf"
+  },
+  {
+   "cita": "Ley 2029 de Servicios de Agua Potable y Alcantarillado Sanitario, 29 de octubre de 1999, modificada por la Ley 2066 de 11 de abril de 2000 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-L-2029.html"
+  },
+  {
+   "cita": "CIADI, Aguas del Tunari S.A. c. República de Bolivia (Caso ARB/02/3): registrado en 2002, terminado por acuerdo de las partes en 2006",
+   "url": "https://icsid.worldbank.org/cases/case-database/case-detail?CaseNo=ARB/02/3"
+  },
+  {
+   "cita": "Página/12 (9 de abril de 2000). Estado de sitio dictado por Banzer el sábado 8 de abril",
+   "url": "https://www.pagina12.com.ar/2000/00-04/00-04-09/pag29.htm"
+  },
+  {
+   "cita": "Wikipedia, Cochabamba Water War (solo como apoyo)",
+   "url": "https://en.wikipedia.org/wiki/Cochabamba_Water_War"
+  }
+ ],
+ "series": [
+  "wb_pib_crec"
+ ],
+ "relacionados": [
+  "capitalizacion-1994",
+  "crisis-2003",
+  "nacionalizacion-2006"
+ ],
+ "pregunta": "Si a una familia le suben la tarifa del agua un 35 % con la economía estancada, ¿qué cree que pasó con el apoyo a la concesión privada en Cochabamba?",
+ "estado": "borrador"
+}

@@ -1,0 +1,95 @@
+{
+ "id": "guerra-chaco-1932",
+ "anio_inicio": 1932,
+ "anio_fin": 1935,
+ "titulo": "La Guerra del Chaco costó unas 65.000 vidas y desprestigió al viejo orden político",
+ "en_1_minuto": "Entre 1932 y 1935, Bolivia y Paraguay pelearon por el Chaco Boreal, una región donde se esperaba hallar petróleo. Bolivia, aún golpeada por la Gran Depresión, perdió la mayor parte del territorio en disputa, aunque conservó los campos petroleros. Murieron unos 65.000 bolivianos, en un país de menos de 3 millones de habitantes. La derrota desprestigió a la élite tradicional y abrió paso a gobiernos militares reformistas y, más tarde, al MNR.",
+ "carriles": [
+  "politico",
+  "economico",
+  "social",
+  "mundo"
+ ],
+ "que_paso": "La guerra empezó en septiembre de 1932 y terminó con el cese del fuego de junio de 1935. El tratado de paz, firmado en Buenos Aires en 1938, dejó a Paraguay cerca de tres cuartas partes del Chaco. Bolivia buscaba, entre otras cosas, una salida al río Paraguay y al Atlántico. El papel de las petroleras en el origen de la guerra es discutido: algunos autores lo destacan y otros, como el historiador Matthew Hughes, encuentran poca evidencia.\n\nEl costo fue enorme para un país pequeño y ya en crisis. La deuda pública estuvo por encima del 100 % del PIB durante toda la guerra y, en la posguerra, los precios subieron 69 % en 1937. En 1934, el alto mando obligó a renunciar al presidente Salamanca. La derrota desacreditó a la élite y a los partidos tradicionales. Surgió la 'Generación del Chaco', de profesionales, escritores y oficiales jóvenes que cuestionaban a la dirigencia de siempre. Según la Biblioteca del Congreso de EE.UU., la Standard Oil había vendido petróleo a Paraguay a escondidas, por intermediarios argentinos. En ese ambiente gobernaron militares reformistas (1936-1939) y en 1941 nació el MNR.",
+ "causas": [
+  "Disputa limítrofe antigua con Paraguay por el Chaco Boreal",
+  "Búsqueda de una salida al río Paraguay y al Atlántico tras la pérdida del litoral",
+  "Expectativa de petróleo en la región (su peso en el origen es discutido)",
+  "Crisis económica y malestar social de la Gran Depresión"
+ ],
+ "consecuencias": [
+  "Unos 65.000 muertos y 35.000 heridos o capturados del lado boliviano",
+  "Pérdida de la mayor parte del Chaco en disputa, aunque Bolivia conservó los campos petroleros",
+  "Deuda pública e inflación altas en la posguerra",
+  "Desprestigio de la élite tradicional y gobiernos militares desde 1936",
+  "Nacimiento de la Generación del Chaco y, en 1941, del MNR"
+ ],
+ "hilos": [
+  "territorio",
+  "fiscal",
+  "deuda",
+  "inflacion",
+  "instituciones"
+ ],
+ "cifras": [
+  {
+   "texto": "Bolivianos muertos en la guerra (estimación; otras fuentes dan entre 56.000 y 65.000)",
+   "valor": 65000,
+   "unidad": "personas",
+   "anio": 1935,
+   "fuente": "Library of Congress, Bolivia: A Country Study",
+   "url": "https://countrystudies.us/bolivia/15.htm"
+  },
+  {
+   "texto": "Población de Bolivia al empezar la guerra",
+   "valor": 2453,
+   "unidad": "miles de personas",
+   "anio": 1932,
+   "serie": "maddison_poblacion"
+  },
+  {
+   "texto": "Deuda pública al terminar la guerra",
+   "valor": 111.4023,
+   "unidad": "% del PIB",
+   "anio": 1935,
+   "serie": "clio_deuda_pib"
+  },
+  {
+   "texto": "Inflación en 1937, dos años después del cese del fuego",
+   "valor": 68.8888889,
+   "unidad": "%",
+   "anio": 1937,
+   "serie": "clio_inflacion"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Chaco War\"",
+   "url": "https://countrystudies.us/bolivia/15.htm"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"Prelude to Revolution, 1935-52\"",
+   "url": "https://countrystudies.us/bolivia/16.htm"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study (sección sobre los partidos de los años 40: fundación del MNR en 1941)",
+   "url": "https://countrystudies.us/bolivia/17.htm"
+  },
+  {
+   "cita": "Wikipedia, \"Chaco War\" (apoyo: fechas, territorio, rango de muertos, debate sobre las petroleras y Generación del Chaco)",
+   "url": "https://en.wikipedia.org/wiki/Chaco_War"
+  }
+ ],
+ "series": [
+  "clio_deuda_pib",
+  "clio_inflacion",
+  "maddison_pib_pc"
+ ],
+ "relacionados": [
+  "gran-depresion-1929",
+  "ypfb-1937",
+  "revolucion-1952"
+ ],
+ "pregunta": "¿Qué cree que pasó con la deuda pública de Bolivia, medida como parte del PIB, durante la Guerra del Chaco?",
+ "estado": "borrador"
+}
