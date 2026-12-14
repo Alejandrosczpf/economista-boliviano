@@ -120,11 +120,11 @@ NOTA_CLIO = ("Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4
 CLIO = [
     {"indicador": "Inflation", "id": "clio_inflacion", "nombre": "Inflación anual (largo plazo)", "unidad": "%",
      "min": -50, "max": 30000, "empalme": {"modo": "tasa", "con": "wb_inflacion"},
-     "nota": "Desde 1937 (antes no hay dato). Desde 1960 manda la serie del Banco Mundial. Entre 1972 y 1979 "
-             "difiere mucho del Banco Mundial (1972: 23,6 % contra 6,5 %; 1979: 45,5 % contra 19,7 %): probablemente "
-             "Clio mide diciembre contra diciembre y el Banco Mundial el promedio del año, y las devaluaciones de "
-             "octubre de 1972 y noviembre de 1979 separan las dos medidas (hipótesis, no confirmada). Antes de 1960 "
-             "no se sabe con certeza cuál de las dos medidas usa Clio.",
+     "nota": "Desde 1937 (antes no hay dato). Desde 1960 manda la serie del Banco Mundial. Parece medir el "
+             "promedio del año, como el Banco Mundial: en 1985 coinciden (11.749,6 %), mientras el INE da 8.170,5 % "
+             "de diciembre a diciembre; en 1956, Clio da 179 % y el INE 474,7 % de diciembre a diciembre. Entre "
+             "1972 y 1979 difiere del Banco Mundial (1972: 23,6 % contra 6,5 %; 1979: 45,5 % contra 19,7 %) sin "
+             "una explicación confirmada. Hasta 1954 el índice cubre solo La Paz.",
      "notas_anio": {1960: "dudoso: 198 % entre 20 % (1959) y 7 % (1961); desde 1960 se usa el Banco Mundial"}},
     {"indicador": "Exchange Rates to US Dollar", "id": "clio_tc_usd", "nombre": "Tipo de cambio oficial (largo plazo)",
      "unidad": "bolivianos de hoy por dólar", "min": 1e-12, "max": 100, "a_bolivianos_actuales_hasta": 1951,

@@ -268,7 +268,7 @@ exportaciones), cada uno revisado por un verificador escéptico que volvió a ab
 - El recolector se niega a guardar un indicador si su licencia cambió.
 - Donde una serie histórica se cruza con el Banco Mundial, se mide la coincidencia:
   - **Tipo de cambio:** coincide en 54 de 54 años.
-  - **Inflación:** 0,02 puntos de diferencia mediana. Difieren 1960, que en Clio es un error (198 % contra 11,5 %), 1972-1979, que probablemente se mide de otra forma (diciembre contra diciembre frente al promedio anual), y 1986.
+  - **Inflación:** 0,02 puntos de diferencia mediana. Difieren 1960, que en Clio es un error (198 % contra 11,5 %), 1972-1979, sin explicación confirmada, y 1986. Clio parece medir el promedio del año, como el Banco Mundial: en 1985 coinciden (11.749,6 %), mientras el INE da 8.170,5 % de diciembre a diciembre.
 
 **Lo que no entró, y por qué:**
 - **INE ("Series históricas: 80 años", 2016), UDAPE (Dossier) y BCB:** trae inflación desde 1938, comercio desde 1929, PIB desde 1950, tipo de cambio desde 1956, reservas desde 1966 y deuda desde 1970.
@@ -284,6 +284,13 @@ exportaciones), cada uno revisado por un verificador escéptico que volvió a ab
 **Redenominaciones** (en `engine/largo_plazo.py`):
 - D.S. 06161 del 13-jul-1962, vigente el 1-ene-1963: 1 $b = 1.000 bolivianos antiguos.
 - Ley 901 del 28-nov-1986, vigente el 1-ene-1987: 1 Bs = 1.000.000 $b.
+
+**Para después** (propuestas de la síntesis, sin hacer):
+- Banco Mundial: población (`SP.POP.TOTL`), esperanza de vida (`SP.DYN.LE00.IN`), crecimiento del PIB por habitante
+  (`NY.GDP.PCAP.KD.ZG`) y deuda externa (`DT.DOD.DECT.CD`), para extender las series de Clio y Maddison después de 2010-2022.
+- Dossier Minero 1980-2024 del Ministerio de Minería, que autoriza reproducirlo citando la fuente. Trae estaño, zinc, plata
+  y oro por separado, en kilos y en dólares. Está en PDF.
+- MOxLAD (exportaciones 1900-2010, transporte y otras series) no tiene licencia: haría falta un permiso escrito de la FCS-UdelaR.
 
 **Cómo se actualiza:** `python -m collectors.historico maddison|clio|atlas`. Se corre a mano, porque estas bases
 se actualizan cada pocos años. El robot diario solo vuelve a empalmar con el Banco Mundial y genera `site/historico.json`.
