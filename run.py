@@ -113,7 +113,8 @@ def main(argv=None) -> dict:
     largo_plazo.guardar(largo)
     # Catálogo de episodios: solo los que pasan la revisión (los borradores van marcados como tales)
     revision = episodios.revisar(recientes=series)
-    episodios.guardar([ep for ep in episodios.cargar() if not revision.get(ep.get("id"))])
+    episodios.guardar([ep for ep in episodios.cargar() if not revision.get(ep.get("id"))],
+                      recientes=series, contratos=contratos)
     paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo)
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)

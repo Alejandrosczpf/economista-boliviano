@@ -101,3 +101,13 @@ def test_markdown_legible():
     assert "## 1982–1985: La hiperinflación de 1985" in md
     assert "**11.749,6 %** — serie `clio_inflacion`" in md and "[INE](https://www.ine.gob.bo)" in md
     assert "| ✅ |" in md and "Inflación y confianza en la moneda" in md
+
+
+def test_series_para_graficos_mezcla_historico_y_robot():
+    eps = [{"series": ["maddison_pib_pc"]}, {"series": ["inflacion_12m", "no_existe"]}]
+    rec = {"inflacion_12m": [Obs("inflacion_12m", "2024-12-31", 9.97, "INE"), Obs("inflacion_12m", "2025-12-31", 20.0, "INE")]}
+    s = EP.series_para(eps, recientes=rec, contratos={"inflacion_12m": {"nombre": "Inflación", "unidad": "%"}})
+    assert set(s) == {"maddison_pib_pc", "inflacion_12m"}
+    assert s["maddison_pib_pc"]["puntos"][0][0] <= 1900 and s["maddison_pib_pc"]["fuente"]
+    assert s["inflacion_12m"]["puntos"] == [[2024, 9.97], [2025, 20.0]]
+    assert s["inflacion_12m"]["nombre"] == "Inflación"

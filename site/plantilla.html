@@ -137,6 +137,29 @@ main{min-width:0}
 .detalle .relacionados .tarjeta h3{font-size:13px}
 .relacionados{display:flex;flex-direction:column;gap:16px}
 .pronto{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--surface-1)}
+/* episodios estilo YouTube (sesión 21): visto, borrador, causa -> efecto, cifras */
+.lateral .contador{margin-left:auto;background:var(--critical);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;line-height:1.5}
+.lateral .contador[hidden]{display:none}
+.barra-visto{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--critical)}
+.tarjeta.vista-ya .miniatura svg{opacity:.55}
+.borrador{display:inline-block;border:1px solid var(--warning);color:var(--text-primary);border-radius:4px;font-size:11px;padding:0 5px;text-transform:uppercase;letter-spacing:.03em}
+.filtros-linea{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13px;color:var(--text-muted)}
+.filtros-linea select{margin-left:6px;font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.boton{display:inline-block;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.boton[aria-pressed="true"]{border-color:var(--good)}
+.boton.principal{background:var(--text-primary);color:var(--bg);border-color:var(--text-primary)}
+.boton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.prediga{border-left:4px solid var(--accent)}
+.causa-efecto{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start}
+.causa-efecto h3{margin:0 0 6px;font-size:15px}.causa-efecto ul{margin:0;padding-left:18px}
+.causa-efecto .flecha{font-size:28px;color:var(--text-muted);align-self:center}
+@media (max-width:700px){.causa-efecto{grid-template-columns:1fr}.causa-efecto .flecha{transform:rotate(90deg);justify-self:center}}
+.cifras{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cifras li{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:12px;align-items:baseline}
+.cifra-valor{font-size:20px;font-weight:700;white-space:nowrap}.cifra-valor small{font-size:12px;font-weight:500;color:var(--text-muted)}
+.fuentes{margin:0;padding-left:18px}.fuentes li{margin:4px 0}
+a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .pronto ul{margin:8px 0 0;padding-left:20px}
 .migas{font-size:13px;margin-bottom:6px}
 </style>
@@ -148,7 +171,7 @@ main{min-width:0}
 <div class="wrap" id="app">
   <header>
     <div>
-      <h1>Pulso · Economista Boliviano</h1>
+      <h1 id="titulo-app">Pulso · Economista Boliviano</h1>
       <div class="sub" id="meta"></div>
     </div>
     <label class="toggle"><input type="checkbox" id="aprendiz" checked> Modo aprendiz (explicaciones visibles)</label>
@@ -203,11 +226,12 @@ main{min-width:0}
 
   <section class="vista" data-vista="episodios" aria-label="Episodios" hidden>
     <h2 class="titulo-vista">Episodios</h2>
-    <div class="sub">Los momentos en que la economía boliviana se puso a prueba, calculados con datos oficiales desde 1980. Haga clic en uno para ver qué marcaba el índice.</div>
-    <div class="chips" id="filtros-episodios" role="group" aria-label="Filtrar por estado"></div>
+    <div class="sub">Los momentos que marcaron la economía boliviana desde 1899: qué pasó, por qué y qué dejó. Lo que ya vio se oculta
+      (se guarda en este navegador); use "Todos" para volver a verlo.</div>
+    <div id="filtros-episodios"></div>
     <div class="grilla" id="grilla-episodios"></div>
-    <div class="pronto" style="margin-top:28px"><b>Lo que viene:</b> el catálogo completo desde 1900 (sesión 19), con contexto, causas,
-      consecuencias, qué arrastramos, fuentes, "prediga antes de ver" y preguntas para recordar (sesión 21).</div>
+    <div class="nota" style="margin-top:24px">Los episodios marcados como <span class="borrador">borrador</span> los redactó una IA con fuentes
+      que otro agente verificó una por una; las cifras atadas a una serie se comprueban solas. Falta la revisión de una persona.</div>
   </section>
 
   <section class="vista" data-vista="episodio" aria-label="Episodio" hidden><div id="episodio"></div></section>
@@ -569,10 +593,11 @@ const ESTL2 = {calma:['good','calma'], vigilancia:['warning','vigilancia'], aler
 const TITULOS = Object.fromEntries(P.tarjetas.map(t=>[t.id, t]));
 const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
 const A = P.historia_anual || [];
-const EPIS = A.filter(r=>r.episodio);
+const EPIS = A.filter(r=>r.episodio);  // años de la prueba histórica del índice (vista por año: #/episodio/1985)
 
-function miniatura(r){
-  // miniatura 16:9 generada: barras del índice anual 1980-2025, con el año del episodio en su color
+// ---------- Vista por año del índice (sesión 17): qué marcaba el índice un año dado ----------
+function miniaturaAnio(r){
+  // miniatura 16:9 generada: barras del índice anual 1980-2025, con el año pedido en su color
   const W=320, H=180, ml=10, mr=10, mt=46, mb=14, n=A.length, paso=(W-ml-mr)/n, bw=Math.max(1.5,paso-1.2);
   const Y = v => mt+(1-v/100)*(H-mt-mb);
   const barras = A.map((x,i)=>{ const yo = x.anio===r.anio, h = Math.max(1.5,(H-mb)-Y(x.indice));
@@ -584,26 +609,15 @@ function miniatura(r){
 }
 // en la historia anual, el crecimiento es el OBSERVADO ese año (sustituto de la proyección; ver engine/historia.py)
 const TITULO_HISTORIA = {pib_proy: 'Crecimiento del PIB (observado ese año)'};
-const tituloEp = r => `${cap(r.episodio)}: el índice marcó ${nf(r.indice,0)} de 100`;
-function tarjeta(r){
+const tituloAnio = r => `${r.anio}: el índice de riesgo marcó ${nf(r.indice,0)} de 100`;
+function tarjetaAnio(r){
   const [k,l] = ESTL2[r.estado];
-  return `<a class="tarjeta" href="#/episodio/${r.anio}"><div class="miniatura">${miniatura(r)}<span class="duracion">${nf(r.indice,0)}/100</span></div>
-    <h3>${tituloEp(r)}</h3><div class="meta">${r.anio} · ${icono(k)} ${l} · votaron ${r.votan} de ${r.de}</div></a>`;
+  return `<a class="tarjeta" href="#/episodio/${r.anio}"><div class="miniatura">${miniaturaAnio(r)}<span class="duracion">${nf(r.indice,0)}/100</span></div>
+    <h3>${tituloAnio(r)}</h3><div class="meta">${icono(k)} ${l} · votaron ${r.votan} de ${r.de}${r.episodio?' · '+r.episodio:''}</div></a>`;
 }
-
-let filtroEstado = 'todos';
-function mostrarEpisodios(){
-  const est = ['todos','alerta','vigilancia','calma'];
-  const f = document.getElementById('filtros-episodios');
-  f.innerHTML = est.map(e=>`<button type="button" class="chip" data-f="${e}" aria-pressed="${e===filtroEstado}">${e==='todos'?'Todos':cap(e)}</button>`).join('');
-  f.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ filtroEstado=b.dataset.f; mostrarEpisodios(); }));
-  const lista = EPIS.filter(r=>filtroEstado==='todos' || r.estado===filtroEstado).slice().reverse();
-  document.getElementById('grilla-episodios').innerHTML = lista.map(tarjeta).join('') || '<div class="sub">Ningún episodio con ese estado.</div>';
-}
-
-function mostrarEpisodio(anio){
+function mostrarAnio(anio){
   const el = document.getElementById('episodio'), r = A.find(x=>String(x.anio)===String(anio));
-  if (!r) { el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div><p>No hay datos para ese año.</p>`; return; }
+  if (!r) { el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div><p>No hay datos del índice para ese año (la prueba histórica cubre ${A.length?A[0].anio+'-'+A[A.length-1].anio:'—'}).</p>`; return; }
   const [k,l] = ESTL2[r.estado];
   const filas = Object.entries(r.valores||{}).map(([id,v])=>{
     const t = TITULOS[id], s = (r.senales||{})[id], fuente = (r.fuentes||{})[id] || '';
@@ -611,22 +625,19 @@ function mostrarEpisodio(anio){
     const titulo = TITULO_HISTORIA[id] || (t ? t.titulo : id);
     return `<tr><td>${titulo}<div class="nota" style="margin:2px 0 0">${fuente}</div></td><td class="n">${nf(v, Math.abs(v)>=100?0:1)} ${t?t.unidad:''}</td><td>${icono(sem[0])} ${sem[1]}</td></tr>`;
   }).join('');
-  const rel = EPIS.filter(x=>x.anio!==r.anio).sort((a,b)=>Math.abs(a.anio-r.anio)-Math.abs(b.anio-r.anio)).slice(0,4);
+  const rel = A.filter(x=>x.anio!==r.anio && Math.abs(x.anio-r.anio)<=3);
   el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div>
    <div class="detalle"><div>
-    <h2 class="titulo-vista">${tituloEp(r)}</h2>
-    <div class="sub">${r.anio} · ${icono(k)} ${l}</div>
-    <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> ${r.anio}: ${r.episodio}. Con datos oficiales (FMI, BCB, Banco Mundial),
-      el índice de riesgo de ese año marcó <b>${nf(r.indice,1)} de 100</b>, en <b>${l}</b>. Votaron ${r.votan} de ${r.de} indicadores.</div>
+    <h2 class="titulo-vista">${tituloAnio(r)}</h2>
+    <div class="sub">${icono(k)} ${l}${r.episodio?' · '+r.episodio:''}</div>
+    <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> Con datos oficiales (FMI, BCB, Banco Mundial), el índice de riesgo
+      de ${r.anio} marcó <b>${nf(r.indice,1)} de 100</b>, en <b>${l}</b>. Votaron ${r.votan} de ${r.de} indicadores.</div>
     <div class="card chart" id="ep-grafico" style="margin-top:14px"></div>
     <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Qué marcaba cada indicador en ${r.anio}</h3>
       <table><thead><tr><th>Indicador</th><th>Valor</th><th>Señal</th></tr></thead><tbody>${filas}</tbody></table>
       <div class="nota">Valores anuales de la prueba histórica (FMI WEO, BCB, Banco Mundial). Ver <a href="metodologia.html">Cómo se calcula</a>.</div></div>
-    <div class="pronto" style="margin-top:14px">Este episodio tendrá su página completa con el catálogo (sesiones 19 y 21): contexto, qué pasó,
-      causas, consecuencias, qué arrastramos hasta hoy, fuentes, "prediga antes de ver" y preguntas para recordar.</div>
    </div>
-   <aside class="relacionados" aria-label="Episodios cercanos"><div class="sub">Episodios cercanos</div>${rel.map(tarjeta).join('')}</aside></div>`;
-  // gráfico: índice anual ±10 años, el episodio destacado y su valor escrito sobre la barra
+   <aside class="relacionados" aria-label="Años cercanos"><div class="sub">Años cercanos</div>${rel.map(tarjetaAnio).join('')}</aside></div>`;
   const g = document.getElementById('ep-grafico');
   const tramo = A.filter(x=>Math.abs(x.anio-r.anio)<=10);
   const W = anchoUtil(g), H = 200, ml = 32, mr = 10, mt = 18, mb = 26, paso = (W-ml-mr)/tramo.length, bw = Math.max(3,Math.min(26,paso-4));
@@ -643,6 +654,198 @@ function mostrarEpisodio(anio){
       ${barras}
       ${ir>=0 ? `<text x="${X(ir)}" y="${Y(r.indice)-6}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--text-primary)">${nf(r.indice,0)}</text>` : ''}
     </svg>`;
+}
+
+// ---------- Catálogo de episodios (sesiones 19 y 21): estilo YouTube, con "visto" guardado en este navegador ----------
+// Diseño según docs/diseno-presentacion.md: título-conclusión, "En 1 minuto" arriba, "prediga antes de ver"
+// (la respuesta se muestra después de que el lector piensa), el episodio resaltado sobre la serie y la tabla debajo.
+let CAT = null;
+const catalogo = () => CAT ||= fetch('episodios.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .catch(e=>{ CAT = null; throw e; });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS_VISTOS = 'episodiosVistos';
+function vistos(){ try { return JSON.parse(localStorage.getItem(LS_VISTOS)||'{}'); } catch(e){ return {}; } }
+function marcarVisto(id, si){
+  const v = vistos(); if (si) v[id] = new Date().toISOString().slice(0,10); else delete v[id];
+  try { localStorage.setItem(LS_VISTOS, JSON.stringify(v)); } catch(e){}
+  catalogo().then(contador).catch(()=>{});
+}
+function contador(C){
+  const a = document.querySelector('.lateral a[data-vista="episodios"]');
+  if (!a) return;
+  const n = C.episodios.filter(e=>!vistos()[e.id]).length;
+  let b = a.querySelector('.contador');
+  if (!b) { b = document.createElement('span'); b.className = 'contador'; a.appendChild(b); }
+  b.textContent = n; b.hidden = !n; b.setAttribute('aria-label', `${n} sin ver`);
+}
+catalogo().then(contador).catch(()=>{});
+
+const anios = e => e.anio_inicio===e.anio_fin ? String(e.anio_inicio) : `${e.anio_inicio}–${String(e.anio_fin).slice(e.anio_inicio<2000&&e.anio_fin>=2000?0:2)}`;
+function grande(v){
+  const a = Math.abs(v);
+  if (a>=1e9) return nf(v/1e9, 1)+' mil millones';
+  if (a>=1e6) return nf(v/1e6, 1)+' millones';
+  if (a>=100) return nf(v, 0);
+  if (a>=1 || a===0) return nf(v, 1);
+  return new Intl.NumberFormat('es-BO',{maximumSignificantDigits:3}).format(v);
+}
+const serieDe = (C, e) => (e.series||[]).map(id=>[id, C.series[id]]).find(([,s])=>s && s.puntos.some(p=>p[0]>=e.anio_inicio-15 && p[0]<=e.anio_fin+15));
+
+function miniaturaEp(C, e){
+  // miniatura 16:9 generada con la serie principal del episodio (±15 años) y la franja del episodio
+  const W=320, H=180, ml=8, mr=8, mt=50, mb=12, par = serieDe(C, e);
+  let cuerpo = '';
+  const a0 = e.anio_inicio-15, a1 = e.anio_fin+15;
+  const X = a => ml+(a-a0)/(a1-a0)*(W-ml-mr);
+  if (par) {
+    const pts = par[1].puntos.filter(p=>p[0]>=a0 && p[0]<=a1);
+    const pos = pts.every(p=>p[1]>0), vs = pts.map(p=>p[1]);
+    const lg = pos && Math.max(...vs)/Math.min(...vs) > 1000, f = v => lg ? Math.log10(v) : v;
+    const y0 = Math.min(...vs.map(f)), y1 = Math.max(...vs.map(f)), Y = v => mt+(1-(f(v)-y0)/((y1-y0)||1))*(H-mt-mb);
+    let d = '';
+    pts.forEach((p,i)=>{ d += `${i && p[0]-pts[i-1][0]===1 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`; });
+    cuerpo = `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(par ? par[1].nombre : 'Episodio')} alrededor de ${anios(e)}">
+    <rect width="${W}" height="${H}" fill="var(--surface-2)"/>
+    <rect x="${X(e.anio_inicio-0.5).toFixed(1)}" y="0" width="${Math.max(6, X(e.anio_fin+0.5)-X(e.anio_inicio-0.5)).toFixed(1)}" height="${H}" fill="var(--warning)" opacity=".22"/>
+    ${cuerpo}
+    <text x="12" y="36" style="font-size:26px;font-weight:700;fill:var(--text-primary)">${anios(e)}</text></svg>`;
+}
+// tiempo de lectura (como la duración de un video): unas 200 palabras por minuto
+const minutos = e => Math.max(1, Math.round([e.en_1_minuto, e.que_paso, ...e.causas, ...e.consecuencias].join(' ').split(/\s+/).length / 200));
+function tarjetaEp(C, e){
+  const visto = vistos()[e.id], car = e.carriles.map(c=>C.carriles[c]).join(' · ');
+  return `<a class="tarjeta${visto?' vista-ya':''}" href="#/episodio/${e.id}"><div class="miniatura">${miniaturaEp(C, e)}
+      <span class="duracion" title="Tiempo de lectura">${minutos(e)} min</span>${visto?'<span class="barra-visto" aria-hidden="true"></span>':''}</div>
+    <h3>${esc(e.titulo)}</h3><div class="meta">${car}${e.estado==='borrador'?' · <span class="borrador">borrador</span>':''}${visto?' · visto':''}</div></a>`;
+}
+
+const ERAS = [['todas','Todas las épocas',0,3000],['e1','1899-1935',0,1935],['e2','1936-1970',1936,1970],['e3','1971-1993',1971,1993],['e4','1994-2010',1994,2010],['e5','2011-hoy',2011,3000]];
+const F = {ver:'sin-ver', carril:'todos', hilo:'todos', era:'todas', orden:'antiguos'};
+function mostrarEpisodios(){
+  const g = document.getElementById('grilla-episodios'), f = document.getElementById('filtros-episodios');
+  g.innerHTML = '<div class="sub">Cargando episodios…</div>';
+  catalogo().then(C=>{
+    const v = vistos(), total = C.episodios.length, sinVer = C.episodios.filter(e=>!v[e.id]).length;
+    const chip = (grupo, val, txt) => `<button type="button" class="chip" data-g="${grupo}" data-v="${val}" aria-pressed="${F[grupo]===val}">${txt}</button>`;
+    f.innerHTML = `<div class="chips" role="group" aria-label="Qué mostrar">${chip('ver','sin-ver',`Sin ver (${sinVer})`)}${chip('ver','todos',`Todos (${total})`)}${chip('ver','vistos',`Vistos (${total-sinVer})`)}</div>
+      <div class="chips" role="group" aria-label="Tema">${chip('carril','todos','Todos los temas')}${Object.entries(C.carriles).map(([k,t])=>chip('carril',k,t)).join('')}</div>
+      <div class="filtros-linea"><label>Lo que arrastramos <select data-g="hilo"><option value="todos">todos los hilos</option>
+        ${Object.entries(C.hilos).map(([k,t])=>`<option value="${k}"${F.hilo===k?' selected':''}>${t}</option>`).join('')}</select></label>
+        <label>Época <select data-g="era">${ERAS.map(([k,t])=>`<option value="${k}"${F.era===k?' selected':''}>${t}</option>`).join('')}</select></label>
+        <label>Orden <select data-g="orden"><option value="antiguos"${F.orden==='antiguos'?' selected':''}>más antiguos primero</option><option value="recientes"${F.orden==='recientes'?' selected':''}>más recientes primero</option></select></label></div>`;
+    f.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ F[b.dataset.g]=b.dataset.v; mostrarEpisodios(); }));
+    f.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{ F[s.dataset.g]=s.value; mostrarEpisodios(); }));
+    const era = ERAS.find(x=>x[0]===F.era);
+    let lista = C.episodios.filter(e=>(F.ver==='todos' || (F.ver==='vistos') === !!v[e.id])
+      && (F.carril==='todos' || e.carriles.includes(F.carril)) && (F.hilo==='todos' || e.hilos.includes(F.hilo))
+      && e.anio_fin>=era[2] && e.anio_inicio<=era[3]);
+    lista.sort((a,b)=>(a.anio_inicio-b.anio_inicio)*(F.orden==='antiguos'?1:-1));
+    g.innerHTML = lista.map(e=>tarjetaEp(C, e)).join('') || (F.ver==='sin-ver' && !sinVer
+      ? `<div class="pronto"><b>Ya vio todos los episodios.</b> Puede volver a verlos con el filtro "Vistos" o "Todos".</div>`
+      : '<div class="sub">Ningún episodio con esos filtros.</div>');
+    contador(C);
+  }).catch(e=>{ g.innerHTML = `<div class="pronto">No se pudo cargar el catálogo de episodios (${esc(e.message)}). Si abrió la página como archivo local, use un servidor: <code>python -m http.server</code> en la carpeta site.</div>`; });
+}
+
+// Gráfico anual de una serie larga con la franja del episodio (escala logarítmica si los valores cambian más de mil veces)
+function graficoAnual(el, s, a0, a1, b0, b1, titulo){
+  const pts = s.puntos.filter(p=>p[0]>=a0 && p[0]<=a1);
+  if (pts.length < 2) { el.remove(); return; }
+  const vs = pts.map(p=>p[1]), pos = vs.every(v=>v>0), lg = pos && Math.max(...vs)/Math.min(...vs) > 1000;
+  const f = v => lg ? Math.log10(v) : v;
+  const W = anchoUtil(el), H = W<500 ? 200 : 230, ml = 64, mr = 14, mt = 14, mb = 26;
+  const x0 = pts[0][0], x1 = pts[pts.length-1][0];
+  let y0 = Math.min(...vs.map(f)), y1 = Math.max(...vs.map(f));
+  if (!lg && y0>0 && y0 < (y1-y0)*0.6) y0 = 0;  // empezar en cero cuando no aplasta la forma
+  const pad = (y1-y0)*0.08 || 1; y1 += pad; if (y0!==0) y0 -= pad;
+  const X = a => ml+(a-x0)/((x1-x0)||1)*(W-ml-mr), Y = v => mt+(1-(f(v)-y0)/((y1-y0)||1))*(H-mt-mb);
+  const yt = lg ? Array.from({length: Math.floor(y1)-Math.ceil(y0)+1}, (_,i)=>10**(Math.ceil(y0)+i)) : [...Array(5)].map((_,i)=>y0+(y1-y0)*i/4);
+  const paso = (x1-x0)>60 ? 20 : (x1-x0)>25 ? 10 : 5, xt = [];
+  for (let a = Math.ceil(x0/paso)*paso; a<=x1; a+=paso) xt.push(a);
+  let d = '';
+  pts.forEach((p,i)=>{ d += `${i && p[0]-pts[i-1][0]===1 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`; });
+  const bx0 = Math.max(ml, X(b0-0.5)), bx1 = Math.min(W-mr, X(b1+0.5));
+  const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(titulo)}">
+    <rect x="${bx0.toFixed(1)}" y="${mt}" width="${Math.max(4,bx1-bx0).toFixed(1)}" height="${H-mt-mb}" fill="var(--warning)" opacity=".18"/>
+    <text x="${((bx0+bx1)/2).toFixed(1)}" y="${mt+12}" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">episodio</text>
+    <g class="grid">${yt.map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('')}</g>
+    <g class="axis">${yt.map(v=>`<text x="${ml-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${grande(v)}</text>`).join('')}
+      ${xt.map(a=>`<text x="${X(a).toFixed(1)}" y="${H-8}" text-anchor="middle">${a}</text>`).join('')}</g>
+    <path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>
+    ${pts.length<=45 ? pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.2"/>`).join('') : ''}
+    <line class="xh" y1="${mt}" y2="${H-mb}" stroke="var(--text-muted)" stroke-dasharray="3 3" style="display:none"/>
+    <rect class="hit" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
+  el.innerHTML = `<h3>${esc(titulo)}</h3><div class="sub">${esc(s.unidad)} · fuente: ${esc(s.fuente)}${lg?' · escala logarítmica: cada línea multiplica por 10':''}</div>${svg}
+    <details style="margin-top:8px"><summary>Ver los datos (${pts.length} años)</summary><table><thead><tr><th>Año</th><th>${esc(s.nombre)}</th></tr></thead>
+    <tbody>${pts.slice().reverse().map(p=>`<tr><td>${p[0]}</td><td class="n">${grande(p[1])}</td></tr>`).join('')}</tbody></table></details>`;
+  const sv = el.querySelector('svg'), hit = sv.querySelector('.hit'), ln = sv.querySelector('.xh');
+  alPasar(hit, e=>{
+    const b = sv.getBoundingClientRect(), av = x0+((e.clientX-b.left)*W/b.width-ml)/(W-ml-mr)*(x1-x0);
+    const p = pts.reduce((a,q)=>Math.abs(q[0]-av)<Math.abs(a[0]-av)?q:a);
+    ln.setAttribute('x1',X(p[0])); ln.setAttribute('x2',X(p[0])); ln.style.display='';
+    mostrarTip(e, `<b>${p[0]}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}`);
+  }, ()=>{ ocultarTip(); ln.style.display='none'; }, titulo);
+}
+
+function mostrarEpisodio(id){
+  if (/^\d{4}$/.test(id||'')) return mostrarAnio(id);
+  const el = document.getElementById('episodio');
+  el.innerHTML = '<div class="sub">Cargando…</div>';
+  catalogo().then(C=>{
+    const e = C.episodios.find(x=>x.id===id);
+    if (!e) { el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div><p>No existe ese episodio.</p>`; return; }
+    const v = vistos(), visto = !!v[e.id];
+    const orden = C.episodios.slice().sort((a,b)=>a.anio_inicio-b.anio_inicio);
+    const siguiente = orden.slice(orden.indexOf(e)+1).concat(orden.slice(0, orden.indexOf(e))).find(x=>!v[x.id] && x.id!==e.id);
+    const rel = (e.relacionados||[]).map(r=>C.episodios.find(x=>x.id===r)).filter(Boolean);
+    const graficos = (e.series||[]).filter(s=>C.series[s]);
+    const pide = e.pregunta && graficos.length && !visto;
+    const indiceAnios = A.filter(r=>r.anio>=e.anio_inicio-1 && r.anio<=e.anio_fin+1);
+    const cifra = c => `<li><span class="cifra-valor">${grande(+c.valor)} <small>${esc(c.unidad)}</small></span>
+      <span>${esc(c.texto)}${String(c.texto).includes(c.anio) ? '' : ` (${c.anio})`}. ${c.serie ? `<span class="sub">Serie: ${esc((C.series[c.serie]||{}).nombre||c.serie)}</span>`
+        : `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.fuente)}</a>`}</span></li>`;
+    el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div>
+     <div class="detalle"><div>
+      <h2 class="titulo-vista">${esc(e.titulo)}</h2>
+      <div class="sub">${anios(e)} · ${e.carriles.map(c=>C.carriles[c]).join(' · ')}${e.estado==='borrador'
+        ? ' · <span class="borrador" title="Redactado por IA con fuentes y revisado por un verificador automático; todavía sin revisión humana">borrador</span>' : ''}</div>
+      <div class="acciones"><button type="button" class="boton" id="btn-visto" aria-pressed="${visto}">${visto ? '✓ Visto' : 'Marcar como visto'}</button>
+        ${siguiente ? `<a class="boton principal" href="#/episodio/${siguiente.id}" id="btn-siguiente">Siguiente sin ver →</a>` : ''}</div>
+      <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(e.en_1_minuto)}</div>
+      ${pide ? `<div class="card prediga" id="prediga" style="margin-top:14px"><b>Prediga antes de ver.</b> ${esc(e.pregunta)}
+        <div class="sub" style="margin:6px 0 10px">Piense su respuesta unos segundos: comparar lo que uno espera con lo que pasó ayuda a recordarlo.</div>
+        <button type="button" class="boton principal" id="btn-revelar">Ver la respuesta</button></div>` : (e.pregunta ? `<div class="card" style="margin-top:14px"><b>Pregunta del episodio.</b> ${esc(e.pregunta)}</div>` : '')}
+      <div id="graficos-ep"${pide?' hidden':''}>${graficos.map((s,i)=>`<div class="card chart" id="g-ep-${i}" style="margin-top:14px"></div>`).join('')}</div>
+      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:15px">Qué pasó</h3>${esc(e.que_paso).split(/\n\n+/).map(p=>`<p>${p}</p>`).join('')}</div>
+      <div class="card causa-efecto" style="margin-top:14px"><div><h3>Causas</h3><ul>${e.causas.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+        <div class="flecha" aria-hidden="true">→</div><div><h3>Consecuencias</h3><ul>${e.consecuencias.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
+      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Cifras clave</h3><ul class="cifras">${e.cifras.map(cifra).join('')}</ul></div>
+      ${indiceAnios.length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Qué marcaba nuestro índice de riesgo</h3>
+        <div class="chips">${indiceAnios.map(r=>`<a class="chip" href="#/episodio/${r.anio}">${icono(ESTL2[r.estado][0])} ${r.anio}: ${nf(r.indice,0)}/100</a>`).join('')}</div>
+        <div class="nota">Calculado después, con los datos oficiales de cada año (prueba histórica). Un clic muestra qué marcaba cada indicador.</div></div>` : ''}
+      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Lo que arrastramos desde aquí</h3>
+        <div class="chips">${e.hilos.map(h=>`<a class="chip" href="#/hilos">${esc(C.hilos[h]||h)}</a>`).join('')}</div></div>
+      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Fuentes</h3>
+        <ul class="fuentes">${e.fuentes.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cita)}</a></li>`).join('')}</ul>
+        <div class="nota">${e.estado==='borrador' ? 'Borrador: lo redactó una IA a partir de estas fuentes y otro agente verificó cada afirmación y cada cifra; las cifras atadas a una serie se comprueban solas en cada actualización. Falta la revisión de una persona.' : 'Revisado por una persona.'}</div></div>
+     </div>
+     <aside class="relacionados" aria-label="Episodios relacionados"><div class="sub">Relacionados</div>${rel.map(x=>tarjetaEp(C, x)).join('')}</aside></div>`;
+    const dibujar = () => graficos.forEach((sid,i)=>{
+      const s = C.series[sid];
+      graficoAnual(document.getElementById('g-ep-'+i), s, e.anio_inicio-15, e.anio_fin+15, e.anio_inicio, e.anio_fin, s.nombre);
+    });
+    if (!pide) dibujar();
+    const rv = document.getElementById('btn-revelar');
+    if (rv) rv.addEventListener('click', ()=>{ document.getElementById('graficos-ep').hidden = false; rv.remove(); dibujar(); });
+    document.getElementById('btn-visto').addEventListener('click', ev=>{
+      const ya = !vistos()[e.id]; marcarVisto(e.id, ya);
+      ev.target.setAttribute('aria-pressed', ya); ev.target.textContent = ya ? '✓ Visto' : 'Marcar como visto'; });
+    const sg = document.getElementById('btn-siguiente');
+    if (sg) sg.addEventListener('click', ()=>marcarVisto(e.id, true));
+    contador(C);
+  }).catch(err=>{ el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div><div class="pronto">No se pudo cargar el catálogo (${esc(err.message)}).</div>`; });
 }
 
 // Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
@@ -677,6 +880,8 @@ function navegar(){
   if (r.v==='episodio') mostrarEpisodio(r.id);
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
   document.title = NOMBRES[r.v] + ' · Economista Boliviano';
+  document.getElementById('titulo-app').textContent = NOMBRES[r.v === 'episodio' ? 'episodios' : r.v] + ' · Economista Boliviano';
+  document.getElementById('meta').hidden = r.v !== 'hoy';
   if (!primeraVez) { window.scrollTo(0,0); document.getElementById('principal').focus({preventScroll:true}); }
   primeraVez = false;
 }

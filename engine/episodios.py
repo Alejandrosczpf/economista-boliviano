@@ -129,13 +129,32 @@ def revisar(raiz: str = RAIZ, recientes: dict | None = None) -> dict[str, list[s
     return out
 
 
-def guardar(eps: list[dict], ruta: str = SALIDA) -> None:
-    """site/episodios.json con los episodios sanos (los de estado borrador van marcados como tales)."""
+def series_para(eps: list[dict], recientes: dict | None = None, contratos: dict | None = None) -> dict:
+    """Datos anuales de las series que usan los episodios en sus gráficos, con nombre, unidad y fuente."""
+    fichas = largo_plazo.leer_fichas(os.path.join(largo_plazo.RAIZ, "fuentes.json"))
+    out = {}
+    for sid in sorted({x for ep in eps for x in ep.get("series", [])}):
+        datos = largo_plazo.leer_serie(sid)
+        if datos:
+            f = fichas.get(sid, {})
+            meta = {"nombre": f.get("nombre", sid), "unidad": f.get("unidad", ""), "fuente": f.get("fuente", ""),
+                    "nota": f.get("nota", "")}
+        else:
+            datos = largo_plazo.anual((recientes or {}).get(sid))
+            c = (contratos or {}).get(sid, {})
+            meta = {"nombre": c.get("nombre", sid), "unidad": c.get("unidad", ""), "fuente": c.get("fuente", ""), "nota": ""}
+        if datos:
+            out[sid] = dict(meta, puntos=[[a, float(f"{v:.6g}")] for a, v in sorted(datos.items())])
+    return out
+
+
+def guardar(eps: list[dict], ruta: str = SALIDA, recientes: dict | None = None, contratos: dict | None = None) -> None:
+    """site/episodios.json: los episodios sanos (los borradores van marcados) y los datos de sus gráficos."""
     limpios = [{k: v for k, v in ep.items() if not k.startswith("_")} for ep in eps]
     with open(ruta, "w", encoding="utf-8") as fh:
         json.dump({"_nota": "Catálogo de episodios. 'borrador' = redactado por IA, aún sin revisión humana.",
-                   "carriles": CARRILES, "hilos": HILOS, "episodios": limpios}, fh, ensure_ascii=False,
-                  separators=(",", ":"))
+                   "carriles": CARRILES, "hilos": HILOS, "episodios": limpios,
+                   "series": series_para(limpios, recientes, contratos)}, fh, ensure_ascii=False, separators=(",", ":"))
 
 
 def markdown(eps: list[dict], revision: dict[str, list[str]] | None = None) -> str:
