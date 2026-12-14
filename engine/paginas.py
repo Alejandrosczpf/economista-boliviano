@@ -85,7 +85,43 @@ def _candidatos_html(evaluacion: dict | None) -> str:
 su tipo. Los que avisan bien solos se muestran en el Pulso como contexto, sin votar.</p>"""
 
 
-def metodologia(contratos: dict, anual: list[dict] | None = None, evaluacion: dict | None = None) -> str:
+def _largo_plazo_html(largo: dict) -> str:
+    """Las series de largo plazo (salida de largo_plazo.exportar) con su cita, licencia y control cruzado."""
+    if not largo:
+        return ""
+    filas = []
+    for sid, f in sorted(largo.items()):
+        c = f.get("coincidencia")
+        cruce = ""
+        if c:
+            unidad = " puntos" if c["unidad"] == "puntos" else " %"
+            dis = (f'; difieren {len(c["discrepan"])} años: {", ".join(map(str, c["discrepan"]))}'
+                   if c["discrepan"] else "; ningún año difiere")
+            cruce = (f'<br><span class="sub">Frente al Banco Mundial ({c["desde"]}–{c["hasta"]}): diferencia mediana '
+                     f'{es(c["dif_mediana"], 2)}{unidad}{dis}. Desde {c["desde"]} se usa el Banco Mundial.</span>')
+        filas.append(
+            f'<tr data-historica="{sid}"><td><b>{E(f["nombre"])}</b><br><span class="sub">{E(f["unidad"])}</span></td>'
+            f'<td class="n">{f["desde"]}–{f["hasta"]}<br><span class="sub">{f["anios"]} años</span></td>'
+            f'<td>{E(f["fuente"])}<br><span class="sub">{E(f["cita"])}</span></td>'
+            f'<td><a href="{E(f["licencia_url"])}">{E(f["licencia"])}</a>'
+            f'<br><span class="sub">descargado el {E(f["descargado"])}</span></td>'
+            f'<td class="sub">{E(f.get("nota", ""))}{cruce}</td></tr>')
+    return f"""
+<h2>Series de largo plazo (desde 1900)</h2>
+<p>Para la línea de tiempo se usan bases históricas con licencia abierta. Cada serie trae su cita completa, que
+se repite en todo gráfico que la muestre. Un año sin dato queda vacío: nunca se rellena. Donde una serie histórica
+se cruza con una del Banco Mundial, se mide cuánto coinciden: es la prueba de que se puede confiar en el empalme.
+Las series de Clio Infra se redistribuyen con su licencia CC BY-SA 4.0 (ver <code>data/historico/LICENCIAS.md</code>).</p>
+<details><summary>Ver las {len(largo)} series históricas</summary>
+<table id="historicas"><thead><tr><th>Serie</th><th>Años</th><th>Fuente y cita</th><th>Licencia</th><th>Advertencia</th></tr></thead>
+<tbody>{''.join(filas)}</tbody></table></details>"""
+
+
+def metodologia(contratos: dict, anual: list[dict] | None = None, evaluacion: dict | None = None,
+                largo: dict | None = None) -> str:
+    if largo is None:
+        from engine import largo_plazo
+        largo = largo_plazo.exportar({})
     regimenes = list(PESOS)  # ["fijo", "flotante"]
     filas = []
     for ind, u in UMBRALES.items():
@@ -155,6 +191,7 @@ publicación. Al reconstruir el pasado, un dato solo cuenta desde que se public�
 <p>El dólar paralelo es la mediana diaria del USDT en plataformas P2P, según <a href="https://paralelo.bo">paralelo.bo</a>
 (datos bajo licencia CC-BY 4.0); no es el precio en efectivo de las casas de cambio. Las demás fuentes son datos públicos
 oficiales (BCB, INE, FMI, Banco Mundial) o, para el riesgo país y las proyecciones, notas de prensa con su enlace.</p>
+{_largo_plazo_html(largo)}
 
 <h2>Controles de calidad</h2>
 <ul>
@@ -256,9 +293,9 @@ inp.addEventListener('change', mostrar); mostrar();
 
 
 def guardar(contratos: dict, filas_indice: list[dict], anual: list[dict], informes: list[dict] | None = None,
-            evaluacion: dict | None = None) -> None:
+            evaluacion: dict | None = None, largo: dict | None = None) -> None:
     informes = informes_verificados() if informes is None else informes
-    for nombre, contenido in (("metodologia.html", metodologia(contratos, anual, evaluacion)),
+    for nombre, contenido in (("metodologia.html", metodologia(contratos, anual, evaluacion, largo)),
                               ("archivo.html", archivo(filas_indice, informes))):
         with open(os.path.join(SITIO, nombre), "w", encoding="utf-8") as f:
             f.write(contenido)

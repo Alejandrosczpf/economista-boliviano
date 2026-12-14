@@ -241,7 +241,7 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 | # | Sesión | Qué deja funcionando |
 |---|---|---|
 | 17 ✅ | La aplicación con barra lateral (hecha el 13-dic-2026: barra izquierda estilo YouTube con modo compacto, barra inferior en el celular, direcciones `#/hoy`, `#/episodios`, `#/episodio/AAAA`; grilla de episodios con miniaturas generadas desde la prueba histórica y ficha de cada uno con título-conclusión, "En 1 minuto", gráfico ±10 años, valores con su fuente y episodios cercanos; las secciones que vienen dicen qué traerán y en qué sesión; 4 pruebas nuevas, 127 en total) | Barra de navegación (Hoy, Línea de tiempo, Episodios, Bolivia y el mundo, Cómo se calcula, Archivo); el Pulso actual pasa a ser "Hoy"; direcciones que se pueden compartir (`#/episodio/...`); en el celular, barra inferior |
-| 18 | Datos de largo plazo (1900 → hoy) | Series históricas con fuente y contrato: PIB por habitante, inflación, exportaciones y su composición (plata → estaño → gas → minerales y soya), tipo de cambio, deuda y población |
+| 18 ✅ | Datos de largo plazo (hecha el 14-dic-2026; ver "Sesión 18" más abajo: 20 series en `data/historico/` desde Maddison, Clio Infra y el Atlas de Harvard, cada una con ficha, licencia comprobada al descargar, empalme con el Banco Mundial y control cruzado; `site/historico.json` para la línea de tiempo) | Series históricas con fuente y contrato: PIB por habitante, inflación, exportaciones y su composición (plata → estaño → gas → minerales y soya), tipo de cambio, deuda y población |
 | 19 | Catálogo de episodios | Formato de cada episodio (qué pasó, causas, consecuencias, qué arrastramos, cifras clave verificadas y fuentes) y los primeros ~25 episodios de 1900 a 2026, revisados por una persona |
 | 20 | La línea de tiempo | 1900-2026 con carriles (económico, político, social, mundo), eras de fondo, series detrás y zoom por década; un clic abre el episodio |
 | 21 | Episodios estilo YouTube | Tarjetas con miniatura generada (mini gráfico, años y título), filtros por tema y década, y una vista de detalle con "en 1 minuto", un tablero de 3 o 4 gráficos alrededor del episodio, una cadena causa → efecto y episodios relacionados |
@@ -249,6 +249,44 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 | 23 | Bolivia y el mundo | **Análisis de incidencia**: participación de cada socio en el comercio y relación de su crecimiento y de cada materia prima con la economía boliviana desde 1980; se incluye lo que pese. Precios de materias primas desde 1960, socios elegidos con ese análisis y grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022), cada uno con su **canal de transmisión** hacia Bolivia |
 | 24 | Modo vertical (9:16) | La misma presentación de un episodio o hilo en formato vertical, con letra grande y avance con el teclado, para que el usuario la grabe con su pantalla. No se generan videos |
 | 16 | Revisión de umbrales | Junio de 2027, sin cambios |
+
+### Sesión 18: datos de largo plazo ✅ (14-dic-2026)
+
+**Cómo se investigó:** cinco investigadores en paralelo (Maddison, MOxLAD, Clio Infra, fuentes oficiales y
+exportaciones), cada uno revisado por un verificador escéptico que volvió a abrir las páginas y los archivos.
+
+**Lo que entró** (20 series; fichas en `data/historico/fuentes.json`, licencias en `data/historico/LICENCIAS.md`):
+
+| Fuente | Licencia (comprobada al descargar) | Series de Bolivia |
+|---|---|---|
+| Maddison Project Database 2023 | CC BY 4.0 | PIB por habitante 1890-2022 (dólares de 2011 PPA) y población 1900-2022 |
+| Clio Infra (IISG) | CC BY-SA 4.0 (por indicador en DataverseNL) | inflación 1937-2010, tipo de cambio 1920-21 y 1952-2013, deuda/PIB 1914-2010, Polity2 1900-2012, esperanza de vida, estaño y plata 1900-2012, educación (decenal), Gini (7 años) |
+| Atlas of Economic Complexity (Harvard) | CC0 | exportaciones de bienes 1962-2024, participación de minerales, gas, petróleo, oro, oleaginosas y resto; complejidad económica y diversidad |
+
+**Controles:**
+- Cada serie tiene un contrato (mínimo y máximo), y un año sin dato queda vacío.
+- El recolector se niega a guardar un indicador si su licencia cambió.
+- Donde una serie histórica se cruza con el Banco Mundial, se mide la coincidencia:
+  - **Tipo de cambio:** coincide en 54 de 54 años.
+  - **Inflación:** 0,02 puntos de diferencia mediana. Difieren 1960, que en Clio es un error (198 % contra 11,5 %), 1972-1979, que probablemente se mide de otra forma (diciembre contra diciembre frente al promedio anual), y 1986.
+
+**Lo que no entró, y por qué:**
+- **INE ("Series históricas: 80 años", 2016), UDAPE (Dossier) y BCB:** trae inflación desde 1938, comercio desde 1929, PIB desde 1950, tipo de cambio desde 1956, reservas desde 1966 y deuda desde 1970.
+  - Ninguna de las tres instituciones da una licencia abierta. La Ley 1405, art. 23.I, dice que el acceso "no supone cesión o licencia de derechos".
+  - Se usan como **referencia y control**, no se transcriben.
+  - **Pendiente del usuario:** pedir autorización escrita al INE (ceninf@ine.gob.bo) y a UDAPE.
+- **Composición de exportaciones 1900-1961** (plata → estaño → goma): no hay base con licencia abierta.
+  - Peres-Cajías y Carreras-Marín, y Muriel (2017), tienen derechos reservados.
+  - UN Comtrade/WITS prohíbe redistribuir.
+  - En la línea de tiempo irán como **hitos citados** (texto con su referencia), no como serie.
+- **Antes de 1937 no hay inflación ni tipo de cambio continuos** en ninguna fuente abierta: también se cubren con hitos.
+
+**Redenominaciones** (en `engine/largo_plazo.py`):
+- D.S. 06161 del 13-jul-1962, vigente el 1-ene-1963: 1 $b = 1.000 bolivianos antiguos.
+- Ley 901 del 28-nov-1986, vigente el 1-ene-1987: 1 Bs = 1.000.000 $b.
+
+**Cómo se actualiza:** `python -m collectors.historico maddison|clio|atlas`. Se corre a mano, porque estas bases
+se actualizan cada pocos años. El robot diario solo vuelve a empalmar con el Banco Mundial y genera `site/historico.json`.
 
 ---
 

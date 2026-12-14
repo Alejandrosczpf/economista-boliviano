@@ -1,0 +1,418 @@
+{
+ "_nota": "Una ficha por serie de largo plazo. Ver engine/largo_plazo.py.",
+ "series": [
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_complejidad",
+   "nombre": "Complejidad económica (ECI)",
+   "unidad": "índice (0 = promedio mundial)",
+   "min": -5,
+   "max": 5,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Mide cuánto saber productivo hay detrás de lo que un país exporta: valores negativos = exporta materias primas que casi todos pueden producir. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_diversidad",
+   "nombre": "Diversidad exportadora",
+   "unidad": "productos exportados con ventaja comparativa",
+   "min": 0,
+   "max": 1000,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Cuántos productos (SITC Rev. 2 a 4 dígitos) exporta Bolivia con ventaja comparativa revelada, según el Growth Lab. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_exportaciones",
+   "nombre": "Exportaciones de bienes (Atlas)",
+   "unidad": "millones de USD corrientes",
+   "min": 0,
+   "max": 100000,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Solo bienes (sin servicios): no es comparable con la serie de exportaciones del Banco Mundial, que incluye servicios. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_part_gas",
+   "nombre": "Exportaciones: Gas natural",
+   "unidad": "% de lo exportado",
+   "min": 0,
+   "max": 100,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Divisiones SITC Rev. 2: 34. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_part_minerales",
+   "nombre": "Exportaciones: Minerales y metales (estaño, zinc, plata, plomo...)",
+   "unidad": "% de lo exportado",
+   "min": 0,
+   "max": 100,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Divisiones SITC Rev. 2: 27, 28, 68. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_part_oleaginosas",
+   "nombre": "Exportaciones: Soya, girasol y derivados (semillas, tortas y aceites)",
+   "unidad": "% de lo exportado",
+   "min": 0,
+   "max": 100,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Divisiones SITC Rev. 2: 08, 22, 42. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_part_oro",
+   "nombre": "Exportaciones: Oro no monetario",
+   "unidad": "% de lo exportado",
+   "min": 0,
+   "max": 100,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Divisiones SITC Rev. 2: 97. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_part_otros",
+   "nombre": "Exportaciones: todo lo demás",
+   "unidad": "% de lo exportado",
+   "min": 0,
+   "max": 100,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Lo que no entra en los otros grupos. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+   "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+   "licencia": "CC0 1.0 (dominio público): comprobada en Harvard Dataverse (versión 18.0, publicada el 2026-04-22)",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "url_descarga": "https://doi.org/10.7910/DVN/H8SFD2",
+   "descargado": "2026-12-14",
+   "id": "atlas_part_petroleo",
+   "nombre": "Exportaciones: Petróleo y derivados",
+   "unidad": "% de lo exportado",
+   "min": 0,
+   "max": 100,
+   "desde": 1962,
+   "hasta": 2024,
+   "nota": "Divisiones SITC Rev. 2: 33. Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_deuda_pib",
+   "nombre": "Deuda bruta del gobierno central (largo plazo)",
+   "unidad": "% del PIB",
+   "min": 0,
+   "max": 400,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Verriet, Jon and Reinoud Bosch (2015). Total Gross Central Government Debt as a Percentage of GDP. http://hdl.handle.net/10622/YXFPRL (doi:10.34894/1VZHBY), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/1VZHBY, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/1VZHBY",
+   "descargado": "2026-12-14",
+   "desde": 1914,
+   "hasta": 2010,
+   "nota": "Desde 1914; faltan 1945-1946 y 1953-1969. Termina en 2010. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_educacion",
+   "nombre": "Años promedio de educación",
+   "unidad": "años",
+   "min": 0,
+   "max": 20,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Leeuwen, Bas van and Jieli van Leeuwen-Li (2015). Average Years of Education. http://hdl.handle.net/10622/KCBMKI (doi:10.34894/KV6ASD), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/KV6ASD, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/KV6ASD",
+   "descargado": "2026-12-14",
+   "desde": 1900,
+   "hasta": 2010,
+   "nota": "Solo cada diez años (1900, 1910, ...). Termina en 2010. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_esperanza_vida",
+   "nombre": "Esperanza de vida al nacer",
+   "unidad": "años",
+   "min": 15,
+   "max": 90,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Zijdeman, Richard and Filipa Ribeira da Silva (2015). Life Expectancy at Birth (Total). http://hdl.handle.net/10622/LKYT53 (doi:10.34894/RFRR6D), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/RFRR6D, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/RFRR6D",
+   "descargado": "2026-12-14",
+   "desde": 1900,
+   "hasta": 2009,
+   "nota": "Antes de 1950, solo algunos años. Desde 1950 la fuente repite el mismo valor por grupos de años (no es anual de verdad). Termina en 2009. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_estano",
+   "nombre": "Producción de estaño",
+   "unidad": "miles de toneladas",
+   "min": 0,
+   "max": 100,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Klein Goldewijk, Kees and Jonathan Fink-Jensen (2015). Tin Production. http://hdl.handle.net/10622/WOTROV (doi:10.34894/QRXGSJ), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/QRXGSJ, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/QRXGSJ",
+   "descargado": "2026-12-14",
+   "desde": 1900,
+   "hasta": 2012,
+   "nota": "Producción minera de estaño (contenido fino). Pico en 1929. Termina en 2012. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "nivel",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_gini",
+   "nombre": "Desigualdad del ingreso (Gini)",
+   "unidad": "Gini de 0 a 100",
+   "min": 0,
+   "max": 100,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Moatsos, Michalis, Jan Luiten van Zanden, Joerg Baten, et al. (2015). Income Inequality. http://hdl.handle.net/10622/6OHMDS (doi:10.34894/H4HNSX), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/H4HNSX, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/H4HNSX",
+   "descargado": "2026-12-14",
+   "desde": 1929,
+   "hasta": 2000,
+   "nota": "Solo siete años (1929, 1950, 1960, ..., 2000): sirve para ver tendencias, no años sueltos. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_inflacion",
+   "nombre": "Inflación anual (largo plazo)",
+   "unidad": "%",
+   "min": -50,
+   "max": 30000,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Zwart, Pim de (2015). Inflation. http://hdl.handle.net/10622/UJ3H1Q (doi:10.34894/MMUGQL), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/MMUGQL, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/MMUGQL",
+   "descargado": "2026-12-14",
+   "desde": 1937,
+   "hasta": 2010,
+   "nota": "Desde 1937 (antes no hay dato). Desde 1960 manda la serie del Banco Mundial. Entre 1972 y 1979 difiere mucho del Banco Mundial (1972: 23,6 % contra 6,5 %; 1979: 45,5 % contra 19,7 %): probablemente Clio mide diciembre contra diciembre y el Banco Mundial el promedio del año, y las devaluaciones de octubre de 1972 y noviembre de 1979 separan las dos medidas (hipótesis, no confirmada). Antes de 1960 no se sabe con certeza cuál de las dos medidas usa Clio. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "tasa",
+    "con": "wb_inflacion"
+   }
+  },
+  {
+   "id": "clio_plata",
+   "nombre": "Producción de plata",
+   "unidad": "toneladas",
+   "min": 0,
+   "max": 3000,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Klein Goldewijk, Kees and Jonathan Fink-Jensen (2015). Silver Production. http://hdl.handle.net/10622/OX6FCP (doi:10.34894/LZHYDP), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/LZHYDP, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/LZHYDP",
+   "descargado": "2026-12-14",
+   "desde": 1900,
+   "hasta": 2012,
+   "nota": "Termina en 2012. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "nivel",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_polity2",
+   "nombre": "Democracia (índice Polity2)",
+   "unidad": "de -10 (autocracia) a +10 (democracia plena)",
+   "min": -10,
+   "max": 10,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Marshall, M. G., K. Jaggers, and T. R. Gurr (2015). Polity2 Index. http://hdl.handle.net/10622/HOPFWK (doi:10.34894/NSARFE), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/NSARFE, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/NSARFE",
+   "descargado": "2026-12-14",
+   "desde": 1900,
+   "hasta": 2012,
+   "nota": "Índice del proyecto Polity (Marshall, Jaggers y Gurr). Termina en 2012. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "id": "clio_tc_usd",
+   "nombre": "Tipo de cambio oficial (largo plazo)",
+   "unidad": "bolivianos de hoy por dólar",
+   "min": 1e-12,
+   "max": 100,
+   "fuente": "Clio Infra (IISG, Ámsterdam)",
+   "cita": "Bosch, Reinoud (2015). Exchange Rates to US Dollar. http://hdl.handle.net/10622/KC0ZHV (doi:10.34894/NBIFGP), vía Clio Infra",
+   "licencia": "CC BY-SA 4.0: comprobada en DataverseNL (doi:10.34894/NBIFGP, versión del 2026-12-13). Este archivo derivado se publica con la misma licencia.",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "url_descarga": "https://clio-infra.eu/docs/Bolivia_AllIndicatorsAvailable_TerritorialRef_1946_2012_CCode_68.xlsx",
+   "url_ficha": "https://doi.org/10.34894/NBIFGP",
+   "descargado": "2026-12-14",
+   "desde": 1920,
+   "hasta": 2013,
+   "nota": "Hay 1920-1921 y luego desde 1952. Clio publica 1920-1921 en bolivianos antiguos: aquí se pasan a bolivianos de hoy (÷ mil millones). Para mostrarlo en la moneda de cada época, multiplicar por el factor inverso de las redenominaciones de 1963 y 1987. Desde 1960 manda el Banco Mundial. Clio Infra (clio-infra.eu), fronteras de 2012. Licencia CC BY-SA 4.0: este archivo derivado (solo Bolivia, años desde 1900) se publica con la misma licencia.",
+   "empalme": {
+    "modo": "tasa",
+    "con": "wb_tc_oficial"
+   }
+  },
+  {
+   "fuente": "Maddison Project Database 2023 (Groningen Growth and Development Centre)",
+   "licencia": "CC BY 4.0: \"Maddison Project Database, version 2023 by Jutta Bolt and Jan Luiten van Zanden is licensed under a Creative Commons Attribution 4.0 International License.\"",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url_descarga": "https://dataverse.nl/api/access/datafile/421302",
+   "url_ficha": "https://doi.org/10.34894/INZBF2",
+   "descargado": "2026-12-14",
+   "id": "maddison_pib_pc",
+   "nombre": "PIB por habitante (largo plazo)",
+   "unidad": "dólares internacionales de 2011 (paridad de poder de compra)",
+   "min": 300,
+   "max": 30000,
+   "cita": "Bolt, J. y J. L. van Zanden (2024), \"Maddison style estimates of the evolution of the world economy: A new 2023 update\", Journal of Economic Surveys, doi:10.1111/joes.12618. Maddison Project Database, versión 2023. Bolivia 1846-1950: Herranz-Loncán, A. y J. A. Peres-Cajías (2016), \"Bolivian GDP per capita since the mid-nineteenth century\", Cliometrica 10: 99-128",
+   "nota": "Estimación histórica en dólares de poder de compra de 2011: sirve para ver la forma del siglo (cuánto creció o cayó Bolivia), no para compararla con el PIB en dólares corrientes del Banco Mundial ni con el del INE. Hasta 1990 la serie se arma con precios de referencia de 1990 y se empalma a los de 2011 (metodología de Maddison 2023). Termina en 2022. Antes de 1890 solo hay un dato suelto (1846), que no se guarda.",
+   "empalme": {
+    "modo": "nivel",
+    "con": null,
+    "nota": "para 2023 en adelante se puede extender con el crecimiento real por habitante (FMI WEO), marcado como extensión"
+   },
+   "desde": 1890,
+   "hasta": 2022
+  },
+  {
+   "fuente": "Maddison Project Database 2023 (Groningen Growth and Development Centre)",
+   "licencia": "CC BY 4.0: \"Maddison Project Database, version 2023 by Jutta Bolt and Jan Luiten van Zanden is licensed under a Creative Commons Attribution 4.0 International License.\"",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "url_descarga": "https://dataverse.nl/api/access/datafile/421302",
+   "url_ficha": "https://doi.org/10.34894/INZBF2",
+   "descargado": "2026-12-14",
+   "id": "maddison_poblacion",
+   "nombre": "Población (largo plazo)",
+   "unidad": "miles de habitantes",
+   "min": 1000,
+   "max": 20000,
+   "cita": "Bolt, J. y J. L. van Zanden (2024), \"Maddison style estimates of the evolution of the world economy: A new 2023 update\", Journal of Economic Surveys, doi:10.1111/joes.12618. Maddison Project Database, versión 2023",
+   "nota": "Entre 1949 (2.984) y 1950 (2.766) la serie baja: es un cambio de fuente, no una caída real de la población. No presentarlo como hecho demográfico.",
+   "empalme": {
+    "modo": "nivel",
+    "con": null,
+    "nota": "termina en 2022"
+   },
+   "desde": 1900,
+   "hasta": 2022
+  }
+ ]
+}

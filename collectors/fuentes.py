@@ -409,8 +409,9 @@ URL_RIN_XLSX = ("https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20In
 _X = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
-def leer_xlsx(datos: bytes) -> dict[str, list[dict[str, str]]]:
-    """Lee un .xlsx con la biblioteca estándar: {hoja: [ {columna: valor} por fila ]}."""
+def leer_xlsx(datos: bytes, hojas: tuple[str, ...] | None = None) -> dict[str, list[dict[str, str]]]:
+    """Lee un .xlsx con la biblioteca estándar: {hoja: [ {columna: valor} por fila ]}.
+    Con `hojas`, lee solo esas (un libro grande puede tener hojas de decenas de MB)."""
     import io
     import xml.etree.ElementTree as ET
     import zipfile
@@ -422,6 +423,8 @@ def leer_xlsx(datos: bytes) -> dict[str, list[dict[str, str]]]:
     nombres = [h.get("name") for h in ET.fromstring(z.read("xl/workbook.xml")).find(_X + "sheets")]
     libro = {}
     for i, nombre in enumerate(nombres, 1):
+        if hojas is not None and nombre not in hojas:
+            continue
         filas = []
         for fila in ET.fromstring(z.read(f"xl/worksheets/sheet{i}.xml")).find(_X + "sheetData"):
             d = {}
@@ -430,6 +433,9 @@ def leer_xlsx(datos: bytes) -> dict[str, list[dict[str, str]]]:
                 if v is not None and v.text is not None:
                     col = "".join(ch for ch in c.get("r") if ch.isalpha())
                     d[col] = comp[int(v.text)] if c.get("t") == "s" else v.text
+                elif c.get("t") == "inlineStr":
+                    col = "".join(ch for ch in c.get("r") if ch.isalpha())
+                    d[col] = "".join(t.text or "" for t in c.iter(_X + "t"))
             filas.append(d)
         libro[nombre] = filas
     return libro

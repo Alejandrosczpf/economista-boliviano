@@ -12,7 +12,7 @@ import os
 from datetime import date, datetime, timedelta, timezone
 
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, hechos, historia, memoria, paginas
+from engine import candidatos, cercania, compartir, hechos, historia, largo_plazo, memoria, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -108,7 +108,10 @@ def main(argv=None) -> dict:
     P.guardar(pul)
     # Páginas que se generan con el propio sistema: metodología y archivo
     informes = paginas.informes_verificados()
-    paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series))
+    # Series de largo plazo (desde 1900), empalmadas con las del Banco Mundial: para la línea de tiempo
+    largo = largo_plazo.exportar(series)
+    largo_plazo.guardar(largo)
+    paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo)
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)
     compartir.rss(informes)
