@@ -242,13 +242,45 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 |---|---|---|
 | 17 ✅ | La aplicación con barra lateral (hecha el 13-dic-2026: barra izquierda estilo YouTube con modo compacto, barra inferior en el celular, direcciones `#/hoy`, `#/episodios`, `#/episodio/AAAA`; grilla de episodios con miniaturas generadas desde la prueba histórica y ficha de cada uno con título-conclusión, "En 1 minuto", gráfico ±10 años, valores con su fuente y episodios cercanos; las secciones que vienen dicen qué traerán y en qué sesión; 4 pruebas nuevas, 127 en total) | Barra de navegación (Hoy, Línea de tiempo, Episodios, Bolivia y el mundo, Cómo se calcula, Archivo); el Pulso actual pasa a ser "Hoy"; direcciones que se pueden compartir (`#/episodio/...`); en el celular, barra inferior |
 | 18 ✅ | Datos de largo plazo (hecha el 14-dic-2026; ver "Sesión 18" más abajo: 20 series en `data/historico/` desde Maddison, Clio Infra y el Atlas de Harvard, cada una con ficha, licencia comprobada al descargar, empalme con el Banco Mundial y control cruzado; `site/historico.json` para la línea de tiempo) | Series históricas con fuente y contrato: PIB por habitante, inflación, exportaciones y su composición (plata → estaño → gas → minerales y soya), tipo de cambio, deuda y población |
-| 19 | Catálogo de episodios | Formato de cada episodio (qué pasó, causas, consecuencias, qué arrastramos, cifras clave verificadas y fuentes) y los primeros ~25 episodios de 1900 a 2026, revisados por una persona |
+| 19 ✅ | Catálogo de episodios (hecha el 14-dic-2026: formato y revisor automático en `engine/episodios.py`; 27 episodios 1899-2026 en `data/episodios/`, cada cifra atada a una serie o a una fuente con enlace; entran como **borrador** y una persona los marca "revisado") | Formato de cada episodio (qué pasó, causas, consecuencias, qué arrastramos, cifras clave verificadas y fuentes) y los primeros ~25 episodios de 1900 a 2026, revisados por una persona |
 | 20 | La línea de tiempo | 1900-2026 con carriles (económico, político, social, mundo), eras de fondo, series detrás y zoom por década; un clic abre el episodio |
-| 21 | Episodios estilo YouTube | Tarjetas con miniatura generada (mini gráfico, años y título), filtros por tema y década, y una vista de detalle con "en 1 minuto", un tablero de 3 o 4 gráficos alrededor del episodio, una cadena causa → efecto y episodios relacionados |
+| 21 ✅ | Episodios estilo YouTube (hecha el 14-dic-2026: miniaturas generadas, duración de lectura, filtros Sin ver / Todos / Vistos, tema, hilo, época y orden; "visto" guardado en el navegador y contador en la barra; detalle con "prediga antes de ver", gráficos anuales con escala log automática, causa → consecuencia, cifras, lo que marcaba el índice y relacionados) | Tarjetas con miniatura generada (mini gráfico, años y título), filtros por tema y década, y una vista de detalle con "en 1 minuto", un tablero de 3 o 4 gráficos alrededor del episodio, una cadena causa → efecto y episodios relacionados |
 | 22 | Los problemas que arrastramos | Hilos temáticos: dependencia de materias primas, déficit fiscal crónico, escasez de dólares y tipo de cambio, informalidad, institucionalidad. Cada uno con su historia, su estado hoy (enlazado al Pulso) y las condiciones que podrían empeorarlo o mejorarlo |
 | 23 | Bolivia y el mundo | **Análisis de incidencia**: participación de cada socio en el comercio y relación de su crecimiento y de cada materia prima con la economía boliviana desde 1980; se incluye lo que pese. Precios de materias primas desde 1960, socios elegidos con ese análisis y grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022), cada uno con su **canal de transmisión** hacia Bolivia |
 | 24 | Modo vertical (9:16) | La misma presentación de un episodio o hilo en formato vertical, con letra grande y avance con el teclado, para que el usuario la grabe con su pantalla. No se generan videos |
+| 21b ✅ | Novedades del día (hecha el 14-dic-2026) | En "Hoy": solo **cambios** desde la corrida anterior (estado, semáforo, "a un paso", informe, datos mensuales o anuales nuevos, episodios nuevos o corregidos); máx. 5 arriba, ✓ Visto con deshacer, "Está al día", historial, contador, "Copiar explicación" con la fuente, exportar e importar el avance. `engine/novedades.py` → `site/novedades.json` |
+| 25 ✅ | ¿Hay un modelo mejor? (hecha el 14-dic-2026) | `engine/evaluacion.py`: el índice contra señales ponderadas, logit de Firth y su promedio, fuera de muestra, con reglas fijadas antes. Ver "Sesión 25" más abajo |
+| 26 | Criterio del economista | Reglas de análisis que usa un economista además de las señales (sostenibilidad de la deuda r-g, suficiencia de reservas, etc.), cada una con fuente y prueba con la historia. Sale de la investigación del 14-dic-2026 |
+| 27 | Repasar | Las 2 o 3 preguntas de cada episodio visto vuelven a los 1, 7 y 30 días (repaso espaciado, Cepeda et al. 2006; SM-2 sin dependencias) |
 | 16 | Revisión de umbrales | Junio de 2027, sin cambios |
+
+### Sesión 25: ¿hay un modelo matemático mejor? ✅ (14-dic-2026)
+
+**Por qué:** el usuario preguntó cuántos modelos matemáticos hay para "tomar un valor acertado". La investigación
+(14-dic-2026) revisó señales KLR, logit/probit, Markov-switching, aprendizaje automático, BMA y combinación de
+pronósticos. Ninguno gana siempre fuera de muestra; con 45 años y 3 episodios solo tiene sentido comparar modelos
+simples y medir la incertidumbre.
+
+**Qué se hizo** (`engine/evaluacion.py`, reglas fijadas en el código antes de ver los resultados):
+- Rivales: M1 señales con peso 1/(ruido/señal), M2 logit de Firth con FLIC (inflación, reservas, déficit), M3 promedio.
+- Dos preguntas: A "tensión" (crisis y su año previo) y B "alerta temprana" (una crisis empieza en 1-2 años).
+- Validación por bloques de 5 años con margen y recursiva desde 2000. Brier, BSS, AUROC (IC de Hanley-McNeil),
+  pérdida de Alessi-Detken (mu = 0,5 y 0,7), bootstrap por bloques. Un rival reemplaza al índice solo si su ventaja
+  en Brier es significativa, le gana al ingenuo y su AUROC está por encima de 0,5.
+
+**Resultado (datos del 14-dic-2026):**
+- A: el índice mide bien la tensión (BSS 0,59; AUROC 0,82 [0,67; 0,98]; avisó 1981-85 y 2022-25). **No vio 2001-03**
+  (crisis política y corrida bancaria). Ningún rival lo supera de forma significativa: **se queda el índice**.
+- B: ni el índice ni los rivales anticipan una crisis con 1-2 años (AUROC cerca de 0,5). El tablero no debe
+  presentarse como pronóstico.
+
+**Para después:** un **panel de países** (latinoamericanos y exportadores de materias primas) con crisis fechadas por
+una regla publicada (Laeven y Valencia: depreciación ≥ 30 % y 10 puntos más que el año anterior) sobre datos del
+Banco Mundial, para tener poder estadístico; con tipo de cambio fijo hace falta además una regla de presión
+cambiaria (reservas + brecha). Comparar nuestras crisis con Reinhart-Rogoff (BFFS, tiene a Bolivia; sin licencia:
+pedir permiso a bffs@hbs.edu) y con el FMI.
+
+---
 
 ### Sesión 18: datos de largo plazo ✅ (14-dic-2026)
 
