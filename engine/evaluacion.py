@@ -411,6 +411,8 @@ def informe(res: dict) -> str:
           "riesgo que uno de calma (0,5 = azar). Su intervalo supone años independientes, así que es optimista.",
           "- **Utilidad relativa**: 1 = perfecto, 0 = igual que no usar el indicador, negativo = peor (Alessi y Detken).",
           "- Con tres episodios, una diferencia entre modelos casi nunca es significativa: la incertidumbre es el resultado.",
+          "- Aunque un rival ganara, el índice no cambia ahora: el peso de cada indicador según su historial (M1) se decide "
+          "en la revisión de junio de 2027 (sesión 16) solo con los datos de diciembre de 2026 a junio de 2027.",
           ""]
     return "\n".join(L)
 
@@ -471,6 +473,7 @@ y dio falsas alarmas en {lista(an.get('falsas', []))}. {veredicto}</p>
 <details><summary>Ver la tabla de alerta temprana</summary>{tabla(b)}</details>
 <p class="sub">Brier: error de la probabilidad (0 = perfecto). AUROC: probabilidad de que un año de crisis reciba más
 riesgo que uno de calma; su intervalo supone años independientes y por eso es optimista. Con tres episodios casi
-ninguna diferencia es significativa: la incertidumbre es parte del resultado.
+ninguna diferencia es significativa: la incertidumbre es parte del resultado. Aunque un rival ganara, el índice no cambia antes de la
+revisión de junio de 2027, que decide con datos nuevos.
 {f'<a href="{E(enlace_informe)}">Informe completo, con la validación recursiva</a>.' if enlace_informe else ''}</p>
 """
