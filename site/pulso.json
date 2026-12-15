@@ -5617,8 +5617,15 @@
  },
  "salud": {
   "fecha": "2026-12-14",
-  "datos_nuevos": 0,
-  "en_cuarentena": [],
+  "datos_nuevos": 187,
+  "en_cuarentena": [
+   {
+    "serie": "tco",
+    "fecha": "2026-12-15",
+    "valor": 11.87,
+    "motivo": "fecha futura 2026-12-15"
+   }
+  ],
   "fuentes_con_error": {},
   "frescura": [
    {
@@ -5824,6 +5831,30 @@
    {
     "serie": "fmi_weo_cuenta_corriente",
     "nombre": "Saldo de la cuenta corriente (% del PIB, FMI WEO)",
+    "ultimo": "2025-12-31",
+    "edad_dias": 348,
+    "limite_dias": 800,
+    "estado": "fresco"
+   },
+   {
+    "serie": "wb_deuda_cp",
+    "nombre": "Deuda externa de corto plazo (Banco Mundial)",
+    "ultimo": "2025-12-31",
+    "edad_dias": 348,
+    "limite_dias": 800,
+    "estado": "fresco"
+   },
+   {
+    "serie": "wb_importaciones",
+    "nombre": "Importaciones de bienes y servicios (Banco Mundial)",
+    "ultimo": "2024-12-31",
+    "edad_dias": 713,
+    "limite_dias": 800,
+    "estado": "fresco"
+   },
+   {
+    "serie": "wb_reservas_sin_oro",
+    "nombre": "Reservas sin oro (Banco Mundial)",
     "ultimo": "2025-12-31",
     "edad_dias": 348,
     "limite_dias": 800,
@@ -8885,6 +8916,26 @@
    "mayor": false,
    "fuente": "Banco Mundial (NE.EXP.GNFS.CD)",
    "ruido_senal": 0.41
+  },
+  {
+   "id": "ara",
+   "titulo": "¿Alcanzan las reservas? (métrica del FMI)",
+   "unidad": "% de la métrica",
+   "anio": 2024,
+   "valor": 42.5,
+   "semaforo": "rojo",
+   "por_que": "El FMI considera adecuadas las reservas entre 100 y 150 % de su métrica, que suma lo que podría salir del país en una crisis: deuda de corto plazo, parte del dinero (M2) y parte de las exportaciones.",
+   "amarillo": 100,
+   "rojo": 50,
+   "mayor": false,
+   "fuente": "FMI 2016 (fórmula); BCB, reservas brutas a diciembre; Banco Mundial (deuda de corto plazo, M2, exportaciones)",
+   "ruido_senal": 0.0,
+   "no_vota": "Es un criterio del economista (sesión 26), no un indicador del índice: el índice solo cambia en la revisión de junio de 2027. Métrica PARCIAL: falta \"otros pasivos\", así que la cobertura real es igual o menor.",
+   "detalle": [
+    "Con los pesos de tipo flotante (régimen desde jun-2026): 81,7 %. El cambio de régimen reduce la necesidad medida de reservas; no es una mejora de las reservas.",
+    "1,7 meses de importaciones (referente: 3)",
+    "deuda de corto plazo = 32 % de las reservas (referente: menos de 100 %)"
+   ]
   }
  ],
  "notas_graficos": {

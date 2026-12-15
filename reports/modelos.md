@@ -97,3 +97,4 @@ Rivales frente al índice actual (diferencia de Brier; negativo = el rival es me
 - **BSS** > 0: el modelo le gana al ingenuo. **AUROC**: probabilidad de que un año de crisis reciba más riesgo que uno de calma (0,5 = azar). Su intervalo supone años independientes, así que es optimista.
 - **Utilidad relativa**: 1 = perfecto, 0 = igual que no usar el indicador, negativo = peor (Alessi y Detken).
 - Con tres episodios, una diferencia entre modelos casi nunca es significativa: la incertidumbre es el resultado.
+- Aunque un rival ganara, el índice no cambia ahora: el peso de cada indicador según su historial (M1) se decide en la revisión de junio de 2027 (sesión 16) solo con los datos de diciembre de 2026 a junio de 2027.

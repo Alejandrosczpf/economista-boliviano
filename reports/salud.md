@@ -1,12 +1,22 @@
 # Informe de salud del sistema — 2026-12-14
 
 - Índice de riesgo: **43.5** (vigilancia), régimen flotante
-- Datos nuevos o corregidos: 0
-- En cuarentena esta corrida: 0
+- Datos nuevos o corregidos: 187
+- En cuarentena esta corrida: 1
 - Fuentes con error: 0
-- Series con dato viejo o sin datos: 0 de 26
+- Series con dato viejo o sin datos: 0 de 29
 - Indicadores que no votaron por falta de dato fresco: ninguno
-- Avisos vigentes: 0
+- Avisos vigentes: 1
+
+## Avisos
+
+- **Dato en cuarentena: tco del 15-dic-2026**
+
+## Cuarentena
+
+| Serie | Fecha | Valor | Motivo |
+|---|---|---|---|
+| tco | 2026-12-15 | 11.87 | fecha futura 2026-12-15 |
 
 ## Frescura de cada serie
 
@@ -38,3 +48,6 @@
 | Dinero en sentido amplio M2 (bolivianos corrientes, Banco Mundial) | 2025-12-31 | 348 | 800 | fresco |
 | Tipo de cambio oficial, promedio anual (Banco Mundial) | 2025-12-31 | 348 | 800 | fresco |
 | Saldo de la cuenta corriente (% del PIB, FMI WEO) | 2025-12-31 | 348 | 800 | fresco |
+| Deuda externa de corto plazo (Banco Mundial) | 2025-12-31 | 348 | 800 | fresco |
+| Importaciones de bienes y servicios (Banco Mundial) | 2024-12-31 | 713 | 800 | fresco |
+| Reservas sin oro (Banco Mundial) | 2025-12-31 | 348 | 800 | fresco |
