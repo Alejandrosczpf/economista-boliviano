@@ -175,6 +175,10 @@ BM = {
     "wb_deuda_cp": "DT.DOD.DSTC.CD",                 # deuda externa de corto plazo, USD corrientes
     "wb_importaciones": "NE.IMP.GNFS.CD",            # importaciones de bienes y servicios, USD (meses de cobertura)
     "wb_reservas_sin_oro": "FI.RES.XGLD.CD",          # reservas sin oro, USD (control cruzado con el BCB)
+    "wb_exportaciones_bp": "BX.GSR.GNFS.CD",          # exportaciones de bienes y servicios, balanza de pagos (ARA)
+    # sesión 26b: dominancia fiscal y tipo de cambio real
+    "wb_credito_gobierno_pib": "FS.AST.CGOV.GD.ZS",   # crédito neto al gobierno central (BCB y bancos), % del PIB
+    "wb_tcr": "PX.REX.REER",                          # tipo de cambio real efectivo (2010 = 100; sube = apreciación)
 }
 
 
@@ -191,11 +195,47 @@ def parsear_bm(serie: str, cuerpo: str) -> list[Obs]:
     return out
 
 
+# Estadísticas de la Deuda Internacional (IDS, fuente 6 del Banco Mundial): no están en la API general.
+IDS = {"wb_amortizacion_siguiente": "DT.AMT.DLXF.CD"}   # cuotas de deuda externa de largo plazo
+
+
+def url_ids(codigo: str) -> str:
+    return (f"https://api.worldbank.org/v2/sources/6/country/BOL/series/{codigo}/counterpart-area/WLD/time/all"
+            "?format=json&per_page=200")
+
+
+def parsear_ids_siguiente(serie: str, cuerpo: str, hoy: date | None = None) -> list[Obs]:
+    """Cuotas del año t+1, fechadas al 31 de diciembre del año t: lo que vence en los 12 meses siguientes
+    (vencimiento residual, criterio.py). Aproximación: para años pasados es lo que se PAGÓ en t+1 (incluye prepagos y
+    recompras; no incluye atrasos), y solo para años sin dato es el servicio contractual de la deuda ya contratada.
+    No se guardan fechas posteriores a hoy; cuando sale una edición nueva, el valor se reemplaza."""
+    hoy = hoy or date.today()
+    datos = json.loads(cuerpo)
+    filas = ((datos.get("source") or {}).get("data") or []) if isinstance(datos, dict) else []
+    # Último año con pagos efectivos: el anterior al de la edición (los siguientes son servicio contractual).
+    edicion = str((datos.get("lastupdated") if isinstance(datos, dict) else "") or "")[:4]
+    ultimo_efectivo = int(edicion) - 1 if edicion.isdigit() else hoy.year - 1
+    out = []
+    for r in filas:
+        anio = next((v.get("value") for v in r.get("variable", []) if v.get("concept") == "Time"), None)
+        if r.get("value") is None or not str(anio).isdigit():
+            continue
+        fecha = f"{int(anio) - 1}-12-31"
+        if fecha <= hoy.isoformat():
+            tipo = "pagadas" if int(anio) <= ultimo_efectivo else "proyección contractual"
+            out.append(Obs(serie, fecha, float(r["value"]), "Banco Mundial (IDS)",
+                           f"https://data.worldbank.org/indicator/{IDS[serie]}?locations=BO", f"cuotas de {anio} ({tipo})"))
+    return sorted(out, key=lambda o: o.fecha)
+
+
 def banco_mundial() -> list[Obs]:
     def tarea(serie, codigo):
         url = f"https://api.worldbank.org/v2/country/BOL/indicator/{codigo}?format=json&per_page=200"
         return lambda: parsear_bm(serie, _get(url))
-    return _por_indicador({s: tarea(s, c) for s, c in BM.items()})
+    def tarea_ids(serie, codigo):
+        return lambda: parsear_ids_siguiente(serie, _get(url_ids(codigo)))
+    return _por_indicador({**{s: tarea(s, c) for s, c in BM.items()},
+                           **{s: tarea_ids(s, c) for s, c in IDS.items()}})
 
 
 # ---------- FMI: Perspectivas de la Economía Mundial (WEO; incluye proyecciones) ----------
@@ -208,7 +248,12 @@ FMI = {"fmi_weo_pib": "NGDP_RPCH",               # crecimiento real
        "fmi_weo_inflacion": "PCPIPCH",          # inflación promedio del año
        "fmi_weo_inflacion_fin": "PCPIEPCH",     # inflación a fin de año (la que mide el motor: 12 meses)
        "fmi_weo_balance": "GGXCNL_NGDP",        # balance fiscal del gobierno general, % del PIB
-       "fmi_weo_cuenta_corriente": "BCA_NGDPD"} # saldo de la cuenta corriente, % del PIB (candidato, sesión 15)
+       "fmi_weo_cuenta_corriente": "BCA_NGDPD", # saldo de la cuenta corriente, % del PIB (candidato, sesión 15)
+       # sesión 26b: dinámica de la deuda
+       "fmi_weo_deuda": "GGXWDG_NGDP",          # deuda bruta del gobierno general, % del PIB
+       "fmi_weo_balance_primario": "GGXONLB_NGDP",  # saldo primario del gobierno general, % del PIB
+       "fmi_weo_pib_nominal": "NGDP",           # PIB a precios corrientes, bolivianos
+       "fmi_weo_deflactor": "NGDP_D"}           # deflactor del PIB
 URL_FMI_PERFIL = "https://www.imf.org/external/datamapper/profile/BOL"
 
 
@@ -221,7 +266,9 @@ def _solo_historia(serie: str, pares, hasta_anio: int | None) -> list[Obs]:
 def parsear_fmi(serie: str, cuerpo: str, hasta_anio: int | None = None) -> list[Obs]:
     """Formato DataMapper: {"values": {"NGDP_RPCH": {"BOL": {"2024": 0.7, ...}}}}"""
     datos = json.loads(cuerpo)
-    valores = datos.get("values", {}).get(FMI[serie], {}).get("BOL", {})
+    if FMI[serie] not in (datos.get("values") or {}):
+        raise ValueError(f"DataMapper no trae {FMI[serie]}")   # que falle en voz alta, no con una lista vacía
+    valores = datos["values"][FMI[serie]].get("BOL", {})
     return _solo_historia(serie, valores.items(), hasta_anio)
 
 

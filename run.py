@@ -12,7 +12,7 @@ import os
 from datetime import date, datetime, timedelta, timezone
 
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, criterio, episodios, evaluacion, hechos, historia, largo_plazo, memoria, novedades, paginas
+from engine import candidatos, cercania, compartir, criterio, episodios, evaluacion, fiscal, hechos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -98,6 +98,10 @@ def main(argv=None) -> dict:
     pul["contexto"] = candidatos.contexto(series)
     # Criterio del economista (sesión 26): ¿alcanzan las reservas? (contexto que no vota; reports/criterio.md)
     pul["contexto"] += criterio.contexto(series)
+    # Deuda, dominancia fiscal y tipo de cambio fijo (sesión 26b; reports/fiscal.md)
+    pul["contexto"] += fiscal.contexto(series)
+    with open(os.path.join(store.RAIZ, "reports", "fiscal.md"), "w", encoding="utf-8") as fh:
+        fh.write(fiscal.informe(series))
     with open(os.path.join(store.RAIZ, "reports", "criterio.md"), "w", encoding="utf-8") as fh:
         fh.write(criterio.informe(series))
 
@@ -126,7 +130,8 @@ def main(argv=None) -> dict:
     with open(os.path.join(store.RAIZ, "reports", "modelos.md"), "w", encoding="utf-8") as fh:
         fh.write(evaluacion.informe(modelos))
     paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo, modelos,
-                    criterio.html(series, f"{paginas.REPO}/blob/main/reports/criterio.md"))
+                    criterio.html(series, f"{paginas.REPO}/blob/main/reports/criterio.md")
+                    + fiscal.html(series, f"{paginas.REPO}/blob/main/reports/fiscal.md"))
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)
     compartir.rss(informes)

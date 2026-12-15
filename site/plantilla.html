@@ -403,14 +403,14 @@ if (P.informe) {
   document.getElementById('contexto-titulo').style.display = '';
   const K = {verde:['good','Verde'], amarillo:['warning','Amarillo'], rojo:['critical','Rojo']};
   document.getElementById('contexto').innerHTML = C.map(c=>{
-    const [k,l] = K[c.semaforo], d = c.mayor ? '≥' : '≤';
+    const [k,l] = K[c.semaforo], d = c.mayor ? '≥' : (c.estricto ? '<' : '≤');
     return `<div class="card tile tt" tabindex="0">
       <div class="t"><span>${c.titulo}</span><span class="sem">${icono(k)} ${l}</span></div>
       <div class="v">${nf(c.valor, Math.abs(c.valor)>=100?0:2)}<small>${c.unidad}</small></div>
       <div class="m">${c.anio} · dato anual · no vota</div>
       <div class="solo-aprendiz">${c.por_que}</div>
       ${(c.detalle||[]).length ? `<ul class="contexto-detalle">${c.detalle.map(x=>`<li>${e2(x)}</li>`).join('')}</ul>` : ''}
-      <div class="tip"><b>Por qué no vota</b>${c.no_vota ? e2(c.no_vota) : `Se probó con la historia desde 1980: avisa bien por sí solo (ruido/señal ${nf(c.ruido_senal,2)}), pero agregado al índice empeoraba su desempeño en otras crisis. Se muestra como contexto.`}${c.no_vota && c.ruido_senal!=null ? ` Con la historia desde 1980, ruido/señal ${nf(c.ruido_senal,2)}.` : ''}<b>Umbrales</b>Amarillo ${d} ${nf(c.amarillo,0)}, rojo ${d} ${nf(c.rojo,0)}.<b>Fuente</b>${c.fuente}</div>
+      <div class="tip"><b>Por qué no vota</b>${c.no_vota ? e2(c.no_vota) : `Se probó con la historia desde 1980: avisa bien por sí solo (ruido/señal ${nf(c.ruido_senal,2)}), pero agregado al índice empeoraba su desempeño en otras crisis. Se muestra como contexto.`}${c.no_vota && c.ruido_senal!=null && !c.no_vota.includes('ruido/señal') ? ` Con la historia desde 1980, ruido/señal ${nf(c.ruido_senal,2)}.` : ''}<b>Umbrales</b>Amarillo ${d} ${nf(c.amarillo,0)}, rojo ${d} ${nf(c.rojo,0)}.<b>Fuente</b>${c.fuente}</div>
     </div>`;
   }).join('');
 })();

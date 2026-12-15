@@ -106,7 +106,8 @@ def comparar(antes: dict, hoy: dict, tarjetas: dict, eps: dict, a_un_paso: dict,
                 v = _num(t["valor"], t.get("unidad", "")) if t.get("valor") is not None else ""
                 nov(f"semaforo:{i}:{d}", "semaforo",
                     f"{t['titulo']} pasó de {COLOR.get(sa[i], sa[i])} a {COLOR.get(c, c)}" + (f": {v}" if v else ""),
-                    "Cambió de color un indicador que vota en el índice.", "#/hoy", serie=i,
+                    "Cambió de color un dato de contexto (no vota en el índice)." if t.get("contexto")
+                    else "Cambió de color un indicador que vota en el índice.", "#/hoy", serie=i,
                     valor_texto=v, fuente=t.get("fuente", ""), dato_fecha=t.get("fecha"))
 
     # 3. entra en "a un paso" (el día de la transición, no todos los días que sigue ahí)
@@ -193,7 +194,7 @@ def actualizar(pul: dict, eps: list[dict], anterior: dict | None, hoy: date | No
     hoy = hoy or date.fromisoformat(pul["generado"])
     tarjetas = {t["id"]: t for t in pul["tarjetas"]}
     for c in pul.get("contexto", []):
-        tarjetas.setdefault(c["id"], dict(c, fecha=f"{c['anio']}-12-31"))
+        tarjetas.setdefault(c["id"], dict(c, fecha=f"{c['anio']}-12-31", contexto=True))
     por_id = {e["id"]: e for e in eps}
     cerca = {c["id"]: c for c in pul.get("a_un_paso", [])}
     actual = foto(pul, eps)

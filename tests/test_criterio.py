@@ -40,7 +40,7 @@ def test_desde_2002_usa_el_bcb_y_avisa_el_oro_en_cero():
     res, fuente = K.reservas(s, 2025)
     assert res == 3713.24e6 and fuente.startswith("BCB")
     c = K.cruce_reservas(s)
-    assert len(c) == 1 and c[0]["anio"] == 2025 and "oro en cero" in c[0]["causa"]
+    assert len(c) == 1 and c[0]["anio"] == 2025 and "no incluye el oro" in c[0]["causa"]
     assert K.cruce_reservas(base()) == []            # 2024: coinciden
 
 
@@ -57,6 +57,33 @@ def test_tarjeta_de_contexto_y_textos():
     c = K.contexto(base())
     assert len(c) == 1 and c[0]["semaforo"] == "rojo" and c[0]["anio"] == 2024
     assert "no es una mejora" in c[0]["detalle"][0] and "PARCIAL" in c[0]["no_vota"]
+    assert any("solo 87 son reservas sin oro" in d for d in c[0]["detalle"])  # 2024: casi todo oro
+    s = base()
+    s["rin_divisas"] = serie("rin_divisas", [(2024, 46.81)])                 # el BCB da las divisas, si las hay
+    assert any("solo 47 son divisas (BCB" in d for d in K.contexto(s)[0]["detalle"])
+    assert any("subestima" in d for d in c[0]["detalle"])                    # sin cuotas: plazo original
     md, h = K.informe(base()), K.html(base(), "https://ejemplo")
-    assert "| 2024 (M2 con quiebre) |" in md and "Criterio del economista" in h and "{" not in h
+    assert "| 2024 (M2 con quiebre) (original) |" in md and "Criterio del economista" in h and "{" not in h
     assert K.contexto({}) == []
+
+
+def test_deuda_por_vencimiento_residual_y_exportaciones_de_balanza_de_pagos():
+    s = base()
+    s["wb_amortizacion_siguiente"] = serie("wb_amortizacion_siguiente", [(2024, 916.67e6)])   # cuotas de 2025
+    s["wb_exportaciones_bp"] = serie("wb_exportaciones_bp", [(2024, 11.03e9)])
+    assert K.deuda_cp(s, 2024) == (635.358e6 + 916.67e6, "residual")
+    assert K.deuda_cp(base(), 2024) == (635.358e6, "original")
+    a = K.ara(s, 2024)
+    esperado = 0.30 * (635.358e6 + 916.67e6) + 0.10 * 226.7e9 / 6.96 + 0.10 * 11.03e9
+    assert abs(a["metrica"] - esperado) < 1 and a["base_deuda_cp"] == "residual"
+    v = K.valores(s, 2024)
+    assert abs(v["deuda_cp_reservas"] - 100 * (635.358e6 + 916.67e6) / 1976.54e6) < 1e-9
+    assert K.senal("deuda_cp_reservas", v["deuda_cp_reservas"]) == 0.5     # 78 %: amarillo (antes, 32 %: verde)
+
+
+def test_cortes_estrictos_y_tipo_promedio_no_comparable():
+    assert K.senal("ara", 100) == 0.0 and K.senal("ara", 50) == 0.5 and K.senal("meses_importacion", 3) == 0.0
+    s = base(1985)
+    s["wb_inflacion"] = serie("wb_inflacion", [(1985, 11750.0)])
+    assert K.ara(s, 1985)["tc_no_comparable"] and not K.ara(base(), 2024)["tc_no_comparable"]
+    assert "(no comparable)" in K.informe(s)

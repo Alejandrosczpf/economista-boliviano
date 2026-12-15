@@ -4,6 +4,7 @@ import json
 import os
 
 from collectors.fuentes import (AGENTE, FallaParcial, _por_indicador, es_comunicado_ipc, parsear_bm,
+                                parsear_ids_siguiente,
                                 parsear_comunicado_ipc, parsear_fmi, parsear_fmi_sdmx, parsear_paralelo,
                                 parsear_rin_xlsx, parsear_tco, parsear_tco_periodos, verificar_ipc)
 from engine.historia import evaluar_anio, indicadores_anio
@@ -260,10 +261,27 @@ def test_parsea_banco_mundial():
     assert len(obs) == 1 and obs[0].fecha == "2024-12-31"
 
 
+def test_ids_fecha_las_cuotas_al_cierre_del_anio_anterior_y_no_guarda_futuro():
+    def fila(anio, v):
+        return {"variable": [{"concept": "Country", "id": "BOL"}, {"concept": "Time", "id": f"YR{anio}", "value": str(anio)}],
+                "value": v}
+    cuerpo = json.dumps({"lastupdated": "2026-11-05", "source": {"id": "6", "data": [fila(2025, 916.7e6), fila(2026, 986.5e6), fila(2027, 903.7e6),
+                                                        fila(2028, None)]}})
+    obs = parsear_ids_siguiente("wb_amortizacion_siguiente", cuerpo, hoy=date(2026, 12, 15))
+    assert [(o.fecha, o.valor) for o in obs] == [("2024-12-31", 916.7e6), ("2025-12-31", 986.5e6)]
+    assert obs[0].nota == "cuotas de 2025 (pagadas)" and obs[1].nota == "cuotas de 2026 (proyección contractual)"
+    assert parsear_ids_siguiente("wb_amortizacion_siguiente", "[]") == []
+
+
 def test_fmi_separa_historia_de_proyecciones():
     cuerpo = json.dumps({"values": {"NGDP_RPCH": {"BOL": {"2024": 0.7, "2026": -3.0}}}})
     obs = parsear_fmi("fmi_weo_pib", cuerpo, hasta_anio=2025)
     assert [o.fecha for o in obs] == ["2024-12-31"]
+    try:                                           # respuesta sin la serie: falla en voz alta (aviso de salud)
+        parsear_fmi("fmi_weo_pib", json.dumps({"countries": {}}))
+        assert False, "debía fallar"
+    except ValueError:
+        pass
 
 
 def test_parsea_api_nueva_del_fmi():

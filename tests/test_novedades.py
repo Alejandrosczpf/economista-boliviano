@@ -104,3 +104,5 @@ def test_cambio_de_color_del_contexto_es_novedad():
     n2 = N.actualizar(dict(pulso("2027-01-10"), contexto=ctx), [], n1)
     ids = [i["id"] for i in n2["items"]]
     assert "semaforo:ara:2027-01-10" in ids and "datos:2027-01-10" not in ids
+    it = next(i for i in n2["items"] if i["id"] == "semaforo:ara:2027-01-10")
+    assert "no vota" in str(it) and "que vota en el índice" not in str(it)
