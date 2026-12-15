@@ -39,7 +39,7 @@ def _pagina(titulo: str, cuerpo: str, script: str = "", activo: str = "") -> str
 <link rel="alternate" type="application/rss+xml" title="Informes semanales del Pulso" href="informes.xml">
 <style>{_estilos()}
 .doc{{max-width:880px}} .doc h2{{margin-top:30px}} .doc p,.doc li{{line-height:1.6}} .doc table{{margin:8px 0 4px}}
-.doc td.n{{white-space:nowrap}}
+.doc td.n{{white-space:nowrap}} .doc tr.elegido td{{font-weight:650;background:var(--surface-2)}}
 </style></head>
 <body><div class="app">
 {navegacion.barra(activo, en_index=False)}{navegacion.SCRIPT_COMPACTAR}
@@ -117,8 +117,15 @@ Las series de Clio Infra se redistribuyen con su licencia CC BY-SA 4.0 (ver <cod
 <tbody>{''.join(filas)}</tbody></table></details>"""
 
 
+def _modelos_html(modelos: dict | None) -> str:
+    if not modelos:
+        return ""
+    from engine import evaluacion
+    return evaluacion.html(modelos, f"{REPO}/blob/main/reports/modelos.md")
+
+
 def metodologia(contratos: dict, anual: list[dict] | None = None, evaluacion: dict | None = None,
-                largo: dict | None = None) -> str:
+                largo: dict | None = None, modelos: dict | None = None) -> str:
     if largo is None:
         from engine import largo_plazo
         largo = largo_plazo.exportar({})
@@ -181,6 +188,7 @@ aviso de 2022 y la crisis de 2023-2024. Si un cambio de fórmula o una revisión
 El detalle año por año está en el <a href="index.html">Pulso</a> ("¿Habría avisado?").</p>
 
 {_candidatos_html(evaluacion)}
+{_modelos_html(modelos)}
 
 <h2>Fuentes de cada serie</h2>
 <p><b>Frescura:</b> los días que un dato sigue valiendo. <b>Rezago:</b> los días entre la fecha del dato y su
@@ -293,9 +301,9 @@ inp.addEventListener('change', mostrar); mostrar();
 
 
 def guardar(contratos: dict, filas_indice: list[dict], anual: list[dict], informes: list[dict] | None = None,
-            evaluacion: dict | None = None, largo: dict | None = None) -> None:
+            evaluacion: dict | None = None, largo: dict | None = None, modelos: dict | None = None) -> None:
     informes = informes_verificados() if informes is None else informes
-    for nombre, contenido in (("metodologia.html", metodologia(contratos, anual, evaluacion, largo)),
+    for nombre, contenido in (("metodologia.html", metodologia(contratos, anual, evaluacion, largo, modelos)),
                               ("archivo.html", archivo(filas_indice, informes))):
         with open(os.path.join(SITIO, nombre), "w", encoding="utf-8") as f:
             f.write(contenido)

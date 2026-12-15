@@ -12,7 +12,7 @@ import os
 from datetime import date, datetime, timedelta, timezone
 
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, episodios, hechos, historia, largo_plazo, memoria, novedades, paginas
+from engine import candidatos, cercania, compartir, episodios, evaluacion, hechos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -117,7 +117,11 @@ def main(argv=None) -> dict:
     episodios.guardar(publicados, recientes=series, contratos=contratos)
     # Novedades del día (sesión 21b): solo cambios respecto de la corrida anterior, para marcar como vistos
     novedades.guardar(novedades.actualizar(pul, publicados, novedades.leer(), a.hoy))
-    paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo)
+    # Comparación de modelos fuera de muestra (sesión 25): ¿hay uno mejor que el índice? (reports/modelos.md)
+    modelos = evaluacion.evaluar_todo(series)
+    with open(os.path.join(store.RAIZ, "reports", "modelos.md"), "w", encoding="utf-8") as fh:
+        fh.write(evaluacion.informe(modelos))
+    paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo, modelos)
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)
     compartir.rss(informes)
