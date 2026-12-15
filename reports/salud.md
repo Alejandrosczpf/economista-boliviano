@@ -1,7 +1,7 @@
 # Informe de salud del sistema — 2026-12-14
 
 - Índice de riesgo: **43.5** (vigilancia), régimen flotante
-- Datos nuevos o corregidos: 0
+- Datos nuevos o corregidos: 1
 - En cuarentena esta corrida: 0
 - Fuentes con error: 0
 - Series con dato viejo o sin datos: 0 de 26
@@ -13,7 +13,7 @@
 | Serie | Último dato | Edad (días) | Límite | Estado |
 |---|---|---|---|---|
 | Tipo de cambio oficial | 2026-12-14 | 0 | 5 | fresco |
-| Dólar paralelo/digital (promedio compra-venta) | 2026-12-13 | 1 | 5 | fresco |
+| Dólar paralelo/digital (promedio compra-venta) | 2026-12-14 | 0 | 5 | fresco |
 | Reservas internacionales netas | 2026-11-30 | 14 | 70 | fresco |
 | Reservas internacionales brutas | 2026-11-30 | 14 | 70 | fresco |
 | Reservas en divisas (parte líquida de las brutas) | 2026-11-30 | 14 | 70 | fresco |
