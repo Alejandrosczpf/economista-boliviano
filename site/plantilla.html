@@ -145,6 +145,38 @@ main{min-width:0}
 .borrador{display:inline-block;border:1px solid var(--warning);color:var(--text-primary);border-radius:4px;font-size:11px;padding:0 5px;text-transform:uppercase;letter-spacing:.03em}
 .filtros-linea{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13px;color:var(--text-muted)}
 .filtros-linea select{margin-left:6px;font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.novedades{margin-bottom:16px}
+.nov-cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.nov-cabeza h2{margin:0}
+.nov-cabeza .chips{margin:6px 0}
+.nov-lista{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column}
+.nov{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.nov-icono{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--surface-2);color:var(--text-secondary)}
+.nov-icono.t-estado{background:var(--critical);color:#fff}
+.nov-icono.t-semaforo{background:var(--warning);color:#000}
+.nov-icono.t-episodio{background:var(--text-primary);color:var(--bg)}
+.nov-meta{font-size:12px;color:var(--text-muted)}
+.nov-meta .nuevo{color:var(--critical);text-transform:uppercase;letter-spacing:.04em;font-size:11px}
+.nov-titulo{display:block;font-weight:650;font-size:15px;line-height:1.35;color:var(--text-primary);text-decoration:none;margin:2px 0}
+.nov-titulo:hover{text-decoration:underline}
+.nov-porque{font-size:13px;color:var(--text-secondary)}
+.nov-vista .nov-titulo{font-weight:500;color:var(--text-secondary)}
+.nov-detalle{font-size:13px;margin-top:4px}
+.nov-detalle ul{margin:4px 0 0;padding-left:18px}
+.nov-botones{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.nov-mas{margin-top:6px}
+.nov-mas>summary,.nov-detalle>summary{cursor:pointer;color:var(--accent);font-size:13px;padding:6px 0}
+.nov-pie{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.al-dia{padding:14px;border-radius:10px;background:var(--surface-2);margin-top:8px}
+.boton.chico{font-size:12.5px;padding:5px 11px;font-weight:600}
+.boton.sutil{border-color:transparent;background:transparent;color:var(--text-secondary);font-weight:500}
+.boton.sutil:hover{background:var(--surface-2)}
+.aprendiz-off .solo-aprendiz-inline{display:none}
+.aviso-deshacer{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:60;background:var(--text-primary);color:var(--bg);border-radius:10px;padding:10px 14px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.aviso-deshacer[hidden]{display:none}
+.aviso-deshacer .boton{background:transparent;color:var(--bg);border-color:var(--bg)}
+@media (max-width:820px){.aviso-deshacer{bottom:78px}}
+@media (max-width:560px){.nov{grid-template-columns:28px minmax(0,1fr)}.nov-botones{grid-column:2;flex-direction:row;flex-wrap:wrap}}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .boton{display:inline-block;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
 .boton[aria-pressed="true"]{border-color:var(--good)}
@@ -179,6 +211,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 
   <section class="vista" data-vista="hoy" aria-label="Hoy">
   <section class="card resumen" id="resumen" aria-label="En pocas palabras"></section>
+  <section class="card novedades" id="novedades" aria-label="Novedades" hidden></section>
 
   <section class="card informe" id="informe" aria-label="Informe de la semana" style="display:none"></section>
 
@@ -669,6 +702,7 @@ function marcarVisto(id, si){
   const v = vistos(); if (si) v[id] = new Date().toISOString().slice(0,10); else delete v[id];
   try { localStorage.setItem(LS_VISTOS, JSON.stringify(v)); } catch(e){}
   catalogo().then(contador).catch(()=>{});
+  if (typeof novedadesJSON==='function') novedadesJSON().then(contadorHoy).catch(()=>{});
 }
 function contador(C){
   const a = document.querySelector('.lateral a[data-vista="episodios"]');
@@ -864,6 +898,196 @@ function mostrarProxima(v){
     <div class="sub" style="margin-top:10px">Mientras tanto: <a href="#/episodios">Episodios</a> · <a href="#/hoy">Hoy</a></div></div>`;
 }
 
+// ---------- Novedades (sesión 21b): solo cambios; lo visto se oculta y queda en el historial ----------
+// Diseño: pirámide invertida (lo principal arriba, máx. 5), final visible ("Está al día"), marcar visto al abrir
+// o con ✓, deshacer durante 5 s, todo guardado en este navegador (se puede exportar e importar).
+const LS_NOV = 'eb.v1.novedades';
+let NOVJ = null;
+const novedadesJSON = () => NOVJ ||= fetch('novedades.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .catch(e=>{ NOVJ = null; throw e; });
+const hoyISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };  // fecha local, no UTC
+const FMES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fechaCorta = s => { const [a,m,d] = s.split('-'); return `${+d} ${FMES[+m-1]} ${a}`; };
+function haceCuanto(s){
+  const d = Math.round((Date.parse(hoyISO()) - Date.parse(s)) / 864e5);
+  return d<=0 ? 'hoy' : d===1 ? 'ayer' : d<7 ? `hace ${d} días` : fechaCorta(s);
+}
+function estadoNov(){ try { const s = JSON.parse(localStorage.getItem(LS_NOV)||'null'); return s && typeof s.vistos==='object' ? s : null; } catch(e){ return null; } }
+function guardarNov(s){ try { localStorage.setItem(LS_NOV, JSON.stringify(s)); } catch(e){} }
+function estadoInicial(N){
+  // primera visita: lo de más de 7 días se da por visto, para no empezar con 90 días de pendientes
+  let s = estadoNov();
+  if (!s) {
+    s = {v:1, vistos:{}, desde:hoyISO()};
+    const corte = new Date(Date.parse(N.generado) - 7*864e5).toISOString().slice(0,10);
+    N.items.forEach(i=>{ if (i.fecha < corte) s.vistos[i.id] = hoyISO(); });
+    guardarNov(s);
+  }
+  return s;
+}
+// un episodio marcado como visto en el catálogo cuenta también como novedad vista (y al revés)
+const novVista = (s, i) => !!(s.vistos[i.id] || (i.episodio && vistos()[i.episodio]));
+function marcarNov(id, si){
+  const s = estadoNov() || {v:1, vistos:{}, desde:hoyISO()};
+  if (si) s.vistos[id] = hoyISO(); else delete s.vistos[id];
+  guardarNov(s);
+}
+const ICONO_NOV = {estado:'●', semaforo:'◐', cerca:'◔', informe:'▤', datos:'＋', episodio:'▶'};
+const TIPO_NOV = {estado:'Índice', semaforo:'Semáforo', cerca:'A un paso', informe:'Informe', datos:'Datos', episodio:'Episodio'};
+let verHistorial = false;
+
+function textoNov(i){
+  // "Copiar explicación": un párrafo con la fuente, para guiones o para WhatsApp
+  const det = (i.detalle||[]).length ? ' ' + i.detalle.join('; ') + '.' : '';
+  return `${i.titulo}.${det} ${i.por_que} (Economista Boliviano, ${fechaCorta(i.fecha)}${i.fuente ? ', fuente: '+i.fuente : ''}) ${location.origin}${location.pathname}${i.enlace}`;
+}
+
+function tarjetaNov(i, vista){
+  const det = (i.detalle||[]).length
+    ? `<details class="nov-detalle"><summary>${i.detalle.length} ${i.tipo==='episodio' ? 'episodios' : 'datos'}</summary><ul>${i.detalle.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>` : '';
+  return `<li class="nov ${vista ? 'nov-vista' : ''}" data-id="${esc(i.id)}">
+    <span class="nov-icono t-${i.tipo}" aria-hidden="true">${ICONO_NOV[i.tipo]||'•'}</span>
+    <div class="nov-cuerpo">
+      <div class="nov-meta">${vista ? '' : '<b class="nuevo">Nuevo</b> · '}${TIPO_NOV[i.tipo]||i.tipo} · ${haceCuanto(i.fecha)}${i.fuente ? ' · '+esc(i.fuente) : ''}</div>
+      <a class="nov-titulo" href="${esc(i.enlace)}" data-abrir="${esc(i.id)}">${esc(i.titulo)}</a>
+      <div class="nov-porque"><span class="solo-aprendiz-inline">Por qué aparece: </span>${esc(i.por_que)}</div>
+      ${det}
+    </div>
+    <div class="nov-botones">
+      <button class="boton chico" data-visto="${esc(i.id)}" aria-label="${vista ? 'Volver a mostrar' : 'Marcar como visto'}: ${esc(i.titulo)}">${vista ? 'Volver a mostrar' : '✓ Visto'}</button>
+      <button class="boton chico sutil" data-copiar="${esc(i.id)}" title="Copia un párrafo con la fuente, para un guion o para WhatsApp">Copiar explicación</button>
+    </div>
+  </li>`;
+}
+
+function avisoDeshacer(texto, deshacer){
+  let t = document.getElementById('aviso-deshacer');
+  if (!t) { t = document.createElement('div'); t.id = 'aviso-deshacer'; t.className = 'aviso-deshacer'; t.setAttribute('role','status'); document.body.appendChild(t); }
+  t.innerHTML = `<span>${esc(texto)}</span>${deshacer ? ' <button class="boton chico">Deshacer</button>' : ''}`;
+  t.hidden = false;
+  if (deshacer) t.querySelector('button').onclick = ()=>{ deshacer(); t.hidden = true; };
+  clearTimeout(t._reloj); t._reloj = setTimeout(()=>{ t.hidden = true; }, 5000);
+}
+
+function contadorHoy(N){
+  const a = document.querySelector('.lateral a[data-vista="hoy"]');
+  if (!a || !N) return;
+  const s = estadoNov() || {vistos:{}};
+  const n = N.items.filter(i=>!novVista(s, i)).length;
+  let b = a.querySelector('.contador');
+  if (!b) { b = document.createElement('span'); b.className = 'contador'; a.appendChild(b); }
+  b.textContent = n; b.hidden = !n; b.setAttribute('aria-label', `${n} novedades sin ver`);
+}
+
+async function mostrarNovedades(){
+  const caja = document.getElementById('novedades');
+  if (!caja) return;
+  let N;
+  try { N = await novedadesJSON(); } catch(e) { caja.hidden = true; return; }
+  caja.hidden = false;
+  const s = estadoInicial(N);
+  const pend = N.items.filter(i=>!novVista(s, i));
+  const vistas = N.items.filter(i=>novVista(s, i)).sort((a,b)=> (s.vistos[b.id]||'').localeCompare(s.vistos[a.id]||'') || b.fecha.localeCompare(a.fecha));
+  const principal = pend.slice(0, 5), resto = pend.slice(5);
+  let cuerpo;
+  if (verHistorial) {
+    cuerpo = vistas.length ? `<ul class="nov-lista">${vistas.map(i=>tarjetaNov(i, true)).join('')}</ul>`
+      : '<p class="sub">Todavía no marcó nada como visto.</p>';
+  } else if (!pend.length) {
+    cuerpo = `<div class="al-dia"><b>✓ Está al día.</b> No hay nada nuevo desde su última visita. Lo visto está en el historial;
+      mañana el robot vuelve a revisar las fuentes.</div>`;
+  } else {
+    cuerpo = `<ul class="nov-lista">${principal.map(i=>tarjetaNov(i, false)).join('')}</ul>`
+      + (resto.length ? `<details class="nov-mas"><summary>Más novedades (${resto.length})</summary><ul class="nov-lista">${resto.map(i=>tarjetaNov(i, false)).join('')}</ul></details>` : '');
+  }
+  caja.innerHTML = `<div class="nov-cabeza">
+      <h2>Novedades</h2>
+      <div class="chips" role="group" aria-label="Qué mostrar">
+        <button class="chip" aria-pressed="${!verHistorial}" data-ver="pend">Sin ver (${pend.length})</button>
+        <button class="chip" aria-pressed="${verHistorial}" data-ver="hist">Historial (${vistas.length})</button>
+      </div>
+    </div>
+    <p class="solo-aprendiz">Aquí solo entra lo que <b>cambió</b> desde la corrida anterior del robot (un cambio de estado o de color,
+      un indicador que queda a un paso de su límite, datos nuevos, el informe semanal, episodios nuevos o corregidos).
+      Marque cada cosa como vista y desaparece; queda en el historial. Se guarda solo en este navegador.</p>
+    ${cuerpo}
+    <div class="nov-pie">
+      ${!verHistorial && pend.length > 1 ? '<button class="boton chico" data-todo="1">Marcar todo como visto</button>' : ''}
+      <button class="boton chico sutil" data-exportar="1" title="Descarga un archivo con lo que ya vio, para pasarlo a otro dispositivo">Exportar mi avance</button>
+      <label class="boton chico sutil">Importar avance<input type="file" accept="application/json,.json" data-importar="1" hidden></label>
+    </div>`;
+  contadorHoy(N);
+}
+
+function exportarAvance(){
+  const datos = {app:'economista-boliviano', v:1, exportado:hoyISO(), novedades:(estadoNov()||{vistos:{}}).vistos, episodios:vistos()};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 1)], {type:'application/json'}));
+  const a = document.createElement('a'); a.href = url; a.download = `economista-avance-${hoyISO()}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function soloFechas(o){
+  // acepta solo {id: 'AAAA-MM-DD'}; cualquier otra cosa se ignora
+  const out = {};
+  if (o && typeof o === 'object') for (const [k,v] of Object.entries(o))
+    if (typeof k==='string' && k.length<200 && typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) out[k] = v;
+  return out;
+}
+async function importarAvance(archivo){
+  try {
+    if (archivo.size > 2e6) throw new Error('archivo demasiado grande');
+    const d = JSON.parse(await archivo.text());
+    if (d.app !== 'economista-boliviano') throw new Error('no es un archivo de esta aplicación');
+    const n = soloFechas(d.novedades), e = soloFechas(d.episodios);
+    // mezcla: unión (importar dos veces no daña nada)
+    const s = estadoNov() || {v:1, vistos:{}, desde:hoyISO()};
+    Object.assign(s.vistos, n); guardarNov(s);
+    const v = Object.assign(vistos(), e); try { localStorage.setItem(LS_VISTOS, JSON.stringify(v)); } catch(_){}
+    avisoDeshacer(`Avance importado: ${Object.keys(n).length} novedades y ${Object.keys(e).length} episodios vistos.`);
+    catalogo().then(contador).catch(()=>{});
+    mostrarNovedades();
+  } catch(err) { avisoDeshacer('No se pudo importar: ' + err.message); }
+}
+
+document.addEventListener('click', ev=>{
+  const caja = document.getElementById('novedades');
+  if (!caja || !caja.contains(ev.target)) return;
+  const b = ev.target.closest('button, a[data-abrir]');
+  if (!b) return;
+  if (b.dataset.ver) { verHistorial = b.dataset.ver === 'hist'; mostrarNovedades(); return; }
+  if (b.dataset.abrir) { marcarNov(b.dataset.abrir, true); return; }  // abrir = visto (el enlace sigue su curso)
+  if (b.dataset.visto) {
+    const id = b.dataset.visto, era = verHistorial;
+    marcarNov(id, !era);
+    if (!era) avisoDeshacer('Marcado como visto.', ()=>{ marcarNov(id, false); mostrarNovedades(); });
+    mostrarNovedades(); return;
+  }
+  if (b.dataset.todo) {
+    novedadesJSON().then(N=>{
+      const s = estadoNov() || {v:1, vistos:{}, desde:hoyISO()};
+      const ids = N.items.filter(i=>!novVista(s, i)).map(i=>i.id);
+      ids.forEach(id=>{ s.vistos[id] = hoyISO(); }); guardarNov(s); mostrarNovedades();
+      avisoDeshacer(`${ids.length} novedades marcadas como vistas.`, ()=>{ const t = estadoNov(); ids.forEach(id=>delete t.vistos[id]); guardarNov(t); mostrarNovedades(); });
+    }); return;
+  }
+  if (b.dataset.copiar) {
+    novedadesJSON().then(N=>{
+      const i = N.items.find(x=>x.id===b.dataset.copiar);
+      if (!i) return;
+      (navigator.clipboard ? navigator.clipboard.writeText(textoNov(i)) : Promise.reject()).then(
+        ()=>avisoDeshacer('Explicación copiada, con su fuente.'), ()=>avisoDeshacer('No se pudo copiar en este navegador.'));
+    }); return;
+  }
+  if (b.dataset.exportar) { exportarAvance(); return; }
+});
+document.addEventListener('change', ev=>{
+  if (ev.target.matches && ev.target.matches('input[data-importar]') && ev.target.files[0]) importarAvance(ev.target.files[0]);
+});
+// otra pestaña marcó algo como visto: actualizar contadores
+addEventListener('storage', ev=>{
+  if (ev.key === LS_NOV || ev.key === LS_VISTOS) { novedadesJSON().then(contadorHoy).catch(()=>{}); if (ruta().v==='hoy') mostrarNovedades(); }
+});
+novedadesJSON().then(N=>{ estadoInicial(N); contadorHoy(N); }).catch(()=>{});
+
 // Enrutador: #/hoy, #/episodios, #/episodio/1985, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
 const VISTAS = ['hoy','episodios','episodio','linea','hilos','mundo'];
 const NOMBRES = {hoy:'Pulso', episodios:'Episodios', episodio:'Episodio', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo'};
@@ -875,7 +1099,7 @@ function navegar(){
   const activa = r.v==='episodio' ? 'episodios' : r.v;
   document.querySelectorAll('.lateral a[data-vista]').forEach(a=>{
     if (a.dataset.vista===activa) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  if (r.v==='hoy') dibujarTodo();
+  if (r.v==='hoy') { dibujarTodo(); mostrarNovedades(); }
   if (r.v==='episodios') mostrarEpisodios();
   if (r.v==='episodio') mostrarEpisodio(r.id);
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
@@ -884,6 +1108,7 @@ function navegar(){
   document.getElementById('meta').hidden = r.v !== 'hoy';
   if (!primeraVez) { window.scrollTo(0,0); document.getElementById('principal').focus({preventScroll:true}); }
   primeraVez = false;
+  if (r.v==='hoy' && r.id==='informe') { const inf = document.getElementById('informe'); if (inf) inf.scrollIntoView(); }
 }
 addEventListener('hashchange', navegar);
 navegar();

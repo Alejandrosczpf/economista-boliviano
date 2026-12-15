@@ -12,7 +12,7 @@ import os
 from datetime import date, datetime, timedelta, timezone
 
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, episodios, hechos, historia, largo_plazo, memoria, paginas
+from engine import candidatos, cercania, compartir, episodios, hechos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -113,8 +113,10 @@ def main(argv=None) -> dict:
     largo_plazo.guardar(largo)
     # Catálogo de episodios: solo los que pasan la revisión (los borradores van marcados como tales)
     revision = episodios.revisar(recientes=series)
-    episodios.guardar([ep for ep in episodios.cargar() if not revision.get(ep.get("id"))],
-                      recientes=series, contratos=contratos)
+    publicados = [ep for ep in episodios.cargar() if not revision.get(ep.get("id"))]
+    episodios.guardar(publicados, recientes=series, contratos=contratos)
+    # Novedades del día (sesión 21b): solo cambios respecto de la corrida anterior, para marcar como vistos
+    novedades.guardar(novedades.actualizar(pul, publicados, novedades.leer(), a.hoy))
     paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo)
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)
