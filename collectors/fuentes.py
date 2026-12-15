@@ -171,6 +171,10 @@ BM = {
     "wb_credito_privado_pib": "FS.AST.PRVT.GD.ZS",   # crédito interno al sector privado, % del PIB
     "wb_m2_bs": "FM.LBL.BMNY.CN",                    # dinero en sentido amplio (M2), en bolivianos corrientes
     "wb_tc_oficial": "PA.NUS.FCRF",                  # tipo de cambio oficial, promedio del año (Bs por USD)
+    # criterio del economista (sesión 26): adecuación de reservas del FMI (ARA) y sus referencias clásicas
+    "wb_deuda_cp": "DT.DOD.DSTC.CD",                 # deuda externa de corto plazo, USD corrientes
+    "wb_importaciones": "NE.IMP.GNFS.CD",            # importaciones de bienes y servicios, USD (meses de cobertura)
+    "wb_reservas_sin_oro": "FI.RES.XGLD.CD",          # reservas sin oro, USD (control cruzado con el BCB)
 }
 
 

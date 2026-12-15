@@ -125,7 +125,7 @@ def _modelos_html(modelos: dict | None) -> str:
 
 
 def metodologia(contratos: dict, anual: list[dict] | None = None, evaluacion: dict | None = None,
-                largo: dict | None = None, modelos: dict | None = None) -> str:
+                largo: dict | None = None, modelos: dict | None = None, criterio_html: str = "") -> str:
     if largo is None:
         from engine import largo_plazo
         largo = largo_plazo.exportar({})
@@ -189,6 +189,7 @@ El detalle año por año está en el <a href="index.html">Pulso</a> ("¿Habría 
 
 {_candidatos_html(evaluacion)}
 {_modelos_html(modelos)}
+{criterio_html}
 
 <h2>Fuentes de cada serie</h2>
 <p><b>Frescura:</b> los días que un dato sigue valiendo. <b>Rezago:</b> los días entre la fecha del dato y su
@@ -301,9 +302,10 @@ inp.addEventListener('change', mostrar); mostrar();
 
 
 def guardar(contratos: dict, filas_indice: list[dict], anual: list[dict], informes: list[dict] | None = None,
-            evaluacion: dict | None = None, largo: dict | None = None, modelos: dict | None = None) -> None:
+            evaluacion: dict | None = None, largo: dict | None = None, modelos: dict | None = None,
+            criterio_html: str = "") -> None:
     informes = informes_verificados() if informes is None else informes
-    for nombre, contenido in (("metodologia.html", metodologia(contratos, anual, evaluacion, largo, modelos)),
+    for nombre, contenido in (("metodologia.html", metodologia(contratos, anual, evaluacion, largo, modelos, criterio_html)),
                               ("archivo.html", archivo(filas_indice, informes))):
         with open(os.path.join(SITIO, nombre), "w", encoding="utf-8") as f:
             f.write(contenido)

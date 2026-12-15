@@ -176,6 +176,7 @@ a.chip{text-decoration:none}
 .linea-lista li{padding:7px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .linea-lista .anio{font-variant-numeric:tabular-nums;font-weight:650;min-width:84px}
 .linea-lista li.visto a{color:var(--text-secondary)}
+.contexto-detalle{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--text-secondary)}
 .novedades{margin-bottom:16px}
 .nov-cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
 .nov-cabeza h2{margin:0}
@@ -397,6 +398,7 @@ if (P.informe) {
 // ---------- Contexto: candidatos informativos que no entraron al índice (sesión 15) ----------
 (function(){
   const C = P.contexto || [];
+  const e2 = x => String(x ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   if (!C.length) return;
   document.getElementById('contexto-titulo').style.display = '';
   const K = {verde:['good','Verde'], amarillo:['warning','Amarillo'], rojo:['critical','Rojo']};
@@ -407,7 +409,8 @@ if (P.informe) {
       <div class="v">${nf(c.valor, Math.abs(c.valor)>=100?0:2)}<small>${c.unidad}</small></div>
       <div class="m">${c.anio} · dato anual · no vota</div>
       <div class="solo-aprendiz">${c.por_que}</div>
-      <div class="tip"><b>Por qué no vota</b>Se probó con la historia desde 1980: avisa bien por sí solo (ruido/señal ${nf(c.ruido_senal,2)}), pero agregado al índice empeoraba su desempeño en otras crisis. Se muestra como contexto.<b>Umbrales</b>Amarillo ${d} ${nf(c.amarillo,0)}, rojo ${d} ${nf(c.rojo,0)}.<b>Fuente</b>${c.fuente}</div>
+      ${(c.detalle||[]).length ? `<ul class="contexto-detalle">${c.detalle.map(x=>`<li>${e2(x)}</li>`).join('')}</ul>` : ''}
+      <div class="tip"><b>Por qué no vota</b>${c.no_vota ? e2(c.no_vota) : `Se probó con la historia desde 1980: avisa bien por sí solo (ruido/señal ${nf(c.ruido_senal,2)}), pero agregado al índice empeoraba su desempeño en otras crisis. Se muestra como contexto.`}${c.no_vota && c.ruido_senal!=null ? ` Con la historia desde 1980, ruido/señal ${nf(c.ruido_senal,2)}.` : ''}<b>Umbrales</b>Amarillo ${d} ${nf(c.amarillo,0)}, rojo ${d} ${nf(c.rojo,0)}.<b>Fuente</b>${c.fuente}</div>
     </div>`;
   }).join('');
 })();

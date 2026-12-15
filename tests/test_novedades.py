@@ -93,3 +93,14 @@ def test_informe_nuevo():
     n1 = N.actualizar(pulso(), [], None, fichas=[])
     n2 = N.actualizar(pulso("2026-12-21", informe={"fecha": "2026-12-21", "html": ""}), [], n1)
     assert any(i["id"] == "informe:2026-12-21" for i in n2["items"])
+
+
+def test_cambio_de_color_del_contexto_es_novedad():
+    ctx = [{"id": "ara", "titulo": "¿Alcanzan las reservas?", "unidad": "%", "anio": 2024, "valor": 42.5, "semaforo": "rojo",
+            "fuente": "FMI"}]
+    p1 = dict(pulso(), contexto=copy.deepcopy(ctx))
+    n1 = N.actualizar(p1, [], None, fichas=[])
+    ctx[0].update(anio=2025, valor=80.0, semaforo="amarillo")
+    n2 = N.actualizar(dict(pulso("2027-01-10"), contexto=ctx), [], n1)
+    ids = [i["id"] for i in n2["items"]]
+    assert "semaforo:ara:2027-01-10" in ids and "datos:2027-01-10" not in ids

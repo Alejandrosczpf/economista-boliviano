@@ -250,9 +250,18 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 | 24 | Modo vertical (9:16) | La misma presentación de un episodio o hilo en formato vertical, con letra grande y avance con el teclado, para que el usuario la grabe con su pantalla. No se generan videos |
 | 21b ✅ | Novedades del día (hecha el 14-dic-2026) | En "Hoy": solo **cambios** desde la corrida anterior (estado, semáforo, "a un paso", informe, datos mensuales o anuales nuevos, episodios nuevos o corregidos); máx. 5 arriba, ✓ Visto con deshacer, "Está al día", historial, contador, "Copiar explicación" con la fuente, exportar e importar el avance. `engine/novedades.py` → `site/novedades.json` |
 | 25 ✅ | ¿Hay un modelo mejor? (hecha el 14-dic-2026) | `engine/evaluacion.py`: el índice contra señales ponderadas, logit de Firth y su promedio, fuera de muestra, con reglas fijadas antes. Ver "Sesión 25" más abajo |
-| 26 | Criterio del economista | Reglas de análisis que usa un economista además de las señales (sostenibilidad de la deuda r-g, suficiencia de reservas, etc.), cada una con fuente y prueba con la historia. Sale de la investigación del 14-dic-2026 |
+| 26 ✅ | Criterio del economista: ¿alcanzan las reservas? (hecha el 14-dic-2026: `engine/criterio.py`, métrica ARA del FMI parcial con pesos de tipo fijo y flotante, meses de importaciones y Greenspan-Guidotti, prueba con la historia, control cruzado BCB/Banco Mundial; tarjeta de contexto en Hoy, sección en "Cómo se calcula", `reports/criterio.md`; resultado 2024: 42,5 %, rojo) | Reglas de análisis que usa un economista además de las señales (sostenibilidad de la deuda r-g, suficiencia de reservas, etc.), cada una con fuente y prueba con la historia. Sale de la investigación del 14-dic-2026 |
+| 26b | Deuda y dominancia fiscal | Brecha fiscal pb* − pb con pb* = (r−g)/(1+g)·d (FMI 2022, verificar la fórmula en el PDF), señoreaje = Δbase/PIB, crédito al gobierno; lista de cinco señales del tipo de cambio; "zonas de seguridad" (Osband y Van Rijckeghem 2000). Cortes propios pasan la prueba histórica o quedan como contexto |
+| 28 | Nuestras fechas de crisis y un panel de países | Recolector del Banco Mundial para ~25-30 países (lista fijada antes); regla cambiaria de Laeven y Valencia 2012 (≥30 % y 10 puntos más que el año anterior), presión cambiaria para tipo fijo; comparación con Laeven-Valencia y, con permiso, Reinhart-Rogoff; franja de crisis en la línea de tiempo |
+| 29 | Comparación de modelos en panel | La sesión 25 con poder estadístico: dejar un país fuera, tasa base ("de N país-años con reservas bajo X, el Y % tuvo crisis"), probabilidad para Bolivia con banda; si gana, "segunda opinión" (el índice no cambia antes de la sesión 16) |
 | 27 | Repasar | Las 2 o 3 preguntas de cada episodio visto vuelven a los 1, 7 y 30 días (repaso espaciado, Cepeda et al. 2006; SM-2 sin dependencias) |
-| 16 | Revisión de umbrales | Junio de 2027, sin cambios |
+| 30 | Laboratorio de pronósticos frente al ingenuo | **Requiere decisión del usuario** (el principio "nada de predicciones"): ingenuo, suavizado exponencial, AR(p), VAR(1) y promedio, con MASE fuera de muestra; por defecto solo el marcador "¿le gana alguien al ingenuo?" |
+| 31 | Ficha de juicio y registro de aciertos | **Requiere decisión del usuario**: tasa base, lista de control, tres escenarios con probabilidades que pone el usuario, pre-mortem y Brier a los 12 meses |
+| 32 | Origen de cada cifra y Biblioteca de fuentes | Etiqueta de origen en cada cifra, página con la licencia de cada serie y aviso "señal estadística, no pronóstico" |
+| 33 | Pulido estilo YouTube | Barra de progreso por pasos, normal/atenuado/oculto por sección, silenciar indicadores, persistencia y recordatorio de exportar, atajos j/k/v, "Guardar para video" |
+| 16 | Revisión de umbrales | Junio de 2027, sin cambios (incluye decidir M1 solo con los datos de dic-2026 a jun-2027) |
+
+**Orden recomendado por la investigación del 14-dic-2026:** 26 → 26b → 28 → 29 → 27 → 22 → 32 → 33 → 23 → 31 → 30 → 24, y la 16 en junio de 2027.
 
 ### Sesión 25: ¿hay un modelo matemático mejor? ✅ (14-dic-2026)
 

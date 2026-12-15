@@ -12,7 +12,7 @@ import os
 from datetime import date, datetime, timedelta, timezone
 
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, episodios, evaluacion, hechos, historia, largo_plazo, memoria, novedades, paginas
+from engine import candidatos, cercania, compartir, criterio, episodios, evaluacion, hechos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -96,6 +96,10 @@ def main(argv=None) -> dict:
     with open(os.path.join(store.RAIZ, "reports", "candidatos.md"), "w", encoding="utf-8") as fh:
         fh.write(candidatos.informe(series))
     pul["contexto"] = candidatos.contexto(series)
+    # Criterio del economista (sesión 26): ¿alcanzan las reservas? (contexto que no vota; reports/criterio.md)
+    pul["contexto"] += criterio.contexto(series)
+    with open(os.path.join(store.RAIZ, "reports", "criterio.md"), "w", encoding="utf-8") as fh:
+        fh.write(criterio.informe(series))
 
     # Textos para el lector, armados con los datos del día
     pul["notas_graficos"] = P.notas_graficos(series)
@@ -121,7 +125,8 @@ def main(argv=None) -> dict:
     modelos = evaluacion.evaluar_todo(series)
     with open(os.path.join(store.RAIZ, "reports", "modelos.md"), "w", encoding="utf-8") as fh:
         fh.write(evaluacion.informe(modelos))
-    paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo, modelos)
+    paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo, modelos,
+                    criterio.html(series, f"{paginas.REPO}/blob/main/reports/criterio.md"))
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)
     compartir.rss(informes)

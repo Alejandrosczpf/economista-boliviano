@@ -60,6 +60,9 @@ def foto(pul: dict | None = None, eps: list[dict] | None = None, hechos: dict | 
         f["indice"] = pul["indice"]
         f["datos"] = {t["id"]: {"fecha": t.get("fecha"), "valor": t.get("valor")} for t in pul["tarjetas"]}
         f["semaforos"] = {t["id"]: t["semaforo"] for t in pul["tarjetas"]}
+        # contexto (candidatos y criterio del economista): su cambio de color también es noticia
+        f["semaforos"].update({c["id"]: c["semaforo"] for c in pul.get("contexto", [])})
+        f["datos"].update({c["id"]: {"fecha": f"{c['anio']}-12-31", "valor": c.get("valor")} for c in pul.get("contexto", [])})
         f["cerca"] = sorted(c["id"] for c in pul.get("a_un_paso", []) if c.get("cerca"))
         if pul.get("informe"):
             f["informe"] = pul["informe"].get("fecha")
@@ -189,6 +192,8 @@ def actualizar(pul: dict, eps: list[dict], anterior: dict | None, hoy: date | No
     """Devuelve el nuevo novedades.json: las novedades anteriores (últimos DIAS días) más las de hoy."""
     hoy = hoy or date.fromisoformat(pul["generado"])
     tarjetas = {t["id"]: t for t in pul["tarjetas"]}
+    for c in pul.get("contexto", []):
+        tarjetas.setdefault(c["id"], dict(c, fecha=f"{c['anio']}-12-31"))
     por_id = {e["id"]: e for e in eps}
     cerca = {c["id"]: c for c in pul.get("a_un_paso", [])}
     actual = foto(pul, eps)

@@ -298,7 +298,17 @@
    "max": 1000000000000000.0,
    "max_salto_pct": null,
    "frescura_dias": 800,
-   "rezago_dias": 120
+   "rezago_dias": 120,
+   "quiebres": [
+    "2020-12-31"
+   ],
+   "cambios_metodologia": [
+    {
+     "fecha": "2020-12-31",
+     "nota": "Salto en la serie del Banco Mundial: de 245,8 a 172,2 mil millones de Bs entre 2019 y 2020, probable cambio de cobertura. Lo que use M2 marca esa ruptura.",
+     "url": "https://data.worldbank.org/indicator/FM.LBL.BMNY.CN?locations=BO"
+    }
+   ]
   },
   {
    "id": "wb_tc_oficial",
@@ -321,6 +331,42 @@
    "min": -60,
    "max": 60,
    "max_salto_pts": null,
+   "frescura_dias": 800,
+   "rezago_dias": 120
+  },
+  {
+   "id": "wb_deuda_cp",
+   "nombre": "Deuda externa de corto plazo (Banco Mundial)",
+   "unidad": "USD",
+   "fuente": "Banco Mundial DT.DOD.DSTC.CD",
+   "min": 0,
+   "max": 100000000000.0,
+   "frecuencia": "anual",
+   "max_salto_pct": null,
+   "frescura_dias": 800,
+   "rezago_dias": 120
+  },
+  {
+   "id": "wb_importaciones",
+   "nombre": "Importaciones de bienes y servicios (Banco Mundial)",
+   "unidad": "USD",
+   "fuente": "Banco Mundial NE.IMP.GNFS.CD",
+   "min": 0,
+   "max": 100000000000.0,
+   "frecuencia": "anual",
+   "max_salto_pct": null,
+   "frescura_dias": 800,
+   "rezago_dias": 120
+  },
+  {
+   "id": "wb_reservas_sin_oro",
+   "nombre": "Reservas sin oro (Banco Mundial)",
+   "unidad": "USD",
+   "fuente": "Banco Mundial FI.RES.XGLD.CD",
+   "min": 0,
+   "max": 50000000000.0,
+   "frecuencia": "anual",
+   "max_salto_pct": null,
    "frescura_dias": 800,
    "rezago_dias": 120
   }
