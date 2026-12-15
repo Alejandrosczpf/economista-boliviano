@@ -111,3 +111,20 @@ def test_series_para_graficos_mezcla_historico_y_robot():
     assert s["maddison_pib_pc"]["puntos"][0][0] <= 1900 and s["maddison_pib_pc"]["fuente"]
     assert s["inflacion_12m"]["puntos"] == [[2024, 9.97], [2025, 20.0]]
     assert s["inflacion_12m"]["nombre"] == "Inflación"
+
+
+def test_eras_de_la_linea_arrancan_en_episodios_que_existen():
+    import re
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(raiz, "site", "plantilla.html"), encoding="utf-8") as fh:
+        html = fh.read()
+    bloque = html[html.index("const ERAS_LINEA"):html.index("];", html.index("const ERAS_LINEA"))]
+    eras = re.findall(r"\{k:'(\w+)', d:(\d{4}), h:(\d{4}), t:'[^']+', ep:'([\w-]+)'\}", bloque)
+    assert len(eras) >= 5
+    ids = {ep["id"]: ep for ep in EP.cargar()}
+    previo = None
+    for k, d, h, ep in eras:
+        assert ep in ids, f"la era {k} arranca en un episodio que no existe: {ep}"
+        assert abs(ids[ep]["anio_inicio"] - int(d)) <= 3, f"la era {k} no coincide con el año de {ep}"
+        assert previo is None or int(d) == previo + 1, f"hay un hueco o un cruce antes de la era {k}"
+        previo = int(h)

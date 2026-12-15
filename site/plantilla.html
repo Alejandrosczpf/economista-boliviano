@@ -145,6 +145,37 @@ main{min-width:0}
 .borrador{display:inline-block;border:1px solid var(--warning);color:var(--text-primary);border-radius:4px;font-size:11px;padding:0 5px;text-transform:uppercase;letter-spacing:.03em}
 .filtros-linea{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13px;color:var(--text-muted)}
 .filtros-linea select{margin-left:6px;font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.chip[aria-current="true"]{background:var(--text-primary);color:var(--bg);border-color:var(--text-primary)}
+a.chip{text-decoration:none}
+.linea-caja{padding:10px 0 8px}
+.linea-scroll{overflow-x:auto;padding:0 6px}
+.linea-scroll svg{display:block}
+.linea-scroll .axis text{font-size:10px;fill:var(--text-muted)}
+.linea-scroll .grid line{stroke:var(--line);stroke-width:1}
+.linea-scroll .era-banda rect.impar{fill:var(--surface-2);opacity:.55}
+.linea-scroll .era-banda rect.par{fill:transparent}
+.linea-scroll .era-banda rect.activa{fill:var(--warning);opacity:.12}
+.linea-scroll .era-banda text{font-size:11px;fill:var(--text-secondary);font-weight:600}
+.linea-scroll .era-banda:hover rect{fill:var(--warning);opacity:.16}
+.linea-scroll .carril-nombre{font-size:12px;fill:var(--text-secondary);font-weight:600}
+.linea-scroll .carril-linea{stroke:var(--line)}
+.linea-scroll .ep-barra rect{fill:var(--series-2)}
+.linea-scroll .ep-barra.visto rect{fill:var(--none);opacity:.6}
+.linea-scroll .ep-barra.secundario rect{fill:transparent;stroke:var(--series-2);stroke-width:1.5;opacity:.7}
+.linea-scroll .ep-barra.secundario.visto rect{stroke:var(--none)}
+.linea-scroll .ep-texto{font-size:10px;fill:#fff;pointer-events:none}
+.linea-scroll .ep-barra.visto .ep-texto{fill:var(--text-primary)}
+.conclusion-linea{font-size:17px;font-weight:600;margin:4px 0 2px}
+.linea-scroll .ep-barra:hover rect,.linea-scroll .ep-barra:focus rect{fill:var(--text-primary)}
+.linea-scroll .ep-barra:focus{outline:none}
+.linea-scroll .sin-datos{font-size:12px;fill:var(--text-muted)}
+.linea-fuente{padding:6px 14px 0}
+.era-nota{margin:12px 0}
+.sub-titulo{font-size:15px;margin:18px 0 6px}
+.linea-lista{list-style:none;padding:0;margin:0}
+.linea-lista li{padding:7px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.linea-lista .anio{font-variant-numeric:tabular-nums;font-weight:650;min-width:84px}
+.linea-lista li.visto a{color:var(--text-secondary)}
 .novedades{margin-bottom:16px}
 .nov-cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
 .nov-cabeza h2{margin:0}
@@ -884,8 +915,6 @@ function mostrarEpisodio(id){
 
 // Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
 const PROXIMAS = {
-  linea: ['Línea de tiempo', 20, ['Bolivia de 1900 a hoy, con carriles: económico, político, social y mundo.',
-    'Eras de fondo (estaño, revolución de 1952, hiperinflación, gas, flotación) y las series largas detrás.', 'Zoom por década; un clic abre el episodio.']],
   hilos: ['Lo que arrastramos', 22, ['Hilos que cruzan el siglo: dependencia de materias primas, déficit fiscal, escasez de dólares, informalidad, instituciones.',
     'Cada hilo: su historia, cómo está hoy (enlazado al Pulso) y las condiciones que podrían empeorarlo o mejorarlo, sin predicciones.']],
   mundo: ['Bolivia y el mundo', 23, ['Análisis de incidencia: cuánto pesan en Bolivia los Estados Unidos, China, Brasil, Argentina, Chile, Perú y cada materia prima (comercio y relación estadística desde 1980).',
@@ -896,6 +925,141 @@ function mostrarProxima(v){
   document.getElementById('vista-'+v).innerHTML = `<h2 class="titulo-vista">${titulo}</h2>
     <div class="pronto"><b>En construcción: llega en la sesión ${sesion}.</b><ul>${puntos.map(p=>`<li>${p}</li>`).join('')}</ul>
     <div class="sub" style="margin-top:10px">Mientras tanto: <a href="#/episodios">Episodios</a> · <a href="#/hoy">Hoy</a></div></div>`;
+}
+
+// ---------- Línea de tiempo (sesión 20): 1899-hoy, carriles, eras de fondo, una serie larga detrás ----------
+// Las eras son una forma de agrupar (interpretación); cada una arranca en un episodio del catálogo, que trae sus fuentes.
+const ERAS_LINEA = [
+  {k:'liberal', d:1899, h:1931, t:'Era liberal del estaño', ep:'guerra-federal-1899'},
+  {k:'chaco', d:1932, h:1951, t:'Guerra del Chaco y posguerra', ep:'guerra-chaco-1932'},
+  {k:'revolucion', d:1952, h:1970, t:'Revolución Nacional y Estado minero', ep:'revolucion-1952'},
+  {k:'banzer', d:1971, h:1981, t:'Auge con deuda', ep:'banzer-1971'},
+  {k:'hiper', d:1982, h:1985, t:'Crisis de la deuda e hiperinflación', ep:'hiperinflacion-1985'},
+  {k:'reformas', d:1986, h:2005, t:'Estabilización y reformas', ep:'decreto-21060'},
+  {k:'bonanza', d:2006, h:2013, t:'Nacionalización y bonanza del gas', ep:'nacionalizacion-2006'},
+  {k:'escasez', d:2014, h:2026, t:'Fin de la bonanza y escasez de dólares', ep:'caida-gas-2014'},
+];
+const SERIES_LINEA = [
+  ['maddison_pib_pc','PIB por habitante'], ['clio_inflacion','Inflación'], ['atlas_exportaciones','Exportaciones'],
+  ['clio_estano','Producción de estaño'], ['atlas_part_gas','Gas en las exportaciones'], ['atlas_part_minerales','Minerales en las exportaciones'],
+  ['clio_tc_usd','Tipo de cambio'], ['clio_deuda_pib','Deuda del gobierno'], ['clio_polity2','Democracia (Polity2)'],
+  ['clio_esperanza_vida','Esperanza de vida'], ['maddison_poblacion','Población'],
+];
+let HIST = null, serieLinea = 'maddison_pib_pc';
+const historico = () => HIST ||= fetch('historico.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .catch(e=>{ HIST = null; throw e; });
+
+const recortar = (t, n) => t.length <= n ? t : t.slice(0, Math.max(1, Math.floor(n)-1)).trimEnd() + '…';
+function conclusionSerie(s, a0, a1){
+  // título-conclusión con los datos: de cuánto a cuánto, y cuántas veces se multiplicó
+  const pts = s.puntos.filter(p=>p[0]>=a0 && p[0]<=a1);
+  if (pts.length < 2) return '';
+  const [p0, p1] = [pts[0], pts[pts.length-1]], r = p1[1]/p0[1];
+  const veces = p0[1]>0 && p1[1]>0 && (r>=1.5 || r<=0.67) ? ` (${r>=1 ? '×'+nf(r, r<10?1:0) : 'cayó a '+nf(100*r,0)+' %'})` : '';
+  return `${s.nombre.replace(/ \(largo plazo\)$/,'')}: de ${grande(p0[1])} en ${p0[0]} a ${grande(p1[1])} en ${p1[0]}${veces}.`;
+}
+function empacar(eps){
+  // reparte episodios que se superponen en sub-filas (como un calendario)
+  const filas = [];
+  eps.slice().sort((a,b)=>a.anio_inicio-b.anio_inicio || b.anio_fin-a.anio_fin).forEach(e=>{
+    let i = filas.findIndex(f=>f[f.length-1].anio_fin < e.anio_inicio);
+    if (i<0) { filas.push([]); i = filas.length-1; }
+    filas[i].push(e);
+  });
+  return filas;
+}
+
+async function mostrarLinea(clave){
+  const el = document.getElementById('vista-linea');
+  if (!el.innerHTML) el.innerHTML = '<div class="sub">Cargando…</div>';
+  let C, H;
+  try { [C, H] = await Promise.all([catalogo(), historico()]); }
+  catch(e) { el.innerHTML = `<h2 class="titulo-vista">Línea de tiempo</h2><p>No se pudieron cargar los datos (${esc(e.message)}).</p>`; return; }
+  const era = ERAS_LINEA.find(x=>x.k===clave);
+  const a0 = era ? era.d-3 : 1899, a1 = era ? Math.min(era.h+3, 2026) : 2026;
+  const s = H.series[serieLinea] || H.series.maddison_pib_pc;
+  const visibles = C.episodios.filter(e=>e.anio_fin>=a0 && e.anio_inicio<=a1);
+  const opciones = SERIES_LINEA.filter(([id])=>H.series[id]).map(([id,t])=>`<option value="${id}"${id===serieLinea?' selected':''}>${esc(t)}</option>`).join('');
+  el.innerHTML = `<h2 class="titulo-vista">${era ? esc(era.t)+` (${era.d}–${era.h>=2026?'hoy':era.h})` : 'Bolivia de 1899 a hoy'}</h2>
+    <p class="conclusion-linea">${esc(conclusionSerie(s, a0, a1))} En el camino, ${visibles.length} episodios.</p>
+    <p class="sub solo-aprendiz-inline">Barra llena: el tema principal del episodio; contorno: otros temas que tocó. Toque un episodio para abrirlo; toque una era para acercarse.</p>
+    <div class="chips" role="group" aria-label="Acercarse a una era">
+      <a class="chip" href="#/linea" ${era?"":"aria-current=\"true\""}>Todo</a>
+      ${ERAS_LINEA.map(x=>`<a class="chip" href="#/linea/${x.k}" ${era&&era.k===x.k?"aria-current=\"true\"":""}>${x.d}–${x.h>=2026?'hoy':String(x.h).slice(2)}</a>`).join('')}
+    </div>
+    <div class="filtros-linea"><label>Serie de fondo <select id="serie-linea">${opciones}</select></label></div>
+    <div class="card linea-caja"><div class="linea-scroll" id="linea-svg"></div>
+      <div class="sub linea-fuente" id="linea-fuente"></div></div>
+    ${era ? `<p class="era-nota">Esta era empieza con <a href="#/episodio/${era.ep}">${esc((C.episodios.find(e=>e.id===era.ep)||{}).titulo||era.ep)}</a>.
+      <span class="sub">Las eras son una forma de agrupar los episodios (una interpretación), no un dato.</span></p>` : ''}
+    <h3 class="sub-titulo">Episodios ${era ? 'de esta era' : 'en orden'}</h3>
+    <ol class="linea-lista">${visibles.slice().sort((x,y)=>x.anio_inicio-y.anio_inicio).map(e=>`<li class="${vistos()[e.id]?'visto':''}">
+      <span class="anio">${anios(e)}</span> <a href="#/episodio/${e.id}">${esc(e.titulo)}</a>
+      <span class="sub">${e.carriles.map(c=>C.carriles[c]).join(' · ')}${vistos()[e.id]?' · ✓ visto':''}</span></li>`).join('')}</ol>`;
+  document.getElementById('serie-linea').onchange = ev=>{ serieLinea = ev.target.value; mostrarLinea(clave); };
+  dibujarLinea(document.getElementById('linea-svg'), C, s, a0, a1, era);
+  document.getElementById('linea-fuente').innerHTML = `${esc(s.nombre)} (${esc(s.unidad)}) · fuente: ${esc(s.fuente)}${s.con ? ' · empalmada con '+esc(s.con) : ''}
+    · <a href="metodologia.html#largo-plazo">cómo se armó</a>`;
+}
+
+function dibujarLinea(el, C, s, a0, a1, era){
+  const W = Math.max(760, anchoUtil(el)), ml = 96, mr = 14;
+  const X = a => ml + (a-a0)/(a1-a0+1)*(W-ml-mr);
+  const carriles = Object.keys(C.carriles);
+  const eps = C.episodios.filter(e=>e.anio_fin>=a0 && e.anio_inicio<=a1);
+  // alturas: eras (22), serie (150), carriles (sub-filas de 16 px)
+  const topEras = 4, hEras = 20, topSerie = topEras+hEras+8, hSerie = 150, topCarr = topSerie+hSerie+26;
+  const porCarril = carriles.map(c=>empacar(eps.filter(e=>e.carriles.includes(c))));
+  let y = topCarr; const yCarril = porCarril.map(f=>{ const y0 = y; y += Math.max(1,f.length)*18 + 14; return y0; });
+  const H = y + 6;
+  // serie
+  const pts = s.puntos.filter(p=>p[0]>=a0 && p[0]<=a1);
+  const vs = pts.map(p=>p[1]), lg = vs.length && vs.every(v=>v>0) && Math.max(...vs)/Math.min(...vs) > 1000;
+  const f = v => lg ? Math.log10(v) : v;
+  let y0 = vs.length ? Math.min(...vs.map(f)) : 0, y1 = vs.length ? Math.max(...vs.map(f)) : 1;
+  if (!lg && y0>0 && y0 < (y1-y0)*0.6) y0 = 0;
+  const pad = (y1-y0)*0.08 || 1; y1 += pad; if (y0!==0) y0 -= pad;
+  const Y = v => topSerie + (1-(f(v)-y0)/((y1-y0)||1))*hSerie;
+  let d = '';
+  pts.forEach((p,i)=>{ d += `${i && p[0]-pts[i-1][0]===1 ? 'L' : 'M'}${(X(p[0])+ (X(1)-X(0))/2).toFixed(1)},${Y(p[1]).toFixed(1)}`; });
+  const yt = lg ? Array.from({length: Math.floor(y1)-Math.ceil(y0)+1}, (_,i)=>10**(Math.ceil(y0)+i)) : [0,1,2,3].map(i=>y0+(y1-y0)*i/3);
+  const paso = (a1-a0)>60 ? 10 : (a1-a0)>20 ? 5 : (a1-a0)>10 ? 2 : 1, xt = [];
+  for (let a = Math.ceil(a0/paso)*paso; a<=a1; a+=paso) xt.push(a);
+  const eras = ERAS_LINEA.filter(x=>x.h>=a0 && x.d<=a1);
+  const vistosYa = vistos();
+  const barra = (e, yy, c) => {
+    const x = X(Math.max(e.anio_inicio, a0)), w = Math.max(6, X(Math.min(e.anio_fin, a1)+1)-x-1);
+    const sec = e.carriles[0] !== c;   // carril principal: barra llena; secundario: solo contorno
+    return `<a href="#/episodio/${e.id}" class="ep-barra${vistosYa[e.id]?' visto':''}${sec?' secundario':''}" aria-label="${esc(anios(e)+': '+e.titulo)}"${sec?' tabindex="-1"':''}>
+      <title>${esc(anios(e)+' · '+e.titulo)}</title><rect x="${x.toFixed(1)}" y="${yy}" width="${w.toFixed(1)}" height="14" rx="4"/>
+      ${!sec && w > 90 ? `<text x="${(x+6).toFixed(1)}" y="${yy+10.5}" class="ep-texto">${esc(recortar(e.titulo, (w-10)/5.6))}</text>` : ''}</a>`;
+  };
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Línea de tiempo de ${a0} a ${a1}">
+    ${eras.map((x,i)=>{ const xa = Math.max(ml, X(x.d)), xb = Math.min(W-mr, X(Math.min(x.h, a1)+1));
+      return `<a href="#/linea/${x.k}" class="era-banda"><title>${esc(x.t)} (${x.d}–${x.h>=2026?'hoy':x.h})</title>
+        <rect x="${xa.toFixed(1)}" y="${topEras}" width="${(xb-xa).toFixed(1)}" height="${H-topEras-4}" class="${i%2?'par':'impar'}${era&&era.k===x.k?' activa':''}"/>
+        ${xb-xa > 40 ? `<text x="${(xa+6).toFixed(1)}" y="${topEras+14}">${esc(recortar(x.t, (xb-xa-10)/6.3))}</text>` : ''}</a>`; }).join('')}
+    <g class="grid">${yt.map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('')}</g>
+    <g class="axis">${yt.map(v=>`<text x="${ml-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${grande(v)}</text>`).join('')}
+      ${xt.map(a=>`<text x="${X(a).toFixed(1)}" y="${topSerie+hSerie+16}" text-anchor="middle">${a}</text>`).join('')}</g>
+    ${pts.length ? `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>` :
+      `<text x="${(W/2).toFixed(1)}" y="${topSerie+hSerie/2}" text-anchor="middle" class="sin-datos">Esta serie no tiene datos en este período</text>`}
+    ${carriles.map((c,i)=>`<text x="8" y="${yCarril[i]+10}" class="carril-nombre">${esc(C.carriles[c])}</text>
+      <line x1="${ml}" x2="${W-mr}" y1="${yCarril[i]-5}" y2="${yCarril[i]-5}" class="carril-linea"/>
+      ${porCarril[i].map((fila,j)=>fila.map(e=>barra(e, yCarril[i]+j*18, c)).join('')).join('')}`).join('')}
+    <line class="xh" y1="${topSerie}" y2="${H-6}" stroke="var(--text-muted)" stroke-dasharray="3 3" style="display:none"/>
+    <rect class="hit" x="${ml}" y="${topSerie}" width="${W-ml-mr}" height="${hSerie}" fill="transparent"/>
+  </svg>`;
+  if (lg) document.getElementById('linea-fuente').dataset.log = '1';
+  const sv = el.querySelector('svg'), hit = sv.querySelector('.hit'), ln = sv.querySelector('.xh');
+  if (pts.length) alPasar(hit, ev=>{
+    const b = sv.getBoundingClientRect(), av = a0 + ((ev.clientX-b.left)*W/b.width - ml)/(W-ml-mr)*(a1-a0+1) - 0.5;
+    const p = pts.reduce((a,q)=>Math.abs(q[0]-av)<Math.abs(a[0]-av)?q:a);
+    const xx = X(p[0]) + (X(1)-X(0))/2;
+    ln.setAttribute('x1',xx); ln.setAttribute('x2',xx); ln.style.display='';
+    const en = eps.filter(e=>e.anio_inicio<=p[0] && e.anio_fin>=p[0]).map(e=>esc(e.titulo));
+    mostrarTip(ev, `<b>${p[0]}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}${lg?' (escala log)':''}${en.length?'<br><span style="opacity:.8">'+en.join('<br>')+'</span>':''}`);
+  }, ()=>{ ocultarTip(); ln.style.display='none'; }, `Serie ${s.nombre}`);
 }
 
 // ---------- Novedades (sesión 21b): solo cambios; lo visto se oculta y queda en el historial ----------
@@ -1102,6 +1266,7 @@ function navegar(){
   if (r.v==='hoy') { dibujarTodo(); mostrarNovedades(); }
   if (r.v==='episodios') mostrarEpisodios();
   if (r.v==='episodio') mostrarEpisodio(r.id);
+  if (r.v==='linea') mostrarLinea(r.id);
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
   document.title = NOMBRES[r.v] + ' · Economista Boliviano';
   document.getElementById('titulo-app').textContent = NOMBRES[r.v === 'episodio' ? 'episodios' : r.v] + ' · Economista Boliviano';

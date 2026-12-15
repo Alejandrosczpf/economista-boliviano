@@ -107,7 +107,7 @@ def _largo_plazo_html(largo: dict) -> str:
             f'<br><span class="sub">descargado el {E(f["descargado"])}</span></td>'
             f'<td class="sub">{E(f.get("nota", ""))}{cruce}</td></tr>')
     return f"""
-<h2>Series de largo plazo (desde 1900)</h2>
+<h2 id="largo-plazo">Series de largo plazo (desde 1900)</h2>
 <p>Para la línea de tiempo se usan bases históricas con licencia abierta. Cada serie trae su cita completa, que
 se repite en todo gráfico que la muestre. Un año sin dato queda vacío: nunca se rellena. Donde una serie histórica
 se cruza con una del Banco Mundial, se mide cuánto coinciden: es la prueba de que se puede confiar en el empalme.
