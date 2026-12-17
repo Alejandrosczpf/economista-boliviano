@@ -1,30 +1,33 @@
 {
  "banco_mundial": {
-  "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-16"
+  "falla_desde": "2026-12-17",
+  "fallos_seguidos": 1,
+  "ultima_lectura_ok": "2026-12-16",
+  "ultimo_dia_con_falla": "2026-12-17",
+  "ultimo_error": "parcial: wb_inflacion: no se pudo leer https://api.worldbank.org/v2/country/BOL/indicator/FP.CPI.TOTL.ZG?format=json&per_page=200: The read operation timed out; wb_pib_crec: no se pudo leer https://api.worldbank.org/v2/country/BOL/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=200: The read operat"
  },
  "bcb_rin": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-16"
+  "ultima_lectura_ok": "2026-12-17"
  },
  "bcb_tco": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-16"
+  "ultima_lectura_ok": "2026-12-17"
  },
  "fmi": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-16"
+  "ultima_lectura_ok": "2026-12-17"
  },
  "ine_ipc": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-16"
+  "ultima_lectura_ok": "2026-12-17"
  },
  "manual": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-16"
+  "ultima_lectura_ok": "2026-12-17"
  },
  "paralelo": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-16"
+  "ultima_lectura_ok": "2026-12-17"
  }
 }
