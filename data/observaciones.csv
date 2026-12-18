@@ -1279,6 +1279,7 @@ paralelo,2026-12-13,11.94,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2
 paralelo,2026-12-14,11.93,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-15T03:14Z
 paralelo,2026-12-15,11.9,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-16T05:03Z
 paralelo,2026-12-16,11.85,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-17T17:14Z
+paralelo,2026-12-17,11.86,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-18T16:47Z
 pib_proy_bcb,2026-10-08,-3.39,BCB RIPoM III-2026,https://eju.tv/?p=5113536,,2026-11-25T12:59Z
 pib_proy_bm,2026-01-23,-1.1,Banco Mundial vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/bolivia/exclusiva-economia-de-bolivia-vera-crecimiento-positivo-en-2026-dice-ministro-espinoza/,Perspectivas Económicas Mundiales de enero; fecha de la nota,2026-11-25T18:50Z
 pib_proy_bm,2026-06-11,-3.2,Banco Mundial vía eju.tv (La Razón),https://eju.tv/2026/06/banco-mundial-mantiene-previsiones-de-decrecimiento-para-bolivia-en-2026/,Perspectivas Económicas Mundiales de junio,2026-11-25T18:50Z
@@ -2355,6 +2356,7 @@ tco,2026-12-14,11.91,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/peri
 tco,2026-12-15,11.87,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-15T05:05Z
 tco,2026-12-16,11.83,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-16T05:03Z
 tco,2026-12-17,11.81,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-17T17:14Z
+tco,2026-12-18,11.75,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-18T16:47Z
 wb_amortizacion_siguiente,1969-12-31,23273242.9,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1970 (pagadas),2026-12-15T05:06Z
 wb_amortizacion_siguiente,1970-12-31,21949351.7,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1971 (pagadas),2026-12-15T05:06Z
 wb_amortizacion_siguiente,1971-12-31,34238850.4,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1972 (pagadas),2026-12-15T05:06Z
@@ -2979,7 +2981,7 @@ wb_m2_bs,2023-12-31,202759698749.475,Banco Mundial,https://data.worldbank.org/in
 wb_m2_bs,2024-12-31,226680234021.841,Banco Mundial,https://data.worldbank.org/indicator/FM.LBL.BMNY.CN?locations=BO,,2026-11-25T21:09Z
 wb_m2_bs,2025-12-31,257738139877.042,Banco Mundial,https://data.worldbank.org/indicator/FM.LBL.BMNY.CN?locations=BO,,2026-11-25T21:09Z
 wb_pib_crec,1961-12-31,2.08929594236771,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1962-12-31,5.57891786210311,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
+wb_pib_crec,1962-12-31,5.57891786074316,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
 wb_pib_crec,1963-12-31,6.79762576905422,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1964-12-31,3.95659653084577,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1965-12-31,4.91344195525969,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
@@ -2994,21 +2996,21 @@ wb_pib_crec,1973-12-31,5.73916152572539,Banco Mundial,https://data.worldbank.org
 wb_pib_crec,1974-12-31,2.93956780827851,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1975-12-31,7.31101773140004,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1976-12-31,4.6145674859863,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1977-12-31,4.97121565700287,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1978-12-31,2.05269456633248,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1979-12-31,0.133344047803448,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1980-12-31,-1.37177291052787,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1981-12-31,0.275616372775957,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
+wb_pib_crec,1977-12-31,4.97121565403826,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
+wb_pib_crec,1978-12-31,2.05269456513393,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
+wb_pib_crec,1979-12-31,0.133344052539826,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
+wb_pib_crec,1980-12-31,-1.37177291339398,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
+wb_pib_crec,1981-12-31,0.275616379479843,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
 wb_pib_crec,1982-12-31,-3.93873792499589,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1983-12-31,-4.04212140271022,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
+wb_pib_crec,1983-12-31,-4.04212140569365,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
 wb_pib_crec,1984-12-31,-0.200665696939325,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1985-12-31,-1.67638978272157,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1986-12-31,-2.57388420056624,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1987-12-31,2.46348461969905,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1988-12-31,2.90949796034215,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1989-12-31,3.79013096203738,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1990-12-31,4.63578742813344,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
-wb_pib_crec,1991-12-31,5.26652663501228,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
+wb_pib_crec,1989-12-31,3.79013096085671,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
+wb_pib_crec,1990-12-31,4.63578742583104,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
+wb_pib_crec,1991-12-31,5.26652663886541,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-12-18T16:47Z
 wb_pib_crec,1992-12-31,1.64649821845634,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1993-12-31,4.26929615211904,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
 wb_pib_crec,1994-12-31,4.66726507417057,Banco Mundial,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=BO,,2026-11-25T13:20Z
