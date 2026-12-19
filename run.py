@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, juicio, largo_plazo, memoria, mundo, novedades, paginas
+from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, juicio, laboratorio, largo_plazo, memoria, mundo, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -140,6 +140,7 @@ def main(argv=None) -> dict:
     # Biblioteca de fuentes (sesión 32): licencia de cada serie y documentos citados → site/fuentes.html
     biblioteca.guardar(contratos, largo, publicados, hilos_sanos)
     mundo.guardar(series, publicados)  # sesión 23: Bolivia y el mundo (site/mundo.json, reports/mundo.md)
+    laboratorio.guardar(series, a.hoy)  # sesión 30: ¿le gana alguien al ingenuo? (site/laboratorio.json)
     # Novedades del día (sesión 21b): solo cambios respecto de la corrida anterior, para marcar como vistos
     novedades.guardar(novedades.actualizar(pul, publicados, novedades.leer(), a.hoy))
     # Comparación de modelos fuera de muestra (sesión 25): ¿hay uno mejor que el índice? (reports/modelos.md)

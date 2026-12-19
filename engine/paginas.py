@@ -130,6 +130,11 @@ def _juicio_html() -> str:
     return juicio.html_metodologia()
 
 
+def _laboratorio_html() -> str:
+    from engine import laboratorio
+    return laboratorio.html_metodologia()
+
+
 def _modelos_html(modelos: dict | None) -> str:
     if not modelos:
         return ""
@@ -219,6 +224,7 @@ La licencia de cada serie y el origen de cada cifra están en la <a href="fuente
 {_largo_plazo_html(largo)}
 {_mundo_html()}
 {_juicio_html()}
+{_laboratorio_html()}
 
 <h2>Controles de calidad</h2>
 <ul>

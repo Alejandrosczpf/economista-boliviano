@@ -185,6 +185,10 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 .tabla-j tr.anulada td{text-decoration:line-through;color:var(--text-muted)}
 .tabla-j tr.premortem-j td{border-top:0;padding-top:0}
 .boton:disabled{opacity:.45;cursor:not-allowed}
+.grilla-lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tile-lab .veredicto-lab{font-size:24px;font-weight:700;margin:4px 0;color:var(--text-primary)}
+.tile-lab.gana{border-color:var(--good)}
+.prox-lab{margin-top:8px;font-size:14px}
 .borrador{display:inline-block;border:1px solid var(--warning);color:var(--text-primary);border-radius:4px;font-size:11px;padding:0 5px;text-transform:uppercase;letter-spacing:.03em}
 .filtros-linea{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13px;color:var(--text-muted)}
 .filtros-linea select{margin-left:6px;font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
@@ -375,6 +379,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   <section class="vista" data-vista="hilos" aria-label="Lo que arrastramos" hidden><div id="vista-hilos"></div></section>
   <section class="vista" data-vista="mundo" aria-label="Bolivia y el mundo" hidden><div id="vista-mundo"></div></section>
   <section class="vista" data-vista="juicio" aria-label="Ficha de juicio" hidden><div id="vista-juicio"></div></section>
+  <section class="vista" data-vista="laboratorio" aria-label="Laboratorio de pronósticos" hidden><div id="vista-laboratorio"></div></section>
   <section class="vista" data-vista="video" aria-label="Para video" hidden><div id="vista-video"></div></section>
   <section class="vista" data-vista="ajustes" aria-label="Ajustes" hidden><div id="vista-ajustes"></div></section>
 
@@ -1717,6 +1722,107 @@ async function mostrarJuicio(pid){
   actualizar();
 }
 
+// ---------- Laboratorio de pronósticos (sesión 30): ¿le gana alguien al ingenuo? ----------
+// Por omisión solo el marcador; los modelos y los pronósticos se abren a pedido. Reglas en engine/laboratorio.py.
+// <laboratorio-logica>
+function destransf(y, t){ return t === 'nivel' ? y : t === 'log_tasa' ? 100*(Math.exp(y/100)-1) : Math.exp(y/100); }
+function veredicto(m){
+  // texto corto del marcador para una prueba
+  if (!m || !m.n) return {si:false, texto:'sin datos'};
+  if (m.ganadores && m.ganadores.length) return {si:true, texto:'sí'};
+  if (m.razon_mejor == null) return {si:false, texto:'no'};
+  if (Math.abs(m.razon_mejor - 1) < 0.005) return {si:false, texto:'no: el mejor modelo termina copiando al ingenuo'};
+  if (m.razon_mejor < 1) return {si:false, texto:'no: el mejor erró un poco menos, pero puede ser azar'};
+  return {si:false, texto:'no: todos erraron más'};
+}
+function mejorPronostico(o, h, ganadores){
+  // si nadie le gana, lo honesto es "igual que hoy" con la banda del ingenuo
+  const p = (o.proximo||{})[h]; if (!p) return null;
+  const k = ganadores && ganadores.length ? ganadores.slice().sort((a,b)=>o.horizontes_eval[h].modelos[a].mae - o.horizontes_eval[h].modelos[b].mae)[0] : 'ingenuo';
+  return {modelo:k, periodo:p.periodo, valor:p.modelos[k].valor, banda:p.modelos[k].banda};
+}
+// </laboratorio-logica>
+let LAB = null;
+const labJSON = () => LAB ||= fetch('laboratorio.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .catch(e=>{ LAB = null; throw e; });
+const fmtLab = (o, v) => v==null ? '—' : o.unidad === '%' ? nf(v,1)+' %' : o.id==='paralelo' ? 'Bs '+nf(v,2) : o.id==='rin' ? 'USD '+grande(v)+' M' : grande(v);
+
+function graficoPares(el, o, h, modelo, nombres){
+  // lo que pasó frente al pronóstico de un modelo, fuera de muestra (últimos 60 orígenes)
+  const ps = o.horizontes_eval[h].pares;
+  if (!ps || ps.length < 3) { el.remove(); return; }
+  const real = ps.map(p=>destransf(p.real, o.transformacion)), pron = ps.map(p=>destransf(p[modelo], o.transformacion));
+  const W = anchoUtil(el), H = W<500 ? 190 : 220, ml = 60, mr = 12, mt = 12, mb = 26;
+  const todos = real.concat(pron).filter(Number.isFinite);
+  let y0 = Math.min(...todos), y1 = Math.max(...todos); const pad = (y1-y0)*0.08 || 1; y0 -= pad; y1 += pad;
+  const X = i => ml + i/(ps.length-1)*(W-ml-mr), Y = v => mt + (1-(v-y0)/(y1-y0))*(H-mt-mb);
+  const linea = vs => vs.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const yt = [...Array(5)].map((_,i)=>y0+(y1-y0)*i/4), paso = Math.max(1, Math.round(ps.length/5));
+  el.innerHTML = `<div class="leyenda-esc"><span><i style="background:var(--series-1)"></i>Lo que pasó</span><span><i style="background:var(--series-2)"></i>Pronóstico de ${esc(nombres[modelo])} hecho ${esc(o.horizontes_texto[h])} antes</span></div>
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Lo que pasó frente al pronóstico de ${esc(nombres[modelo])}">
+    <g class="grid">${yt.map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('')}</g>
+    <g class="axis">${yt.map(v=>`<text x="${ml-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${grande(v)}</text>`).join('')}
+      ${ps.map((p,i)=>i%paso===0 ? `<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle">${esc(o.frecuencia==='diaria' ? String(p.objetivo).slice(5) : String(p.objetivo))}</text>` : '').join('')}</g>
+    <path d="${linea(pron)}" fill="none" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="5 3"/>
+    <path d="${linea(real)}" fill="none" stroke="var(--series-1)" stroke-width="2"/>
+    <line class="xh" y1="${mt}" y2="${H-mb}" stroke="var(--text-muted)" stroke-dasharray="3 3" style="display:none"/>
+    <rect class="hit" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
+  const sv = el.querySelector('svg'), hit = sv.querySelector('.hit'), ln = sv.querySelector('.xh');
+  alPasar(hit, e=>{
+    const b = sv.getBoundingClientRect(), i = Math.max(0, Math.min(ps.length-1, Math.round(((e.clientX-b.left)*W/b.width-ml)/(W-ml-mr)*(ps.length-1))));
+    ln.setAttribute('x1',X(i)); ln.setAttribute('x2',X(i)); ln.style.display='';
+    mostrarTip(e, `<b>${esc(ps[i].objetivo)}</b><br>pasó: ${fmtLab(o, real[i])}<br>${esc(nombres[modelo])}: ${fmtLab(o, pron[i])}<br>ingenuo: ${fmtLab(o, destransf(ps[i].ingenuo, o.transformacion))}`);
+  }, ()=>{ ocultarTip(); ln.style.display='none'; }, 'Pronóstico frente a lo que pasó');
+}
+
+async function mostrarLaboratorio(sub){
+  const el = document.getElementById('vista-laboratorio');
+  if (!el.innerHTML) el.innerHTML = '<div class="sub">Cargando…</div>';
+  let L;
+  try { L = await labJSON(); } catch(e) { el.innerHTML = `<h2 class="titulo-vista">Laboratorio de pronósticos</h2><div class="pronto">No se pudieron cargar los datos (${esc(e.message)}).</div>`; return; }
+  const N = L.modelos, O = Object.fromEntries(L.objetivos.map(o=>[o.id, o]));
+  const tiles = L.marcador.map(m=>{
+    const o = O[m.objetivo], v = veredicto(m), mp = mejorPronostico(o, m.h, m.ganadores);
+    return `<div class="card tile-lab ${v.si ? 'gana' : ''}"><div class="sub">${esc(o.nombre)} · a ${esc(o.horizontes_texto[m.h])}</div>
+      <div class="veredicto-lab">${v.si ? '✓ Sí' : '✗ No'}</div><div class="sub">${esc(v.texto)}${m.mejor && !v.si && Math.abs(m.razon_mejor-1) >= 0.005
+        ? ` (${esc(N[m.mejor])}: ${nf(100*m.razon_mejor,0)} % del error del ingenuo, p = ${nf(m.p_mejor,2)})` : ''} · ${m.n} pruebas</div>
+      ${mp ? `<div class="prox-lab">${esc(mp.periodo)}: <b>${fmtLab(o, mp.valor)}</b>${mp.banda ? ` <span class="sub">(80 %: ${fmtLab(o, mp.banda[0])} a ${fmtLab(o, mp.banda[1])})</span>` : ''}
+        <span class="sub">· ${mp.modelo==='ingenuo' ? 'igual que hoy' : esc(N[mp.modelo])}</span></div>` : ''}</div>`;
+  }).join('');
+  el.innerHTML = `<h2 class="titulo-vista">Laboratorio de pronósticos</h2>
+    <p class="conclusion-linea">${esc(L.titulo)}</p>
+    <p class="sub">El <b>ingenuo</b> dice "igual que hoy". Cinco modelos intentan ganarle, siempre fuera de muestra: cada pronóstico se hace solo con los datos que había ese día.
+      Le gana quien erró menos <b>y</b> la diferencia no parece azar (prueba de Diebold-Mariano, p &lt; ${nf(L.nivel,2)}). <a href="metodologia.html#laboratorio">Reglas</a></p>
+    <div class="aviso-esrb" role="note"><div><b>Pronóstico estadístico</b>La banda del 80 % sale de los errores pasados: uno de cada cinco resultados cae fuera. No es una recomendación.</div></div>
+    <h3 class="sub-titulo">¿Le gana alguien al ingenuo?</h3>
+    <div class="grilla-lab">${tiles}</div>
+    <details class="card" id="lab-detalle" style="margin-top:16px"><summary><b>Ver los modelos, los gráficos y el registro</b></summary><div id="lab-cuerpo"></div></details>
+    <details class="card" style="margin-top:12px"><summary><b>¿Por qué cuesta tanto ganarle al ingenuo?</b></summary>
+      <p>Si una serie ya refleja lo que se sabe hoy (el precio del dólar paralelo, por ejemplo), su próximo cambio depende de noticias que todavía no llegaron: por eso "igual que hoy" es tan difícil de mejorar.
+        Un modelo con muchos parámetros aprende también el ruido del pasado, y fuera de muestra erra más. El MASE compara el error de cada modelo con el del ingenuo: menos de 1 es mejor.</p></details>`;
+  const det = document.getElementById('lab-detalle');
+  det.addEventListener('toggle', ()=>{
+    if (!det.open || det.dataset.listo) return; det.dataset.listo = '1';
+    const c = document.getElementById('lab-cuerpo');
+    c.innerHTML = L.objetivos.filter(o=>!o.sin_datos).map(o=>`<h3 class="sub-titulo">${esc(o.nombre)} <span class="sub">(${esc(o.unidad)}; fuente: ${esc(o.fuente)}; pruebas desde ${esc(o.primer_origen)})</span></h3>
+      <p class="sub">Parámetros de hoy: suavizado con alfa ${nf(o.ajuste.alfa,2)}${o.ajuste.alfa===1 ? ' (= el ingenuo)' : ''}; AR con ${o.ajuste.p} rezagos.</p>
+      ${Object.entries(o.horizontes_eval).map(([h, ev])=>{
+        const mods = Object.entries(ev.modelos), mejor = mods.filter(([k])=>k!=='ingenuo').sort((a,b)=>a[1].mae-b[1].mae)[0];
+        const pr = o.proximo[h];
+        return `<div class="card" style="margin:10px 0"><b>A ${esc(o.horizontes_texto[h])}</b>
+          <table><thead><tr><th>Modelo</th><th>MASE</th><th>Error frente al ingenuo</th><th>p</th><th>¿Le gana?</th><th>Pronóstico para ${esc(pr.periodo)} (banda 80 %)</th></tr></thead>
+          <tbody>${mods.map(([k,v])=>{ const q = pr.modelos[k]; return `<tr><td>${esc(N[k])}</td><td class="n">${nf(v.mase,2)}</td><td class="n">${nf(100*v.razon,0)} %</td>
+            <td class="n">${v.dm ? nf(v.dm.p,2) : '—'}</td><td>${k==='ingenuo' ? 'referencia' : v.gana ? '✓ sí' : 'no'}</td>
+            <td class="n">${q ? fmtLab(o, q.valor) + (q.banda ? ` <span class="sub">(${fmtLab(o, q.banda[0])} a ${fmtLab(o, q.banda[1])})</span>` : '') : '—'}</td></tr>`; }).join('')}</tbody></table>
+          ${mejor ? `<div class="g-lab" data-o="${o.id}" data-h="${h}" data-m="${mejor[0]}" style="margin-top:8px"></div>` : ''}</div>`;
+      }).join('')}`).join('') + `<h3 class="sub-titulo">Registro de aciertos</h3>
+      <p>El robot anota cada mes el próximo pronóstico de cada modelo y, cuando llega el dato, su error. Anotados: ${L.registro.total}; resueltos: ${L.registro.resueltos}.
+        ${L.registro.resueltos ? '' : `El primero se resuelve cuando llegue el dato de ${esc(L.registro.primero||'—')}.`}</p>`;
+    c.querySelectorAll('.g-lab').forEach(g=>graficoPares(g, O[g.dataset.o], g.dataset.h, g.dataset.m, N));
+  });
+  if (sub === 'modelos') det.open = true;
+}
+
 // Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
 const PROXIMAS = {};
 // ---------- Lo que arrastramos (sesión 22): hilos que cruzan la historia ----------
@@ -2288,8 +2394,8 @@ function mostrarVideo(){
 novedadesJSON().then(N=>{ estadoInicial(N); contadorHoy(N); }).catch(()=>{});
 
 // Enrutador: #/hoy, #/episodios, #/episodio/1985, #/repaso, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
-const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo','juicio','video','ajustes'];
-const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo', juicio:'Ficha de juicio', video:'Para video', ajustes:'Ajustes'};
+const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo','juicio','laboratorio','video','ajustes'];
+const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo', juicio:'Ficha de juicio', laboratorio:'Laboratorio de pronósticos', video:'Para video', ajustes:'Ajustes'};
 function ruta(){ const [v,id] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id}; }
 let primeraVez = true;
 function navegar(){
@@ -2306,6 +2412,7 @@ function navegar(){
   if (r.v==='linea') mostrarLinea(r.id);
   if (r.v==='mundo') mostrarMundo();
   if (r.v==='juicio') mostrarJuicio(r.id);
+  if (r.v==='laboratorio') mostrarLaboratorio(r.id);
   if (r.v==='video') mostrarVideo();
   if (r.v==='ajustes') mostrarAjustes();
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
