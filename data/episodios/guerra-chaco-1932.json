@@ -91,5 +91,15 @@
   "revolucion-1952"
  ],
  "pregunta": "¿Qué cree que pasó con la deuda pública de Bolivia, medida como parte del PIB, durante la Guerra del Chaco?",
+ "repaso": [
+  {
+   "pregunta": "¿Cuántas vidas bolivianas costó la Guerra del Chaco?",
+   "respuesta": "Unos 65.000 muertos, en un país de menos de 3 millones de habitantes."
+  },
+  {
+   "pregunta": "¿Qué consecuencia política tuvo la derrota?",
+   "respuesta": "Desprestigió a la élite tradicional y abrió paso a gobiernos militares reformistas y, más tarde, al MNR."
+  }
+ ],
  "estado": "borrador"
 }

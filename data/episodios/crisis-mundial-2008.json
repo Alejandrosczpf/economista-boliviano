@@ -83,5 +83,15 @@
   "pandemia-2020"
  ],
  "pregunta": "¿Qué cree que pasó con el crecimiento de Bolivia en 2009, cuando la economía mundial entró en recesión?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué canal golpeó a Bolivia la crisis mundial de 2008?",
+   "respuesta": "Por el comercio: bajaron los precios de sus materias primas, Brasil compró menos gas y llegaron menos remesas."
+  },
+  {
+   "pregunta": "¿Por qué Bolivia siguió creciendo en 2009?",
+   "respuesta": "Sus bancos casi no estaban conectados con los mercados financieros internacionales y el país tenía reservas acumuladas en la bonanza. Creció 3,4 %."
+  }
+ ],
  "estado": "borrador"
 }

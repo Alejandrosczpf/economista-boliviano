@@ -218,6 +218,17 @@ a.chip{text-decoration:none}
 .boton.principal{background:var(--text-primary);color:var(--bg);border-color:var(--text-primary)}
 .boton:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .prediga{border-left:4px solid var(--accent)}
+/* Repasar (sesión 27) */
+.repaso-tarjeta{max-width:680px}
+.repaso-pregunta{font-size:20px;font-weight:650;line-height:1.35;margin:10px 0 12px}
+.repaso-respuesta{font-size:16px;line-height:1.5;border-left:4px solid var(--accent);padding-left:12px;margin:0 0 14px}
+.repaso-tarjeta .acciones,.repaso-fin .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+kbd{font:inherit;font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.7;margin-left:4px}
+.aviso-repaso{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.aviso-repaso[hidden]{display:none}
+details.repaso-q{border-top:1px solid var(--line);padding:8px 0}
+details.repaso-q summary{cursor:pointer;font-weight:600}
+details.repaso-q p{margin:6px 0 0}
 .causa-efecto{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start}
 .causa-efecto h3{margin:0 0 6px;font-size:15px}.causa-efecto ul{margin:0;padding-left:18px}
 .causa-efecto .flecha{font-size:28px;color:var(--text-muted);align-self:center}
@@ -246,6 +257,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 
   <section class="vista" data-vista="hoy" aria-label="Hoy">
   <section class="card resumen" id="resumen" aria-label="En pocas palabras"></section>
+  <section class="card aviso-repaso" id="aviso-repaso" aria-label="Repaso" hidden></section>
   <section class="card novedades" id="novedades" aria-label="Novedades" hidden></section>
 
   <section class="card informe" id="informe" aria-label="Informe de la semana" style="display:none"></section>
@@ -303,6 +315,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   </section>
 
   <section class="vista" data-vista="episodio" aria-label="Episodio" hidden><div id="episodio"></div></section>
+  <section class="vista" data-vista="repaso" aria-label="Repasar" hidden><div id="vista-repaso"></div></section>
   <section class="vista" data-vista="linea" aria-label="Línea de tiempo" hidden><div id="vista-linea"></div></section>
   <section class="vista" data-vista="hilos" aria-label="Lo que arrastramos" hidden><div id="vista-hilos"></div></section>
   <section class="vista" data-vista="mundo" aria-label="Bolivia y el mundo" hidden><div id="vista-mundo"></div></section>
@@ -738,7 +751,7 @@ function vistos(){ try { return JSON.parse(localStorage.getItem(LS_VISTOS)||'{}'
 function marcarVisto(id, si){
   const v = vistos(); if (si) v[id] = new Date().toISOString().slice(0,10); else delete v[id];
   try { localStorage.setItem(LS_VISTOS, JSON.stringify(v)); } catch(e){}
-  catalogo().then(contador).catch(()=>{});
+  catalogo().then(C=>{ contador(C); sincronizarRepaso(C); }).catch(()=>{});
   if (typeof novedadesJSON==='function') novedadesJSON().then(contadorHoy).catch(()=>{});
 }
 function contador(C){
@@ -749,7 +762,135 @@ function contador(C){
   if (!b) { b = document.createElement('span'); b.className = 'contador'; a.appendChild(b); }
   b.textContent = n; b.hidden = !n; b.setAttribute('aria-label', `${n} sin ver`);
 }
-catalogo().then(contador).catch(()=>{});
+catalogo().then(C=>{ contador(C); sincronizarRepaso(C); }).catch(()=>{});
+
+// ---------- Repasar (sesión 27): las preguntas de cada episodio visto vuelven a 1, 7 y 30 días ----------
+// Calendario fijo (Cepeda y otros 2006: repasar espaciado fija mejor que repasar seguido). Con solo tres repasos, el
+// factor de facilidad de SM-2 no tiene margen para ajustarse, así que se usa la escalera fija: si no la recordó,
+// vuelve a empezar desde 1 día. La lógica pura va entre las marcas y se prueba con node (tests/test_repaso.py).
+// <repaso-logica>
+const INTERVALOS = [1, 7, 30];
+const RONDA = 10;
+function sumarDias(iso, n){ const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); }
+function tarjetasDe(e){ return (e.repaso||[]).map((q,i)=>({id: e.id + '#' + i, ep: e.id, pregunta: q.pregunta, respuesta: q.respuesta})); }
+function sembrar(est, ids, hoy){ let n = 0; for (const id of ids) if (!est[id]) { est[id] = {paso:0, proxima:sumarDias(hoy, INTERVALOS[0]), fallos:0}; n++; } return n; }
+function quitar(est, ids){ let n = 0; for (const id of ids) if (est[id] && est[id].proxima) { delete est[id]; n++; } return n; }  // las aprendidas se quedan
+function calificar(est, id, recordo, hoy){
+  const t = est[id] || {paso:0, fallos:0};
+  if (recordo) { t.paso = Math.min(t.paso + 1, INTERVALOS.length); t.proxima = t.paso >= INTERVALOS.length ? null : sumarDias(hoy, INTERVALOS[t.paso]); }
+  else { t.paso = 0; t.fallos = (t.fallos||0) + 1; t.proxima = sumarDias(hoy, INTERVALOS[0]); }
+  t.ultima = hoy; est[id] = t; return t;
+}
+function pendientes(est, hoy, validos){
+  return Object.keys(est).filter(id=>est[id].proxima && est[id].proxima <= hoy && (!validos || validos.has(id)))
+    .sort((a,b)=> est[a].proxima < est[b].proxima ? -1 : est[a].proxima > est[b].proxima ? 1 : (a < b ? -1 : 1));
+}
+function proximoRepaso(est, hoy){
+  const f = Object.values(est).map(t=>t.proxima).filter(x=>x && x > hoy).sort();
+  return f.length ? {fecha: f[0], n: f.filter(x=>x===f[0]).length} : null;
+}
+const FECHA_ISO = /^\d{4}-\d{2}-\d{2}$/;
+function tarjetaValida(t){
+  return !!t && typeof t==='object' && Number.isInteger(t.paso) && t.paso>=0 && t.paso<=INTERVALOS.length
+    && (t.proxima===null || (typeof t.proxima==='string' && FECHA_ISO.test(t.proxima)))
+    && (t.ultima===undefined || (typeof t.ultima==='string' && FECHA_ISO.test(t.ultima)))
+    && (t.fallos===undefined || (Number.isInteger(t.fallos) && t.fallos>=0));
+}
+function mezclarRepaso(a, b){
+  // importar: por pregunta gana el repaso más reciente (y, si empatan, el más avanzado); importar dos veces no daña
+  let n = 0;
+  if (!b || typeof b!=='object') return 0;
+  for (const [id, t] of Object.entries(b)) {
+    if (id.length > 200 || !tarjetaValida(t)) continue;
+    const y = a[id], tu = t.ultima||'', yu = y ? (y.ultima||'') : '';
+    if (!y || tu > yu || (tu===yu && t.paso > y.paso)) {
+      a[id] = {paso:t.paso, proxima:t.proxima, fallos:t.fallos||0}; if (t.ultima) a[id].ultima = t.ultima; n++; }
+  }
+  return n;
+}
+// </repaso-logica>
+const LS_REP = 'eb.v1.repaso';
+function estadoRep(){ try { const s = JSON.parse(localStorage.getItem(LS_REP)||'{}'); return s && typeof s==='object' && !Array.isArray(s) ? s : {}; } catch(e){ return {}; } }
+function guardarRep(s){ try { localStorage.setItem(LS_REP, JSON.stringify(s)); } catch(e){} }
+const idsValidos = C => new Set(C.episodios.flatMap(e=>tarjetasDe(e).map(t=>t.id)));
+function sincronizarRepaso(C){
+  // siembra las preguntas de los episodios vistos y quita las no aprendidas de los que dejaron de estarlo
+  const est = estadoRep(), v = vistos(), hoy = hoyISO();
+  let cambio = 0;
+  for (const e of C.episodios) { const ids = tarjetasDe(e).map(t=>t.id); cambio += v[e.id] ? sembrar(est, ids, hoy) : quitar(est, ids); }
+  if (cambio) guardarRep(est);
+  contadorRepaso(C, est);
+}
+function contadorRepaso(C, est){
+  const n = pendientes(est, hoyISO(), idsValidos(C)).length;
+  const a = document.querySelector('.lateral a[data-vista="repaso"]');
+  if (a) {
+    let b = a.querySelector('.contador');
+    if (!b) { b = document.createElement('span'); b.className = 'contador'; a.appendChild(b); }
+    b.textContent = n; b.hidden = !n; b.setAttribute('aria-label', `${n} para repasar hoy`);
+  }
+  const av = document.getElementById('aviso-repaso');
+  if (av) { av.hidden = !n; av.innerHTML = n ? `<span><b>${n} ${n===1?'pregunta':'preguntas'} para repasar hoy.</b>
+    <span class="sub">Unos minutos ayudan a recordar los episodios que vio.</span></span><a class="boton chico principal" href="#/repaso">Repasar</a>` : ''; }
+}
+const fechaLarga = f => new Date(f + 'T12:00:00').toLocaleDateString('es-BO', {weekday:'long', day:'numeric', month:'long'});
+let SES = null;   // ronda en curso: {fecha, cola, i, revelada, bien, mal}
+function mostrarRepaso(){
+  const el = document.getElementById('vista-repaso');
+  catalogo().then(C=>{
+    sincronizarRepaso(C);
+    const est = estadoRep(), hoy = hoyISO(), mapa = {};
+    C.episodios.forEach(e=>tarjetasDe(e).forEach(t=>{ mapa[t.id] = Object.assign(t, {titulo: e.titulo, anios: anios(e)}); }));
+    const validos = new Set(Object.keys(mapa));
+    if (!SES || SES.fecha !== hoy) SES = {fecha: hoy, cola: pendientes(est, hoy, validos).slice(0, RONDA), i: 0, revelada: false, bien: 0, mal: 0};
+    const intro = `<h2 class="titulo-vista">Repasar</h2>
+      <p class="sub solo-aprendiz">Las preguntas de cada episodio que marcó como visto vuelven al día siguiente, a los 7 días y a los 30.
+      Si no la recordó, vuelve a empezar. Tratar de recordar, con días de por medio, fija lo aprendido mejor que releer (Cepeda y otros, 2006).
+      Se guarda solo en este navegador; puede pasarlo a otro con "Exportar mi avance", en Hoy.</p>`;
+    const total = Object.keys(est).filter(id=>validos.has(id));
+    const aprendidas = total.filter(id=>est[id].proxima===null).length;
+    const pie = `<div class="nota" style="margin-top:16px">${total.length} ${total.length===1?'pregunta':'preguntas'} en su repaso · ${aprendidas} aprendidas (recordadas al día siguiente, a los 7 días y a los 30).</div>`;
+    if (!total.length) { el.innerHTML = intro + `<div class="pronto">Todavía no hay preguntas. Abra un <a href="#/episodios">episodio</a> y márquelo como visto: sus preguntas volverán aquí mañana.</div>`; return; }
+    if (SES.i >= SES.cola.length) {
+      const resto = pendientes(est, hoy, validos).length, prox = proximoRepaso(est, hoy);
+      el.innerHTML = intro + `<div class="card repaso-fin">${SES.cola.length ? `<p><b>Ronda terminada:</b> ${SES.bien} recordadas y ${SES.mal} para repetir mañana.</p>` : '<p><b>Está al día.</b></p>'}
+        ${resto ? `<div class="acciones"><button type="button" class="boton principal" data-rep="seguir">Seguir con ${Math.min(resto, RONDA)} más (quedan ${resto})</button></div>`
+          : prox ? `<p class="sub">Próximo repaso: ${fechaLarga(prox.fecha)} (${prox.n} ${prox.n===1?'pregunta':'preguntas'}).</p>` : '<p class="sub">Ya aprendió todas sus preguntas.</p>'}</div>` + pie;
+      return;
+    }
+    const t = mapa[SES.cola[SES.i]], e = est[t.id] || {paso:0};
+    el.innerHTML = intro + `<div class="card repaso-tarjeta" aria-live="polite">
+      <div class="sub">Pregunta ${SES.i+1} de ${SES.cola.length} · <a href="#/episodio/${esc(t.ep)}">${esc(t.anios)}: ${esc(t.titulo)}</a></div>
+      <p class="repaso-pregunta">${esc(t.pregunta)}</p>
+      ${SES.revelada ? `<p class="repaso-respuesta">${esc(t.respuesta)}</p>
+        <div class="acciones"><button type="button" class="boton principal" data-rep="bien">Lo recordé <kbd>1</kbd></button>
+          <button type="button" class="boton" data-rep="mal">No lo recordé <kbd>2</kbd></button></div>
+        <div class="sub">${e.paso < INTERVALOS.length-1 ? `Si la recordó, vuelve en ${INTERVALOS[e.paso+1]} días.` : 'Si la recordó, queda aprendida.'} Si no, vuelve mañana.</div>`
+      : `<div class="sub" style="margin-bottom:10px">Piense su respuesta antes de verla.</div>
+        <div class="acciones"><button type="button" class="boton principal" data-rep="ver">Ver la respuesta <kbd>Espacio</kbd></button></div>`}
+    </div>` + pie;
+    const b = el.querySelector('button[data-rep]');
+    if (b && !primeraVez) b.focus({preventScroll:true});
+  }).catch(err=>{ el.innerHTML = `<div class="pronto">No se pudo cargar el catálogo (${esc(err.message)}).</div>`; });
+}
+function accionRepaso(a){
+  if (!SES) return;
+  if (a==='ver') SES.revelada = true;
+  else if ((a==='bien' || a==='mal') && SES.revelada && SES.i < SES.cola.length) {
+    const est = estadoRep(); calificar(est, SES.cola[SES.i], a==='bien', hoyISO()); guardarRep(est);
+    if (a==='bien') SES.bien++; else SES.mal++;
+    SES.i++; SES.revelada = false;
+  } else if (a==='seguir') SES = null;
+  mostrarRepaso();
+}
+document.addEventListener('click', ev=>{ const b = ev.target.closest && ev.target.closest('button[data-rep]'); if (b) accionRepaso(b.dataset.rep); });
+document.addEventListener('keydown', ev=>{
+  if (!SES || ev.ctrlKey || ev.metaKey || ev.altKey || ruta().v !== 'repaso') return;
+  const tag = (ev.target && ev.target.tagName) || '';
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+  if (ev.key===' ' && !SES.revelada && SES.i < SES.cola.length && !/^(BUTTON|A|SUMMARY)$/.test(tag)) { ev.preventDefault(); accionRepaso('ver'); }
+  else if (SES.revelada && (ev.key==='1' || ev.key==='2')) { ev.preventDefault(); accionRepaso(ev.key==='1' ? 'bien' : 'mal'); }
+});
 
 const anios = e => e.anio_inicio===e.anio_fin ? String(e.anio_inicio) : `${e.anio_inicio}–${String(e.anio_fin).slice(e.anio_inicio<2000&&e.anio_fin>=2000?0:2)}`;
 function grande(v){
@@ -860,6 +1001,9 @@ function graficoAnual(el, s, a0, a1, b0, b1, titulo){
   }, ()=>{ ocultarTip(); ln.style.display='none'; }, titulo);
 }
 
+const notaRepaso = visto => visto
+  ? 'Están en su <a href="#/repaso">repaso</a>: vuelven al día siguiente, a los 7 días y a los 30.'
+  : 'Al marcar el episodio como visto, estas preguntas vuelven en <a href="#/repaso">Repasar</a> al día siguiente, a los 7 días y a los 30.';
 function mostrarEpisodio(id){
   if (/^\d{4}$/.test(id||'')) return mostrarAnio(id);
   const el = document.getElementById('episodio');
@@ -893,6 +1037,9 @@ function mostrarEpisodio(id){
       <div class="card causa-efecto" style="margin-top:14px"><div><h3>Causas</h3><ul>${e.causas.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
         <div class="flecha" aria-hidden="true">→</div><div><h3>Consecuencias</h3><ul>${e.consecuencias.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
       <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Cifras clave</h3><ul class="cifras">${e.cifras.map(cifra).join('')}</ul></div>
+      ${(e.repaso||[]).length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Preguntas para recordar</h3>
+        ${e.repaso.map(q=>`<details class="repaso-q"><summary>${esc(q.pregunta)}</summary><p>${esc(q.respuesta)}</p></details>`).join('')}
+        <div class="nota" id="nota-repaso">${notaRepaso(visto)}</div></div>` : ''}
       ${indiceAnios.length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Qué marcaba nuestro índice de riesgo</h3>
         <div class="chips">${indiceAnios.map(r=>`<a class="chip" href="#/episodio/${r.anio}">${icono(ESTL2[r.estado][0])} ${r.anio}: ${nf(r.indice,0)}/100</a>`).join('')}</div>
         <div class="nota">Calculado después, con los datos oficiales de cada año (prueba histórica). Un clic muestra qué marcaba cada indicador.</div></div>` : ''}
@@ -912,7 +1059,8 @@ function mostrarEpisodio(id){
     if (rv) rv.addEventListener('click', ()=>{ document.getElementById('graficos-ep').hidden = false; rv.remove(); dibujar(); });
     document.getElementById('btn-visto').addEventListener('click', ev=>{
       const ya = !vistos()[e.id]; marcarVisto(e.id, ya);
-      ev.target.setAttribute('aria-pressed', ya); ev.target.textContent = ya ? '✓ Visto' : 'Marcar como visto'; });
+      ev.target.setAttribute('aria-pressed', ya); ev.target.textContent = ya ? '✓ Visto' : 'Marcar como visto';
+      const nr = document.getElementById('nota-repaso'); if (nr) nr.innerHTML = notaRepaso(ya); });
     const sg = document.getElementById('btn-siguiente');
     if (sg) sg.addEventListener('click', ()=>marcarVisto(e.id, true));
     contador(C);
@@ -1205,7 +1353,8 @@ async function mostrarNovedades(){
 }
 
 function exportarAvance(){
-  const datos = {app:'economista-boliviano', v:1, exportado:hoyISO(), novedades:(estadoNov()||{vistos:{}}).vistos, episodios:vistos()};
+  const datos = {app:'economista-boliviano', v:1, exportado:hoyISO(), novedades:(estadoNov()||{vistos:{}}).vistos, episodios:vistos(),
+                 repaso:estadoRep()};
   const url = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 1)], {type:'application/json'}));
   const a = document.createElement('a'); a.href = url; a.download = `economista-avance-${hoyISO()}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 1000);
@@ -1227,8 +1376,9 @@ async function importarAvance(archivo){
     const s = estadoNov() || {v:1, vistos:{}, desde:hoyISO()};
     Object.assign(s.vistos, n); guardarNov(s);
     const v = Object.assign(vistos(), e); try { localStorage.setItem(LS_VISTOS, JSON.stringify(v)); } catch(_){}
-    avisoDeshacer(`Avance importado: ${Object.keys(n).length} novedades y ${Object.keys(e).length} episodios vistos.`);
-    catalogo().then(contador).catch(()=>{});
+    const est = estadoRep(), r = mezclarRepaso(est, d.repaso); guardarRep(est);
+    avisoDeshacer(`Avance importado: ${Object.keys(n).length} novedades, ${Object.keys(e).length} episodios vistos y ${r} preguntas de repaso.`);
+    catalogo().then(C=>{ contador(C); sincronizarRepaso(C); }).catch(()=>{});
     mostrarNovedades();
   } catch(err) { avisoDeshacer('No se pudo importar: ' + err.message); }
 }
@@ -1270,12 +1420,13 @@ document.addEventListener('change', ev=>{
 // otra pestaña marcó algo como visto: actualizar contadores
 addEventListener('storage', ev=>{
   if (ev.key === LS_NOV || ev.key === LS_VISTOS) { novedadesJSON().then(contadorHoy).catch(()=>{}); if (ruta().v==='hoy') mostrarNovedades(); }
+  if (ev.key === LS_REP || ev.key === LS_VISTOS) { catalogo().then(sincronizarRepaso).catch(()=>{}); if (ruta().v==='repaso') { SES = null; mostrarRepaso(); } }
 });
 novedadesJSON().then(N=>{ estadoInicial(N); contadorHoy(N); }).catch(()=>{});
 
-// Enrutador: #/hoy, #/episodios, #/episodio/1985, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
-const VISTAS = ['hoy','episodios','episodio','linea','hilos','mundo'];
-const NOMBRES = {hoy:'Pulso', episodios:'Episodios', episodio:'Episodio', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo'};
+// Enrutador: #/hoy, #/episodios, #/episodio/1985, #/repaso, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
+const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo'];
+const NOMBRES = {hoy:'Pulso', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo'};
 function ruta(){ const [v,id] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id}; }
 let primeraVez = true;
 function navegar(){
@@ -1287,6 +1438,7 @@ function navegar(){
   if (r.v==='hoy') { dibujarTodo(); mostrarNovedades(); }
   if (r.v==='episodios') mostrarEpisodios();
   if (r.v==='episodio') mostrarEpisodio(r.id);
+  if (r.v==='repaso') mostrarRepaso();
   if (r.v==='linea') mostrarLinea(r.id);
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
   document.title = NOMBRES[r.v] + ' · Economista Boliviano';

@@ -103,5 +103,19 @@
   "nacionalizacion-2006"
  ],
  "pregunta": "Después de la reforma de pensiones de 1996, ¿qué cree que pasó con el déficit fiscal del Estado entre 1997 y 2002: bajó, se mantuvo o subió?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué hacía la Ley de Capitalización?",
+   "respuesta": "Inversionistas privados pusieron capital nuevo en cinco empresas públicas a cambio de la mitad de sus acciones y de su manejo."
+  },
+  {
+   "pregunta": "¿Qué parte de los impuestos nacionales pasó a los municipios con la Participación Popular?",
+   "respuesta": "El 20 % de la recaudación nacional, repartido según la población de cada municipio."
+  },
+  {
+   "pregunta": "¿Qué costo fiscal duradero dejaron las reformas?",
+   "respuesta": "El costo de transición de la reforma de pensiones, que pesó en los déficits fiscales de fines de los 90 y comienzos de los 2000 (unos 4 % del PIB, según una estimación publicada en 2003)."
+  }
+ ],
  "estado": "borrador"
 }

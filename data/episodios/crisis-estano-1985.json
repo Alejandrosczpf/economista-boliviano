@@ -104,5 +104,15 @@
   "hiperinflacion-1985"
  ],
  "pregunta": "¿Qué cree que pasó con la producción de estaño de Bolivia entre 1985 y 1987, después del colapso del precio?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué hizo colapsar el mercado del estaño en octubre de 1985?",
+   "respuesta": "El Consejo Internacional del Estaño, que sostenía el precio comprando el metal, anunció que no podía pagar sus deudas. Además sobraba estaño en el mundo y había sustitutos, como los plásticos."
+  },
+  {
+   "pregunta": "¿Qué pasó con los trabajadores de COMIBOL?",
+   "respuesta": "Pasaron de unos 30.000 en 1985 a cerca de 7.000 en 1987. Muchos mineros relocalizados migraron a El Alto, las ciudades y el Chapare."
+  }
+ ],
  "estado": "borrador"
 }

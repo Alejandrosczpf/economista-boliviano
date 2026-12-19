@@ -103,5 +103,15 @@
   "nacionalizacion-2006"
  ],
  "pregunta": "Entre 1999 y 2003, ¿cree que el PIB de Bolivia cayó, se estancó o siguió creciendo como en los años 90?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué problemas económicos venían antes de la crisis política de 2003?",
+   "respuesta": "Desde 1999 la economía casi dejó de crecer, el déficit fiscal pasó del 7 % del PIB y en 2002 hubo una corrida de depósitos en los bancos."
+  },
+  {
+   "pregunta": "¿Qué disputa terminó en la renuncia de octubre de 2003?",
+   "respuesta": "Quién se quedaba con la renta del gas y por dónde exportarlo: la protesta contra exportar gas por un puerto chileno. Sánchez de Lozada renunció el 17 de octubre de 2003."
+  }
+ ],
  "estado": "borrador"
 }

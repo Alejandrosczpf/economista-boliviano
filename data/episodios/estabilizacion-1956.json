@@ -95,5 +95,15 @@
   "decreto-21060"
  ],
  "pregunta": "¿Qué cree que pasó con la inflación en los dos años siguientes al plan de estabilización de diciembre de 1956?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué medidas tuvo el plan de estabilización de diciembre de 1956?",
+   "respuesta": "Un solo tipo de cambio, el fin de casi todos los controles y salarios congelados por un año, con apoyo de EE.UU. y el FMI."
+  },
+  {
+   "pregunta": "¿Cuánto bajó la inflación con ese plan?",
+   "respuesta": "De 179 % en 1956 a 3 % en 1958."
+  }
+ ],
  "estado": "borrador"
 }

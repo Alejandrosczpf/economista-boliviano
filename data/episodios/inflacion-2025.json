@@ -105,5 +105,15 @@
   "decreto-21060"
  ],
  "pregunta": "¿Qué cree que pasó con la inflación en 2025, el último año completo con el dólar fijo en Bs 6,96?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué dos medidas grandes tomó el gobierno de Rodrigo Paz?",
+   "respuesta": "Quitó gran parte de la subvención a los combustibles, desde diciembre de 2025, y terminó con el tipo de cambio fijo el 29 de junio de 2026."
+  },
+  {
+   "pregunta": "¿Cómo se calcula desde entonces el dólar oficial?",
+   "respuesta": "Cada día, con las compras reales de dólares. El primero fue de Bs 9,73."
+  }
+ ],
  "estado": "borrador"
 }

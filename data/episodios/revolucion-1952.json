@@ -103,5 +103,15 @@
   "crisis-estano-1985"
  ],
  "pregunta": "¿Qué cree que pasó con la producción de estaño en los años que siguieron a la nacionalización de las minas?",
+ "repaso": [
+  {
+   "pregunta": "¿Cuáles fueron las tres grandes medidas de la Revolución de 1952?",
+   "respuesta": "El voto universal (julio de 1952), la nacionalización de las grandes minas (octubre de 1952) y la Reforma Agraria (agosto de 1953)."
+  },
+  {
+   "pregunta": "¿Qué pasó con el número de votantes?",
+   "respuesta": "Pasó de unos 200.000 a casi un millón."
+  }
+ ],
  "estado": "borrador"
 }

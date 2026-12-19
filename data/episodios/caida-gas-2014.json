@@ -95,5 +95,15 @@
   "tipo-cambio-fijo-2011"
  ],
  "pregunta": "¿Qué cree que pasó con las reservas internacionales de Bolivia entre 2014 y 2016?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué la caída del petróleo en 2014 golpeó a Bolivia, si lo que vendía era gas?",
+   "respuesta": "Porque el precio del gas que vendía a Brasil y Argentina estaba ligado por contrato al de derivados del petróleo."
+  },
+  {
+   "pregunta": "¿Qué son los déficits gemelos que aparecieron después?",
+   "respuesta": "El Estado gastaba más de lo que recaudaba (déficit fiscal) y el país pagaba al exterior más de lo que recibía (déficit de cuenta corriente). Por eso las reservas empezaron a caer."
+  }
+ ],
  "estado": "borrador"
 }

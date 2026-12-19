@@ -98,5 +98,15 @@
   "crisis-deuda-1982"
  ],
  "pregunta": "¿Qué cree que pasó con el precio oficial del dólar en Bolivia entre 2012 y 2025?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué fue el gasolinazo de diciembre de 2010?",
+   "respuesta": "Una subida de golpe de la gasolina y el diésel, hasta 83 %, que se anuló cinco días después por las protestas."
+  },
+  {
+   "pregunta": "¿Qué hacía falta para mantener el dólar fijo en Bs 6,96?",
+   "respuesta": "Tener reservas suficientes para venderlo a ese precio."
+  }
+ ],
  "estado": "borrador"
 }

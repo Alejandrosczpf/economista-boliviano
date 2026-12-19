@@ -18,6 +18,8 @@ BASE = {
     "fuentes": [{"cita": "Sachs (1987)", "url": "https://example.org/a"},
                 {"cita": "Banco Mundial", "url": "https://example.org/b"}],
     "estado": "borrador", "relacionados": [],
+    "repaso": [{"pregunta": "¿Cómo se financió el déficit?", "respuesta": "Con emisión de dinero."},
+               {"pregunta": "¿Qué pasó con los precios entre 1982 y 1985?", "respuesta": "Se multiplicaron miles de veces."}],
 }
 
 

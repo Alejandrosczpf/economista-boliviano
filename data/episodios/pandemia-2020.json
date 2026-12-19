@@ -100,5 +100,15 @@
   "escasez-dolares-2023"
  ],
  "pregunta": "¿Qué cree que pasó con el PIB de Bolivia en 2020 y en 2021?",
+ "repaso": [
+  {
+   "pregunta": "¿Cuánto cayó el PIB en 2020 y por qué hay dos cifras?",
+   "respuesta": "8,7 % según la cifra que informó el INE y 12,7 % según las series que hoy publican el Banco Mundial y el FMI."
+  },
+  {
+   "pregunta": "¿Hasta dónde llegó el déficit fiscal en 2020?",
+   "respuesta": "A 11 % del PIB, con bonos y un crédito de emergencia del FMI."
+  }
+ ],
  "estado": "borrador"
 }

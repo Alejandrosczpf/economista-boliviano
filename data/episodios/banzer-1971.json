@@ -89,5 +89,15 @@
   "hiperinflacion-1985"
  ],
  "pregunta": "Entre 1971 y 1979, cuando los precios de lo que Bolivia exportaba estaban altos, ¿qué cree que pasó con la deuda del país como porcentaje del PIB: bajó, se mantuvo o subió?",
+ "repaso": [
+  {
+   "pregunta": "¿Cómo cubrió el gobierno de Banzer la diferencia entre lo que gastaba y lo que recaudaba?",
+   "respuesta": "Con préstamos del exterior, que entonces eran fáciles de conseguir. La deuda externa pública de 1980 fue 4,6 veces la de 1970."
+  },
+  {
+   "pregunta": "¿Por qué esa bonanza dejó a Bolivia vulnerable?",
+   "respuesta": "Porque dependía de precios altos del estaño y del petróleo y del crédito externo. Cuando cayeron, en 1979-1982, quedó la deuda como herencia."
+  }
+ ],
  "estado": "borrador"
 }

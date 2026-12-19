@@ -76,5 +76,15 @@
   "guerra-chaco-1932"
  ],
  "pregunta": "¿Qué cree que pasó con la producción de estaño en los años después de que el tren Arica-La Paz empezó a funcionar en 1913?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué reconoció Bolivia en el tratado de 1904?",
+   "respuesta": "La soberanía chilena sobre su antiguo litoral."
+  },
+  {
+   "pregunta": "¿Qué recibió Bolivia a cambio?",
+   "respuesta": "El ferrocarril Arica-La Paz, 300.000 libras esterlinas, que Chile asumiera ciertas deudas bolivianas y el libre tránsito comercial por territorio y puertos chilenos."
+  }
+ ],
  "estado": "borrador"
 }

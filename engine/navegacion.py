@@ -13,6 +13,7 @@ ICONOS = {
     "hoy": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
     "linea": '<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 5v3M12 16v3M18 5v3"/>',
     "episodios": '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/>',
+    "repaso": '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/>',
     "hilos": '<path d="M4 18c4-8 12-4 16-12"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="6" r="2"/><path d="M9 13l2 2M13 9l2 2"/>',
     "mundo": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
     "metodologia": '<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 8h6M9 12h6"/>',
@@ -26,6 +27,7 @@ PRINCIPALES = [
     ("hoy", "Hoy", "#/hoy", None),
     ("linea", "Línea de tiempo", "#/linea", 20),
     ("episodios", "Episodios", "#/episodios", None),
+    ("repaso", "Repasar", "#/repaso", None),
     ("hilos", "Lo que arrastramos", "#/hilos", 22),
     ("mundo", "Bolivia y el mundo", "#/mundo", 23),
 ]

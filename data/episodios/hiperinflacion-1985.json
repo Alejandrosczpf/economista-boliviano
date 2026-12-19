@@ -95,5 +95,19 @@
   "inflacion-2025"
  ],
  "pregunta": "Cuando los precios suben miles de por ciento al año, ¿qué cree que pasa con la cantidad de dinero que la gente quiere guardar en pesos?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué el gobierno terminó imprimiendo dinero entre 1982 y 1985?",
+   "respuesta": "Porque no le llegaban préstamos externos y los impuestos casi desaparecían: pagaba sus gastos con billetes que emitía el Banco Central."
+  },
+  {
+   "pregunta": "¿Qué es el efecto Olivera-Tanzi?",
+   "respuesta": "Con inflación alta, los impuestos se cobran tarde y valen cada vez menos: más inflación trae menos recaudación y más billetes."
+  },
+  {
+   "pregunta": "¿Qué hizo la gente con sus pesos?",
+   "respuesta": "Dejó de usarlos: el dinero amplio bajó de 27 % a 12 % del PIB entre 1982 y 1985."
+  }
+ ],
  "estado": "borrador"
 }

@@ -103,5 +103,15 @@
   "ypfb-1937"
  ],
  "pregunta": "¿Qué cree que pasó con la deuda del gobierno como porcentaje del PIB entre 2005 y 2007?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué dos cambios coincidieron hacia 2005-2006?",
+   "respuesta": "El perdón de gran parte de la deuda externa (HIPC y MDRI) y una parte mayor de la renta del gas para el Estado: el impuesto de 32 % de 2005 y el Decreto 28701 de 2006."
+  },
+  {
+   "pregunta": "¿Qué pasó con la deuda del gobierno central?",
+   "respuesta": "Bajó de 82,7 % del PIB en 2005 a 40,8 % en 2007."
+  }
+ ],
  "estado": "borrador"
 }

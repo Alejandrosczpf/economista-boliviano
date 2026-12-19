@@ -93,5 +93,19 @@
   "decreto-21060"
  ],
  "pregunta": "Entre 1978 y 1982 Bolivia pasó de dictadura a democracia. ¿Qué cree que pasó con el crecimiento de la economía en esos mismos años?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué faltaron dólares en Bolivia hacia 1982?",
+   "respuesta": "Subieron las tasas de interés en el mundo, los bancos dejaron de prestar a América Latina y hubo fuga de capitales por desconfianza en el peso y en los gobiernos."
+  },
+  {
+   "pregunta": "¿Qué fue la desdolarización de noviembre de 1982?",
+   "respuesta": "El gobierno de Siles Zuazo convirtió a pesos las deudas y los depósitos en dólares. Trajo pérdidas para los pequeños ahorristas y más fuga de capitales."
+  },
+  {
+   "pregunta": "Sin crédito externo, ¿cómo empezó a financiarse el gobierno y adónde llevó eso?",
+   "respuesta": "Imprimiendo dinero. Fue el camino a la hiperinflación."
+  }
+ ],
  "estado": "borrador"
 }

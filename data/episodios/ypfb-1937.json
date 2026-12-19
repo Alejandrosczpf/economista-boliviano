@@ -82,5 +82,15 @@
   "nacionalizacion-2006"
  ],
  "pregunta": "¿Qué cree que pasó con el índice de democracia de Bolivia cuando los militares tomaron el poder en 1936?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué el gobierno de Toro anuló la concesión de la Standard Oil?",
+   "respuesta": "La acusó de ocultar producción para no pagar impuestos; además había rechazo a la empresa por su papel durante la Guerra del Chaco."
+  },
+  {
+   "pregunta": "¿Cómo se cerró el conflicto con la Standard Oil?",
+   "respuesta": "En 1942 Bolivia aceptó pagarle 1,5 millones de dólares más intereses."
+  }
+ ],
  "estado": "borrador"
 }

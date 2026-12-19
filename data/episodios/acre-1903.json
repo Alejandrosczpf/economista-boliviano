@@ -87,5 +87,15 @@
   "guerra-chaco-1932"
  ],
  "pregunta": "¿Cuántas veces cree que creció la producción boliviana de goma entre 1890 y 1913?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué se rebelaron los caucheros del Acre contra Bolivia?",
+   "respuesta": "Porque Bolivia quiso cobrarles impuestos y entregó la administración de la región a capitalistas estadounidenses, en un territorio lejano y poco conectado donde la mayoría de los caucheros eran brasileños."
+  },
+  {
+   "pregunta": "¿Qué recibió Bolivia a cambio del Acre en el Tratado de Petrópolis?",
+   "respuesta": "2 millones de libras esterlinas, algunas tierras y la promesa de un ferrocarril (el Madeira-Mamoré). A cambio cedió unos 191.000 km² ricos en goma."
+  }
+ ],
  "estado": "borrador"
 }

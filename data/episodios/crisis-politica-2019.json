@@ -97,5 +97,15 @@
   "pandemia-2020"
  ],
  "pregunta": "¿Qué cree que pasó con el crecimiento económico de Bolivia en 2019, el año de la crisis electoral?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué antecedente de 2016 y 2017 está en el origen de la crisis de 2019?",
+   "respuesta": "En 2016 un referéndum rechazó, con 51,3 %, que Evo Morales pudiera volver a postular; en 2017 el Tribunal Constitucional lo habilitó igual."
+  },
+  {
+   "pregunta": "¿Qué pasó con las reservas internacionales durante 2019?",
+   "respuesta": "Siguieron cayendo: de 8.946 a 6.468 millones de dólares."
+  }
+ ],
  "estado": "borrador"
 }

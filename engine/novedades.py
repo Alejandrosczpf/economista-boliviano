@@ -34,8 +34,10 @@ MAX_EPISODIOS_SUELTOS = 3  # más que esto en un mismo día se agrupan en una so
 
 
 def _huella(ep: dict) -> str:
-    """Huella del contenido de un episodio: cambia si se corrige algo (para avisar "episodio corregido")."""
-    limpio = {k: v for k, v in ep.items() if not k.startswith("_")}
+    """Huella del contenido de un episodio: cambia si se corrige algo (para avisar "episodio corregido").
+
+    Las preguntas de repaso (sesión 27) no cuentan: son material para estudiar, no un cambio de lo que se leyó."""
+    limpio = {k: v for k, v in ep.items() if not k.startswith("_") and k != "repaso"}
     return hashlib.sha1(json.dumps(limpio, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:10]
 
 

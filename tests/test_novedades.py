@@ -106,3 +106,11 @@ def test_cambio_de_color_del_contexto_es_novedad():
     assert "semaforo:ara:2027-01-10" in ids and "datos:2027-01-10" not in ids
     it = next(i for i in n2["items"] if i["id"] == "semaforo:ara:2027-01-10")
     assert "no vota" in str(it) and "que vota en el índice" not in str(it)
+
+
+def test_preguntas_de_repaso_no_marcan_el_episodio_como_corregido():
+    from engine.novedades import _huella
+    ep = {"id": "x", "titulo": "T", "que_paso": "Algo."}
+    con = dict(ep, repaso=[{"pregunta": "¿a?", "respuesta": "b"}])
+    assert _huella(ep) == _huella(con)
+    assert _huella(ep) != _huella(dict(ep, que_paso="Otra cosa."))

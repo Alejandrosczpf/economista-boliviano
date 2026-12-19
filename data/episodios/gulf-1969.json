@@ -101,5 +101,15 @@
   "estabilizacion-1956"
  ],
  "pregunta": "¿Qué cree que pasó con la parte del petróleo en las exportaciones bolivianas cuando la Gulf empezó a exportar en los años 60?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué permiso dio Barrientos a la Gulf Oil?",
+   "respuesta": "Permiso para exportar petróleo y gas."
+  },
+  {
+   "pregunta": "¿Cómo se acordó pagar la nacionalización de la Gulf?",
+   "respuesta": "Unos 78,6 millones de dólares, pagados con el 25 % de las exportaciones de los campos nacionalizados."
+  }
+ ],
  "estado": "borrador"
 }

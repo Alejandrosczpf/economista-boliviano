@@ -96,5 +96,15 @@
   "caida-gas-2014"
  ],
  "pregunta": "¿Cuántas veces cree que se multiplicaron las reservas internacionales de Bolivia entre 2005 y 2014?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué explicó la bonanza de 2006-2014?",
+   "respuesta": "Precios internacionales altos de las materias primas, una parte mayor de la renta del gas para el Estado y más gas vendido a Brasil."
+  },
+  {
+   "pregunta": "¿Hasta dónde llegaron las reservas y qué riesgo quedó?",
+   "respuesta": "A unos US$ 15.000 millones en 2014. Pero el gas llegó a ser más de la mitad de lo exportado: la economía dependía más de un solo producto."
+  }
+ ],
  "estado": "borrador"
 }

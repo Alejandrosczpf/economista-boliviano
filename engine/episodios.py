@@ -8,12 +8,15 @@ Reglas que el validador hace cumplir (las mismas en las pruebas y en el pull req
 - al menos dos fuentes con enlace;
 - cada cifra clave: si dice de qué serie sale ("serie"), su valor debe coincidir con esa serie en ese año
   (data/historico/ o las series anuales del robot); si no, debe traer su propia fuente con enlace;
-- los hilos ("lo que arrastramos") y los episodios relacionados deben existir.
+- los hilos ("lo que arrastramos") y los episodios relacionados deben existir;
+- 2 o 3 preguntas de repaso (sesión 27) con su respuesta; la respuesta no trae datos nuevos: cada número que
+  menciona tiene que estar en el propio episodio (texto o cifras clave).
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 
 from engine import largo_plazo
 
@@ -37,8 +40,10 @@ HILOS = {
 
 ESTADOS = ("borrador", "revisado")
 OBLIGATORIOS = ("id", "anio_inicio", "anio_fin", "titulo", "en_1_minuto", "carriles", "que_paso", "causas",
-                "consecuencias", "hilos", "cifras", "fuentes", "estado")
+                "consecuencias", "hilos", "cifras", "fuentes", "estado", "repaso")
 MAX_TITULO, MAX_MINUTO = 90, 700
+REPASO_MIN, REPASO_MAX, MAX_PREGUNTA, MAX_RESPUESTA = 2, 3, 160, 320
+_NUM = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?")
 
 
 def _es_url(u) -> bool:
@@ -57,6 +62,46 @@ def coincide(valor: float, referencia: float, tolerancia: float | None = None) -
     """Por defecto: 3 % del valor de la serie, y al menos 0,5 (para tasas chicas)."""
     tol = tolerancia if tolerancia is not None else max(0.5, 0.03 * abs(referencia))
     return abs(valor - referencia) <= tol
+
+
+def numeros(texto: str) -> list[tuple[float, int]]:
+    """Números escritos en español (11.750 / 8,7 / 1985) como (valor, decimales)."""
+    out = []
+    for m in _NUM.findall(texto or ""):
+        entero, _, dec = m.replace(".", "").partition(",")
+        out.append((float(f"{entero}.{dec}" if dec else entero), len(dec)))
+    return out
+
+
+def numeros_del_episodio(ep: dict) -> list[float]:
+    textos = [ep.get(k) or "" for k in ("titulo", "en_1_minuto", "que_paso", "pregunta")]
+    textos += list(ep.get("causas") or []) + list(ep.get("consecuencias") or [])
+    textos += [str(c.get("texto", "")) for c in ep.get("cifras") or []]
+    pool = [v for t in textos for v, _ in numeros(t)]
+    pool += [float(c[k]) for c in ep.get("cifras") or [] for k in ("valor", "anio") if isinstance(c.get(k), (int, float))]
+    return pool + [float(ep[k]) for k in ("anio_inicio", "anio_fin") if isinstance(ep.get(k), int)]
+
+
+def validar_repaso(ep: dict) -> list[str]:
+    rep = ep.get("repaso")
+    if not isinstance(rep, list) or not REPASO_MIN <= len(rep) <= REPASO_MAX:
+        return [f"hacen falta de {REPASO_MIN} a {REPASO_MAX} preguntas de repaso"]
+    e, pool = [], numeros_del_episodio(ep)
+    for i, r in enumerate(rep, 1):
+        q, a = (r.get("pregunta"), r.get("respuesta")) if isinstance(r, dict) else (None, None)
+        if not isinstance(q, str) or "¿" not in q or not q.rstrip().endswith("?"):
+            e.append(f"repaso {i}: la pregunta debe llevar ¿...?")
+        elif len(q) > MAX_PREGUNTA:
+            e.append(f"repaso {i}: pregunta de {len(q)} caracteres (máximo {MAX_PREGUNTA})")
+        if not isinstance(a, str) or not a.strip():
+            e.append(f"repaso {i}: falta la respuesta")
+            continue
+        if len(a) > MAX_RESPUESTA:
+            e.append(f"repaso {i}: respuesta de {len(a)} caracteres (máximo {MAX_RESPUESTA})")
+        for v, d in numeros(a):
+            if not any(abs(round(n, d) - v) < 1e-9 for n in pool):
+                e.append(f"repaso {i}: el número {v:g} de la respuesta no está en el episodio")
+    return e
 
 
 def validar(ep: dict, ids: set[str] | None = None, recientes: dict | None = None) -> list[str]:
@@ -96,6 +141,7 @@ def validar(ep: dict, ids: set[str] | None = None, recientes: dict | None = None
         existe = largo_plazo.leer_serie(sid) or (recientes is not None and largo_plazo.anual(recientes.get(sid)))
         if not existe:
             e.append(f"serie para el gráfico inexistente o sin datos anuales: {sid}")
+    e += validar_repaso(ep)
     if ids is not None:
         e += [f"episodio relacionado inexistente: {r}" for r in ep.get("relacionados", []) if r not in ids]
     return e
@@ -184,6 +230,8 @@ def markdown(eps: list[dict], revision: dict[str, list[str]] | None = None) -> s
                    "**Cifras clave**" + "\n" + lista(cifras)]
         if ep.get("pregunta"):
             partes.append(f"**Prediga antes de ver:** {ep['pregunta']}")
+        if ep.get("repaso"):
+            partes.append("**Preguntas de repaso**" + "\n" + lista(f"{r['pregunta']} → {r['respuesta']}" for r in ep["repaso"]))
         partes.append("**Fuentes**" + "\n" + lista(f"[{f['cita']}]({f['url']})" for f in ep["fuentes"]))
     return "\n\n".join(partes) + "\n"
 

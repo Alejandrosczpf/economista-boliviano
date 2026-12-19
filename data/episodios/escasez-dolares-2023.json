@@ -100,5 +100,15 @@
   "crisis-2003"
  ],
  "pregunta": "¿Qué cree que pasó con los dólares (divisas) del Banco Central entre 2014 y 2024?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué el Banco Central se quedó casi sin dólares en 2023?",
+   "respuesta": "Por años de déficits fiscales financiados en parte con reservas y créditos del BCB, la caída del gas exportado y la subvención a combustibles importados, con el tipo de cambio fijo."
+  },
+  {
+   "pregunta": "¿Cuántas divisas tenía el BCB a fines de 2024 y cuánto costaba el dólar paralelo?",
+   "respuesta": "Apenas 47 millones de dólares. El paralelo rondaba Bs 11, frente a los Bs 6,96 oficiales."
+  }
+ ],
  "estado": "borrador"
 }

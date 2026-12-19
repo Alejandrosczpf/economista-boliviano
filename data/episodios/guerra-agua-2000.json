@@ -100,5 +100,15 @@
   "nacionalizacion-2006"
  ],
  "pregunta": "Si a una familia le suben la tarifa del agua un 35 % con la economía estancada, ¿qué cree que pasó con el apoyo a la concesión privada en Cochabamba?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué desató la Guerra del Agua en Cochabamba?",
+   "respuesta": "La entrega del servicio de agua a Aguas del Tunari y la subida de tarifas de enero de 2000, en promedio 35 %, antes de mejorar el servicio."
+  },
+  {
+   "pregunta": "¿Cómo terminó el conflicto?",
+   "respuesta": "En abril de 2000 el gobierno rescindió el contrato, el servicio volvió a SEMAPA y se cambió la ley de agua."
+  }
+ ],
  "estado": "borrador"
 }

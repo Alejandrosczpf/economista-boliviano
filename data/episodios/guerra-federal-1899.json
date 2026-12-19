@@ -90,5 +90,15 @@
   "gran-depresion-1929"
  ],
  "pregunta": "¿Qué cree que pasó con la producción de plata y con la de estaño entre 1900 y 1913?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué cambió con la Guerra Federal?",
+   "respuesta": "La Paz pasó a ser la sede del Ejecutivo y del Legislativo; Sucre siguió siendo la capital."
+  },
+  {
+   "pregunta": "¿Qué cambio económico acompañó ese traslado?",
+   "respuesta": "El paso de una economía basada en la plata a otra basada en el estaño."
+  }
+ ],
  "estado": "borrador"
 }

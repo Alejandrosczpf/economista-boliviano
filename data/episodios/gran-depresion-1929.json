@@ -100,5 +100,15 @@
   "crisis-estano-1985"
  ],
  "pregunta": "¿Qué cree que pasó con la producción de estaño de Bolivia entre 1929 y 1933?",
+ "repaso": [
+  {
+   "pregunta": "¿Por qué la Gran Depresión golpeó tan fuerte a Bolivia?",
+   "respuesta": "Porque su economía y los ingresos del Estado dependían del estaño, cuyo precio y demanda se desplomaron desde 1929."
+  },
+  {
+   "pregunta": "¿Qué hizo el Estado con su deuda externa?",
+   "respuesta": "Dejó de pagarla en 1931, con menos divisas e impuestos. La cesación de pagos duró hasta el acuerdo de 1948."
+  }
+ ],
  "estado": "borrador"
 }

@@ -102,5 +102,15 @@
   "bonanza-2006"
  ],
  "pregunta": "¿Qué parte de lo que Bolivia exportaba cree que era gas en 1999, cuando arrancó el gasoducto a Brasil, y cuál seis años después?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué cambió el gasoducto a Brasil en las exportaciones bolivianas?",
+   "respuesta": "El gas pasó de ser el 3 % de lo exportado en 1999 al 42 % en 2005; desde 2003 fue el principal grupo de exportación."
+  },
+  {
+   "pregunta": "¿Qué riesgo trajo depender de ese contrato?",
+   "respuesta": "Depender de un comprador principal: Brasil."
+  }
+ ],
  "estado": "borrador"
 }

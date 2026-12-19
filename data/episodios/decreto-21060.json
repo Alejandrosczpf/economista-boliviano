@@ -93,5 +93,15 @@
   "estabilizacion-1956"
  ],
  "pregunta": "Después del DS 21060, ¿cuánto tiempo cree que tardó la inflación en bajar: semanas, meses o años?",
+ "repaso": [
+  {
+   "pregunta": "¿Qué medidas tomó el Decreto 21060 de agosto de 1985?",
+   "respuesta": "Unificó el tipo de cambio, subió los precios de los carburantes, congeló salarios e inversión del sector público y liberó precios, importaciones e intereses."
+  },
+  {
+   "pregunta": "¿Qué tan rápido bajó la inflación y a qué costo?",
+   "respuesta": "La inflación de fin de año bajó de 8.171 % (1985) a 65 % (1986) y 11 % (1987). El costo: salarios más bajos y despidos en el Estado, sobre todo en COMIBOL."
+  }
+ ],
  "estado": "borrador"
 }
