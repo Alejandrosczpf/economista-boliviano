@@ -1,0 +1,51 @@
+{
+ "id": "desigualdad",
+ "titulo": "Tierras y votos se repartieron en 1952; la desigualdad del ingreso bajó desde 2000",
+ "en_1_minuto": "Hasta 1952 la tierra estaba concentrada en grandes haciendas y para votar había que saber leer y tener bienes. La Revolución de 1952 dio el voto a todos y la Reforma Agraria de 1953 repartió tierras. Los años de educación promedio subieron sin pausa durante el siglo XX. La desigualdad del ingreso, medida con las encuestas de hogares que recoge el Banco Mundial, llegó a su punto más alto alrededor de 2000 y bajó mucho en las dos décadas siguientes.",
+ "series": [
+  "wb_gini",
+  "clio_educacion"
+ ],
+ "hoy": [
+  "pib_proy",
+  "inflacion_12m"
+ ],
+ "empeora": [
+  {
+   "texto": "Una crisis que golpee más a quienes trabajan por su cuenta",
+   "indicador": "pib_proy"
+  },
+  {
+   "texto": "Inflación alta, que se come los ingresos de quienes no pueden protegerse",
+   "indicador": "inflacion_12m"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Más años de educación para todos (ver el gráfico)"
+  },
+  {
+   "texto": "Crecimiento que cree empleo asalariado",
+   "indicador": "pib_proy"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Banco Mundial, World Development Indicators: índice de Gini (SI.POV.GINI)",
+   "url": "https://data.worldbank.org/indicator/SI.POV.GINI?locations=BO"
+  },
+  {
+   "cita": "Clio Infra: años promedio de educación, Bolivia (CC BY-SA 4.0)",
+   "url": "https://doi.org/10.34894/KV6ASD"
+  },
+  {
+   "cita": "Decreto Ley 3464 de Reforma Agraria, 2 de agosto de 1953 (Lexivox)",
+   "url": "https://www.lexivox.org/norms/BO-DL-3464.xhtml"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study (sección sobre 1946-1952: tierra, elecciones de 1951, 9 de abril)",
+   "url": "https://countrystudies.us/bolivia/18.htm"
+  }
+ ],
+ "estado": "borrador"
+}

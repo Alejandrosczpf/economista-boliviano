@@ -28,7 +28,7 @@ PRINCIPALES = [
     ("linea", "Línea de tiempo", "#/linea", 20),
     ("episodios", "Episodios", "#/episodios", None),
     ("repaso", "Repasar", "#/repaso", None),
-    ("hilos", "Lo que arrastramos", "#/hilos", 22),
+    ("hilos", "Lo que arrastramos", "#/hilos", None),
     ("mundo", "Bolivia y el mundo", "#/mundo", 23),
 ]
 SECUNDARIAS = [

@@ -1,0 +1,53 @@
+{
+ "id": "inflacion",
+ "titulo": "Cuando el Estado pagó con billetes, la gente dejó de usar pesos",
+ "en_1_minuto": "Las inflaciones más altas de Bolivia vinieron con un Estado que gastaba mucho más de lo que recaudaba: después de 1952 y, en el extremo, entre 1982 y 1985, cuando el gobierno pagaba sus gastos imprimiendo billetes. La gente se defendió dejando de usar pesos: el dinero que guardaba en moneda nacional se achicó. Las estabilizaciones de 1956 y de 1985 cortaron la inflación en poco tiempo, pero la confianza volvió despacio, como muestra el dinero en sentido amplio. En 2025 la inflación volvió a ser la más alta desde 1988.",
+ "series": [
+  "clio_inflacion",
+  "wb_dinero_amplio_pib"
+ ],
+ "hoy": [
+  "inflacion_12m",
+  "inflacion_mensual",
+  "credito_gobierno"
+ ],
+ "empeora": [
+  {
+   "texto": "Que el Banco Central siga prestando al Estado",
+   "indicador": "credito_gobierno"
+  },
+  {
+   "texto": "Una inflación mensual que se acelera",
+   "indicador": "inflacion_mensual"
+  },
+  {
+   "texto": "Un dólar paralelo que se dispara, señal de que la gente huye de la moneda",
+   "indicador": "brecha"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Una inflación anual que sigue bajando",
+   "indicador": "inflacion_12m"
+  },
+  {
+   "texto": "Un déficit más chico, que no necesite emisión",
+   "indicador": "deficit_fiscal"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Clio Infra: inflación, Bolivia (CC BY-SA 4.0)",
+   "url": "https://doi.org/10.34894/MMUGQL"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "Sachs, J. (1986). The Bolivian Hyperinflation and Stabilization. NBER Working Paper 2073",
+   "url": "https://ideas.repec.org/p/nbr/nberwo/2073.html"
+  }
+ ],
+ "estado": "borrador"
+}

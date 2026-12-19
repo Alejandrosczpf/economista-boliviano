@@ -465,6 +465,30 @@
    "max_salto_pct": null,
    "frescura_dias": 800,
    "rezago_dias": 120
+  },
+  {
+   "id": "wb_empleo_vulnerable",
+   "nombre": "Empleo vulnerable: cuenta propia y familiares sin pago (OIT, Banco Mundial)",
+   "unidad": "% del empleo total",
+   "fuente": "Banco Mundial SL.EMP.VULN.ZS (estimación modelada de la OIT)",
+   "min": 0,
+   "max": 100,
+   "frecuencia": "anual",
+   "max_salto_pct": null,
+   "frescura_dias": 800,
+   "rezago_dias": 120
+  },
+  {
+   "id": "wb_gini",
+   "nombre": "Desigualdad del ingreso: índice de Gini (Banco Mundial)",
+   "unidad": "Gini de 0 a 100",
+   "fuente": "Banco Mundial SI.POV.GINI (encuestas de hogares)",
+   "min": 0,
+   "max": 100,
+   "frecuencia": "anual",
+   "max_salto_pct": null,
+   "frescura_dias": 1100,
+   "rezago_dias": 365
   }
  ]
 }

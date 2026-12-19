@@ -1,0 +1,57 @@
+{
+ "id": "deuda",
+ "titulo": "Bolivia se endeudó en los años de crédito fácil y dejó de pagar en las crisis",
+ "en_1_minuto": "En los años veinte y en los setenta, el crédito externo llegó fácil. Cuando cayeron los precios de las exportaciones o subieron las tasas de interés en el mundo, pagar se volvió imposible: Bolivia dejó de pagar en 1931 y en 1984. El alivio de deuda de los años 2000 (las iniciativas HIPC y MDRI) bajó mucho la carga, pero con los déficits desde 2014 la deuda volvió a subir.",
+ "series": [
+  "clio_deuda_pib",
+  "fmi_weo_deuda"
+ ],
+ "hoy": [
+  "embi",
+  "brecha_fiscal",
+  "ara"
+ ],
+ "empeora": [
+  {
+   "texto": "Un riesgo país alto, que encarece los préstamos",
+   "indicador": "embi"
+  },
+  {
+   "texto": "Deuda que crece más rápido que la economía",
+   "indicador": "brecha_fiscal"
+  },
+  {
+   "texto": "Mucha deuda externa que vence pronto frente a las reservas",
+   "indicador": "ara"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Un riesgo país que baja",
+   "indicador": "embi"
+  },
+  {
+   "texto": "Una economía que crece más rápido que la tasa de interés de la deuda",
+   "indicador": "pib_proy"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Clio Infra: deuda del gobierno central, Bolivia (CC BY-SA 4.0)",
+   "url": "https://doi.org/10.34894/1VZHBY"
+  },
+  {
+   "cita": "Manuel E. Contreras, \"Debt, Taxes, and War: The Political Economy of Bolivia, c. 1920-1935\", Journal of Latin American Studies 22, 1990",
+   "url": "https://www.cambridge.org/core/journals/journal-of-latin-american-studies/article/debt-taxes-and-war-the-political-economy-of-bolivia-c-19201935/3B68B193633EFE25118E10F94BBAE538"
+  },
+  {
+   "cita": "Foreign Relations of the United States 1948, vol. IX, doc. 242: \"These bonds have been in default since 1931\"",
+   "url": "https://history.state.gov/historicaldocuments/frus1948v09/d242"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  }
+ ],
+ "estado": "borrador"
+}

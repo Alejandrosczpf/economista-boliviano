@@ -1,0 +1,50 @@
+{
+ "id": "instituciones",
+ "titulo": "Las crisis políticas y las económicas se alimentaron entre sí",
+ "en_1_minuto": "La historia boliviana alterna gobiernos estables con períodos de golpes, renuncias y elecciones anuladas: entre 1978 y 1982 hubo nueve jefes de Estado en cuatro años. Las crisis económicas y las políticas se alimentaron entre sí: la falta de dólares de 1982, la renuncia presidencial de 2003 tras años de estancamiento y las elecciones anuladas de 2019. Desde 1982 no hubo más gobiernos militares, y el índice de democracia Polity2 pasó a valores positivos.",
+ "series": [
+  "clio_polity2"
+ ],
+ "hoy": [
+  "embi"
+ ],
+ "empeora": [
+  {
+   "texto": "Conflictos que paralizan la economía, como bloqueos y huelgas"
+  },
+  {
+   "texto": "Desconfianza en las elecciones y en los tribunales"
+  },
+  {
+   "texto": "Un riesgo país que sube por la incertidumbre política",
+   "indicador": "embi"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Cambios de gobierno por elecciones que todos aceptan"
+  },
+  {
+   "texto": "Reglas económicas que se mantienen entre un gobierno y otro"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Clio Infra: índice de democracia Polity2, Bolivia (CC BY-SA 4.0)",
+   "url": "https://doi.org/10.34894/NSARFE"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "CIDOB, Biografías de líderes políticos: Gonzalo Sánchez de Lozada",
+   "url": "https://www.cidob.org/biografias_lideres_politicos/america_del_sur/bolivia/gonzalo_sanchez_de_lozada"
+  },
+  {
+   "cita": "Ley 1266 de régimen excepcional y transitorio para la realización de elecciones generales, 24 de noviembre de 2019, en Lexivox",
+   "url": "https://www.lexivox.org/norms/BO-L-N1266.xhtml"
+  }
+ ],
+ "estado": "borrador"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "territorio",
+ "titulo": "Bolivia perdió el mar, el Acre y gran parte del Chaco",
+ "en_1_minuto": "En poco más de medio siglo Bolivia perdió su litoral, ocupado por Chile en la Guerra del Pacífico y reconocido como chileno en 1904; el Acre, cedido a Brasil en 1903, y la mayor parte del Chaco en disputa con Paraguay tras la guerra de 1932 a 1935. En los tratados con Brasil y con Chile, las compensaciones fueron dinero y ferrocarriles. Sin costa propia, el comercio exterior pasa por puertos y rutas de los vecinos, y dos de ellos, Brasil y Argentina, fueron los compradores del gas.",
+ "series": [],
+ "hoy": [],
+ "empeora": [
+  {
+   "texto": "Conflictos o bloqueos en las rutas y los puertos por donde sale el comercio"
+  },
+  {
+   "texto": "Que los vecinos compren menos o cambien las condiciones de tránsito"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Acuerdos de tránsito y transporte que abaraten sacar los productos"
+  },
+  {
+   "texto": "Compradores nuevos, además de los vecinos"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Tratado de Petrópolis, 17 de noviembre de 1903 (texto en portugués, Wikisource)",
+   "url": "https://pt.wikisource.org/wiki/Tratado_de_Petrópolis"
+  },
+  {
+   "cita": "Tratado de Paz y Amistad entre Chile y Bolivia, 20 de octubre de 1904 (texto en Wikisource)",
+   "url": "https://es.wikisource.org/wiki/Tratado_de_Paz_y_Amistad_entre_Chile_y_Bolivia"
+  },
+  {
+   "cita": "Library of Congress, Bolivia: A Country Study, \"The Chaco War\"",
+   "url": "https://countrystudies.us/bolivia/15.htm"
+  }
+ ],
+ "estado": "borrador"
+}

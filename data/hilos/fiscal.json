@@ -1,0 +1,52 @@
+{
+ "id": "fiscal",
+ "titulo": "En casi todas las crisis, el Estado gastaba más de lo que recaudaba",
+ "en_1_minuto": "Las grandes crisis bolivianas tuvieron un Estado que gastaba más de lo que recaudaba y que cubrió la diferencia con deuda externa, con el Banco Central o con ambos: los préstamos de los años setenta, los billetes de 1982 a 1985 y los déficits desde 2014, pagados con reservas y créditos del BCB. Los ajustes llegaron de golpe, ya en plena crisis: en 1956, en 1985 y en 2025. Los años con superávit coincidieron con precios altos del gas y los minerales.",
+ "series": [
+  "fmi_weo_balance",
+  "fmi_weo_deuda",
+  "clio_deuda_pib"
+ ],
+ "hoy": [
+  "deficit_fiscal",
+  "brecha_fiscal",
+  "credito_gobierno"
+ ],
+ "empeora": [
+  {
+   "texto": "Que el déficit se siga cubriendo con créditos del Banco Central",
+   "indicador": "credito_gobierno"
+  },
+  {
+   "texto": "Que la deuda crezca más rápido que la economía",
+   "indicador": "brecha_fiscal"
+  },
+  {
+   "texto": "Que caigan los ingresos del gas sin otros que los reemplacen"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Que el déficit baje",
+   "indicador": "deficit_fiscal"
+  },
+  {
+   "texto": "Que el Estado se financie a plazos largos y no con emisión del Banco Central"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "FMI, World Economic Outlook (DataMapper): saldo fiscal del gobierno general (GGXCNL_NGDP)",
+   "url": "https://www.imf.org/external/datamapper/GGXCNL_NGDP@WEO/BOL"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "FMI, Comunicado 25/018: concluye la consulta del Artículo IV de 2024 con Bolivia",
+   "url": "https://www.imf.org/en/news/articles/2025/01/28/pr25018-bolivia-imf-executive-board-concludes-2024-article-iv-consultation-with-bolivia"
+  }
+ ],
+ "estado": "borrador"
+}

@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import alerta_panel, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, historia, largo_plazo, memoria, novedades, paginas
+from engine import alerta_panel, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -129,6 +129,10 @@ def main(argv=None) -> dict:
     revision = episodios.revisar(recientes=series)
     publicados = [ep for ep in episodios.cargar() if not revision.get(ep.get("id"))]
     episodios.guardar(publicados, recientes=series, contratos=contratos)
+    # Lo que arrastramos (sesión 22): hilos que cruzan la historia; solo los que pasan la revisión
+    rev_hilos = hilos.revisar(recientes=series)
+    hilos.guardar([h for h in hilos.cargar() if not rev_hilos.get(h["id"])], publicados, recientes=series,
+                  contratos=contratos)
     # Novedades del día (sesión 21b): solo cambios respecto de la corrida anterior, para marcar como vistos
     novedades.guardar(novedades.actualizar(pul, publicados, novedades.leer(), a.hoy))
     # Comparación de modelos fuera de muestra (sesión 25): ¿hay uno mejor que el índice? (reports/modelos.md)

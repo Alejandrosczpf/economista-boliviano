@@ -1,0 +1,44 @@
+{
+ "id": "informalidad",
+ "titulo": "La mayoría trabaja por su cuenta o en negocios familiares, y eso cambia lento",
+ "en_1_minuto": "Gran parte de los bolivianos trabaja por su cuenta o ayuda en un negocio familiar sin sueldo. La OIT llama a eso empleo vulnerable: suele no tener contrato ni seguridad social. Según la serie de la OIT que publica el Banco Mundial, bajó desde 1991, pero sigue siendo la mayoría del empleo. Las crisis empujaron a más gente a ese mundo: tras el colapso del estaño de 1985, miles de mineros de COMIBOL dejaron las minas y migraron a El Alto, a las ciudades y al Chapare.",
+ "series": [
+  "wb_empleo_vulnerable"
+ ],
+ "hoy": [
+  "pib_proy"
+ ],
+ "empeora": [
+  {
+   "texto": "Una economía que se achica",
+   "indicador": "pib_proy"
+  },
+  {
+   "texto": "Crisis que cierran empleos asalariados, como el cierre de minas de 1985 o la pandemia de 2020"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Crecimiento sostenido que cree empleo asalariado",
+   "indicador": "pib_proy"
+  },
+  {
+   "texto": "Que el empleo vulnerable siga bajando en la serie de la OIT (ver el gráfico)"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Banco Mundial, World Development Indicators: empleo vulnerable, estimación modelada de la OIT (SL.EMP.VULN.ZS)",
+   "url": "https://data.worldbank.org/indicator/SL.EMP.VULN.ZS?locations=BO"
+  },
+  {
+   "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+  },
+  {
+   "cita": "Cajías de la Vega, M. (2010). Crisis, diáspora y reconstitución de la memoria histórica de los mineros bolivianos: 1986-2003. Si Somos Americanos X(2)",
+   "url": "https://www.redalyc.org/pdf/3379/337930338003.pdf"
+  }
+ ],
+ "estado": "borrador"
+}

@@ -229,6 +229,16 @@ kbd{font:inherit;font-size:11px;border:1px solid currentColor;border-radius:4px;
 details.repaso-q{border-top:1px solid var(--line);padding:8px 0}
 details.repaso-q summary{cursor:pointer;font-weight:600}
 details.repaso-q p{margin:6px 0 0}
+/* Lo que arrastramos (sesión 22) */
+.hilo-cond{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hilo-cond h4{margin:0 0 6px;font-size:14px}
+.hilo-cond ul,.hilo-hoy{margin:0;padding-left:18px}
+.hilo-cond li,.hilo-hoy li{margin:0 0 8px}
+.hilo-historia{list-style:none;padding:0;margin:0}
+.hilo-historia li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.hilo-historia li:first-child{border-top:0}
+.hilo-historia .anios{flex:none;width:88px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hilo-cond{grid-template-columns:1fr}}
 .causa-efecto{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start}
 .causa-efecto h3{margin:0 0 6px;font-size:15px}.causa-efecto ul{margin:0;padding-left:18px}
 .causa-efecto .flecha{font-size:28px;color:var(--text-muted);align-self:center}
@@ -979,9 +989,10 @@ function graficoAnual(el, s, a0, a1, b0, b1, titulo){
   let d = '';
   pts.forEach((p,i)=>{ d += `${i && p[0]-pts[i-1][0]===1 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`; });
   const bx0 = Math.max(ml, X(b0-0.5)), bx1 = Math.min(W-mr, X(b1+0.5));
+  const banda = b0 == null ? '' : `<rect x="${bx0.toFixed(1)}" y="${mt}" width="${Math.max(4,bx1-bx0).toFixed(1)}" height="${H-mt-mb}" fill="var(--warning)" opacity=".18"/>
+    <text x="${((bx0+bx1)/2).toFixed(1)}" y="${mt+12}" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">episodio</text>`;
   const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(titulo)}">
-    <rect x="${bx0.toFixed(1)}" y="${mt}" width="${Math.max(4,bx1-bx0).toFixed(1)}" height="${H-mt-mb}" fill="var(--warning)" opacity=".18"/>
-    <text x="${((bx0+bx1)/2).toFixed(1)}" y="${mt+12}" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">episodio</text>
+    ${banda}
     <g class="grid">${yt.map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('')}</g>
     <g class="axis">${yt.map(v=>`<text x="${ml-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${grande(v)}</text>`).join('')}
       ${xt.map(a=>`<text x="${X(a).toFixed(1)}" y="${H-8}" text-anchor="middle">${a}</text>`).join('')}</g>
@@ -1044,7 +1055,7 @@ function mostrarEpisodio(id){
         <div class="chips">${indiceAnios.map(r=>`<a class="chip" href="#/episodio/${r.anio}">${icono(ESTL2[r.estado][0])} ${r.anio}: ${nf(r.indice,0)}/100</a>`).join('')}</div>
         <div class="nota">Calculado después, con los datos oficiales de cada año (prueba histórica). Un clic muestra qué marcaba cada indicador.</div></div>` : ''}
       <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Lo que arrastramos desde aquí</h3>
-        <div class="chips">${e.hilos.map(h=>`<a class="chip" href="#/hilos">${esc(C.hilos[h]||h)}</a>`).join('')}</div></div>
+        <div class="chips">${e.hilos.map(h=>`<a class="chip" href="#/hilos/${h}">${esc(C.hilos[h]||h)}</a>`).join('')}</div></div>
       <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Fuentes</h3>
         <ul class="fuentes">${e.fuentes.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cita)}</a></li>`).join('')}</ul>
         <div class="nota">${e.estado==='borrador' ? 'Borrador: lo redactó una IA a partir de estas fuentes y otro agente verificó cada afirmación y cada cifra; las cifras atadas a una serie se comprueban solas en cada actualización. Falta la revisión de una persona.' : 'Revisado por una persona.'}</div></div>
@@ -1069,11 +1080,94 @@ function mostrarEpisodio(id){
 
 // Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
 const PROXIMAS = {
-  hilos: ['Lo que arrastramos', 22, ['Hilos que cruzan el siglo: dependencia de materias primas, déficit fiscal, escasez de dólares, informalidad, instituciones.',
-    'Cada hilo: su historia, cómo está hoy (enlazado al Pulso) y las condiciones que podrían empeorarlo o mejorarlo, sin predicciones.']],
   mundo: ['Bolivia y el mundo', 23, ['Análisis de incidencia: cuánto pesan en Bolivia los Estados Unidos, China, Brasil, Argentina, Chile, Perú y cada materia prima (comercio y relación estadística desde 1980).',
     'Precios de gas, petróleo, estaño, zinc, plata, oro y soya desde 1960.', 'Grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022) y su canal de transmisión hacia Bolivia.']],
 };
+// ---------- Lo que arrastramos (sesión 22): hilos que cruzan la historia ----------
+// Cada hilo junta sus episodios (en orden), gráficos de largo plazo, cómo está hoy (del Pulso) y las condiciones que
+// lo empeorarían o lo mejorarían, enlazadas a los indicadores del día. Los textos no llevan cifras: salen de los datos.
+let HIL = null;
+const hilosJSON = () => HIL ||= fetch('hilos.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .catch(e=>{ HIL = null; throw e; });
+const datoPulso = id => (P.tarjetas||[]).find(x=>x.id===id) || (P.contexto||[]).find(x=>x.id===id) || null;
+function lineaPulso(id){
+  const t = datoPulso(id);
+  if (!t) return '';
+  const [k, l] = SEM[t.semaforo] || SEM.gris;
+  const d = t.valor==null ? 'sin dato' : `${nf(t.valor, Math.abs(t.valor)>=100 ? 0 : 1)} ${esc(t.unidad||'')}`;
+  return `${icono(k)} <b>${esc(t.titulo)}</b>: ${d} <span class="sub">(${l.toLowerCase()}${t.anio ? ', dato de '+t.anio : ''})</span>`;
+}
+function resumenHoy(h){
+  const n = {rojo:0, amarillo:0, verde:0};
+  (h.hoy||[]).forEach(i=>{ const t = datoPulso(i); if (t && n[t.semaforo]!==undefined) n[t.semaforo]++; });
+  const partes = [['rojo','en rojo'],['amarillo','en amarillo'],['verde','en verde']].filter(([k])=>n[k]).map(([k,txt])=>`${icono(SEM[k][0])} ${n[k]} ${txt}`);
+  return partes.length ? 'hoy: ' + partes.join(', ') : '';
+}
+function miniaturaHilo(H, C, h){
+  // miniatura 16:9: la primera serie del hilo en todo su rango y una franja por cada episodio del hilo
+  const W=320, H_=180, ml=8, mr=8, mt=58, mb=12, s = (h.series||[]).map(id=>H.series[id]).find(Boolean);
+  // nombre en una o dos líneas (unos 30 caracteres por línea)
+  const lineas = [];
+  h.nombre.split(' ').forEach(p=>{ const u = lineas.length - 1; if (u >= 0 && (lineas[u] + ' ' + p).length <= 30) lineas[u] += ' ' + p; else lineas.push(p); });
+  const eps = h.episodios.map(i=>C.episodios.find(e=>e.id===i)).filter(Boolean);
+  const anios_ = s ? s.puntos.map(p=>p[0]) : [];
+  const a0 = Math.min(1899, ...anios_), a1 = Math.max(2026, ...anios_);
+  const X = a => ml+(a-a0)/(a1-a0)*(W-ml-mr);
+  let linea = '';
+  if (s) {
+    const vs = s.puntos.map(p=>p[1]), pos = vs.every(v=>v>0), lg = pos && Math.max(...vs)/Math.min(...vs) > 1000, f = v => lg ? Math.log10(v) : v;
+    const y0 = Math.min(...vs.map(f)), y1 = Math.max(...vs.map(f)), Y = v => mt+(1-(f(v)-y0)/((y1-y0)||1))*(H_-mt-mb);
+    let d = '';
+    s.puntos.forEach((p,i)=>{ d += `${i && p[0]-s.puntos[i-1][0]===1 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`; });
+    linea = `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H_}" role="img" aria-label="${esc(h.nombre)}: ${eps.length} episodios${s ? ' y ' + esc(s.nombre) : ''}">
+    <rect width="${W}" height="${H_}" fill="var(--surface-2)"/>
+    ${eps.map(e=>`<rect x="${X(e.anio_inicio-0.5).toFixed(1)}" y="${mt-6}" width="${Math.max(3, X(e.anio_fin+0.5)-X(e.anio_inicio-0.5)).toFixed(1)}" height="${H_-mt-mb+6}" fill="var(--warning)" opacity=".28"/>`).join('')}
+    ${linea}
+    <text x="12" y="${lineas.length > 1 ? 24 : 34}" style="font-size:17px;font-weight:700;fill:var(--text-primary)">${lineas.map((l,i)=>`<tspan x="12" dy="${i ? 20 : 0}">${esc(l)}</tspan>`).join('')}</text></svg>`;
+}
+function mostrarHilos(id){
+  const el = document.getElementById('vista-hilos');
+  el.innerHTML = '<div class="sub">Cargando…</div>';
+  Promise.all([hilosJSON(), catalogo()]).then(([H, C])=>{
+    const borr = h => h.estado==='borrador' ? ' · <span class="borrador" title="Redactado por IA a partir de los episodios y las series; todavía sin revisión humana">borrador</span>' : '';
+    if (!id) {
+      el.innerHTML = `<h2 class="titulo-vista">Lo que arrastramos</h2>
+        <div class="sub">Problemas que cruzan la historia de Bolivia. Cada hilo junta sus episodios en orden, gráficos de largo plazo,
+          cómo está hoy y qué lo empeoraría o lo mejoraría. Las franjas de cada miniatura son sus episodios.</div>
+        <div class="grilla" style="margin-top:14px">${H.hilos.map(h=>`<a class="tarjeta" href="#/hilos/${h.id}"><div class="miniatura">${miniaturaHilo(H, C, h)}
+          <span class="duracion">${h.episodios.length} episodios</span></div><h3>${esc(h.titulo)}</h3>
+          <div class="meta">${resumenHoy(h) || esc(h.nombre)}${borr(h)}</div></a>`).join('')}</div>`;
+      return;
+    }
+    const h = H.hilos.find(x=>x.id===id);
+    if (!h) { el.innerHTML = `<div class="migas"><a href="#/hilos">← Lo que arrastramos</a></div><p>No existe ese hilo.</p>`; return; }
+    const v = vistos(), eps = h.episodios.map(i=>C.episodios.find(e=>e.id===i)).filter(Boolean);
+    const series = (h.series||[]).filter(s=>H.series[s]);
+    const cond = c => `<li>${esc(c.texto)}${c.indicador && datoPulso(c.indicador) ? `<div class="sub">Hoy: ${lineaPulso(c.indicador)}</div>` : ''}</li>`;
+    const vistosN = eps.filter(e=>v[e.id]).length;
+    el.innerHTML = `<div class="migas"><a href="#/hilos">← Lo que arrastramos</a></div>
+      <h2 class="titulo-vista">${esc(h.titulo)}</h2>
+      <div class="sub">${esc(h.nombre)} · ${eps.length} episodios${vistosN ? ` (vio ${vistosN})` : ''}${borr(h)}</div>
+      <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(h.en_1_minuto)}</div>
+      ${eps.length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">La historia, episodio por episodio</h3>
+        <ol class="hilo-historia">${eps.map(e=>`<li><span class="anios">${anios(e)}</span><span><a href="#/episodio/${e.id}">${esc(e.titulo)}</a>${v[e.id] ? ' <span class="sub">· ✓ visto</span>' : ''}</span></li>`).join('')}</ol></div>` : ''}
+      ${series.map((s,i)=>`<div class="card chart" id="g-hilo-${i}" style="margin-top:14px"></div>`).join('')}
+      ${(h.hoy||[]).some(datoPulso) ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Cómo está hoy</h3>
+        <ul class="hilo-hoy">${h.hoy.filter(datoPulso).map(i=>`<li>${lineaPulso(i)}</li>`).join('')}</ul>
+        <div class="nota">Del Pulso del ${fecha((P.generado||'').slice(0,10))}. <a href="#/hoy">Ver Hoy</a>.</div></div>` : ''}
+      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px;font-size:15px">Qué lo empeoraría y qué lo mejoraría</h3>
+        <div class="hilo-cond"><div><h4>Lo empeoraría</h4><ul>${h.empeora.map(cond).join('')}</ul></div>
+        <div><h4>Lo mejoraría</h4><ul>${h.mejora.map(cond).join('')}</ul></div></div>
+        <div class="nota">Son condiciones, no pronósticos: dicen qué mirar. Donde hay un indicador, se ve cómo está hoy.</div></div>
+      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Fuentes</h3>
+        <ul class="fuentes">${h.fuentes.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cita)}</a></li>`).join('')}</ul>
+        <div class="nota">${h.estado==='borrador' ? 'Borrador: lo redactó una IA a partir de los episodios del hilo y de sus series; un revisor automático comprueba que los textos no traigan cifras sueltas. Falta la revisión de una persona.' : 'Revisado por una persona.'}</div></div>`;
+    series.forEach((sid,i)=>{ const s = H.series[sid]; graficoAnual(document.getElementById('g-hilo-'+i), s, s.puntos[0][0], s.puntos[s.puntos.length-1][0], null, null, s.nombre); });
+  }).catch(err=>{ el.innerHTML = `<div class="pronto">No se pudieron cargar los hilos (${esc(err.message)}).</div>`; });
+}
+
 function mostrarProxima(v){
   const [titulo, sesion, puntos] = PROXIMAS[v];
   document.getElementById('vista-'+v).innerHTML = `<h2 class="titulo-vista">${titulo}</h2>
@@ -1439,6 +1533,7 @@ function navegar(){
   if (r.v==='episodios') mostrarEpisodios();
   if (r.v==='episodio') mostrarEpisodio(r.id);
   if (r.v==='repaso') mostrarRepaso();
+  if (r.v==='hilos') mostrarHilos(r.id);
   if (r.v==='linea') mostrarLinea(r.id);
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
   document.title = NOMBRES[r.v] + ' · Economista Boliviano';

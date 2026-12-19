@@ -1,0 +1,60 @@
+{
+ "id": "dolares",
+ "titulo": "Sin reservas para sostenerlo, el dólar fijo terminó en devaluación",
+ "en_1_minuto": "Bolivia mantuvo el dólar a precio fijo durante largos períodos. Funcionó mientras entraban dólares por las exportaciones o los préstamos. Cuando dejaron de entrar, el Banco Central usó sus reservas para sostener el precio, apareció un dólar paralelo más caro y el tipo oficial terminó subiendo de golpe. Nuestras fechas de crisis cambiaria marcan 1972, 1982 y, de forma provisional, 2026, cuando terminó el tipo fijo de casi quince años. Las reservas y la distancia entre el dólar paralelo y el oficial muestran la tensión antes del salto.",
+ "series": [
+  "clio_tc_usd",
+  "wb_reservas_sin_oro",
+  "wb_tcr"
+ ],
+ "hoy": [
+  "rin_var_12m",
+  "liquidez_rin",
+  "brecha",
+  "depreciacion_30d",
+  "ara"
+ ],
+ "empeora": [
+  {
+   "texto": "Reservas que vuelven a caer",
+   "indicador": "rin_var_12m"
+  },
+  {
+   "texto": "Un dólar paralelo que se aleja del oficial",
+   "indicador": "brecha"
+  },
+  {
+   "texto": "Reservas que son sobre todo oro, con pocas divisas listas para usar",
+   "indicador": "liquidez_rin"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Exportaciones que traigan más dólares",
+   "indicador": "exportaciones_var"
+  },
+  {
+   "texto": "Reservas que alcancen según la métrica del FMI",
+   "indicador": "ara"
+  },
+  {
+   "texto": "Un tipo de cambio que se mueve sin saltos",
+   "indicador": "depreciacion_30d"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Clio Infra: tipo de cambio frente al dólar, Bolivia (CC BY-SA 4.0)",
+   "url": "https://doi.org/10.34894/NBIFGP"
+  },
+  {
+   "cita": "Morales, J. A. (1986). Crisis y política económica en Bolivia de 1982 a 1985. Documento de Trabajo 08/86, IISEC-UCB",
+   "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf"
+  },
+  {
+   "cita": "FMI, Comunicado 25/018: concluye la consulta del Artículo IV de 2024 con Bolivia",
+   "url": "https://www.imf.org/en/news/articles/2025/01/28/pr25018-bolivia-imf-executive-board-concludes-2024-article-iv-consultation-with-bolivia"
+  }
+ ],
+ "estado": "borrador"
+}

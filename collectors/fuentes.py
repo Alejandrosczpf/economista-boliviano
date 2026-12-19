@@ -179,6 +179,9 @@ BM = {
     # sesión 26b: dominancia fiscal y tipo de cambio real
     "wb_credito_gobierno_pib": "FS.AST.CGOV.GD.ZS",   # crédito neto al gobierno central (BCB y bancos), % del PIB
     "wb_tcr": "PX.REX.REER",                          # tipo de cambio real efectivo (2010 = 100; sube = apreciación)
+    # sesión 22: hilos "informalidad" y "desigualdad" (contexto de largo plazo, no votan)
+    "wb_empleo_vulnerable": "SL.EMP.VULN.ZS",         # empleo vulnerable (cuenta propia + familiares sin pago), % (OIT)
+    "wb_gini": "SI.POV.GINI",                         # índice de Gini del ingreso (Banco Mundial, encuestas de hogares)
 }
 
 

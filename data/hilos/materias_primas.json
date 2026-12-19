@@ -1,0 +1,54 @@
+{
+ "id": "materias_primas",
+ "titulo": "Bolivia vivió de un producto a la vez: plata, estaño y gas",
+ "en_1_minuto": "La economía boliviana giró siempre alrededor de lo que sale de la tierra: primero la plata, después el estaño y, desde fines del siglo XX, el gas, con los minerales y la soya detrás. Cuando el precio de ese producto subía, llegaban dólares, crecía el gasto y era fácil endeudarse; cuando caía, venían las crisis: la Gran Depresión hundió el estaño, su colapso de 1985 cerró las minas de COMIBOL y la caída del petróleo de 2014 terminó la bonanza del gas. Lo que se exporta cambió de producto, pero no de tipo: gas, minerales, soya y oro siguen siendo casi todo.",
+ "series": [
+  "atlas_part_minerales",
+  "atlas_part_gas",
+  "atlas_part_otros"
+ ],
+ "hoy": [
+  "exportaciones_var",
+  "pib_proy"
+ ],
+ "empeora": [
+  {
+   "texto": "Que bajen los precios o las ventas de lo que Bolivia exporta",
+   "indicador": "exportaciones_var"
+  },
+  {
+   "texto": "Que la producción de gas siga cayendo sin otro producto que la reemplace"
+  },
+  {
+   "texto": "Que el presupuesto del Estado dependa de la renta de un solo producto",
+   "indicador": "deficit_fiscal"
+  }
+ ],
+ "mejora": [
+  {
+   "texto": "Que crezca la parte de \"todo lo demás\" en lo exportado (ver el gráfico)"
+  },
+  {
+   "texto": "Que en los años de precios altos se ahorre una parte de la renta"
+  }
+ ],
+ "fuentes": [
+  {
+   "cita": "Growth Lab, Universidad de Harvard: The Atlas of Economic Complexity, datos de comercio internacional (Harvard Dataverse, CC0)",
+   "url": "https://doi.org/10.7910/DVN/H8SFD2"
+  },
+  {
+   "cita": "Clio Infra: producción de estaño, Bolivia (CC BY-SA 4.0)",
+   "url": "https://doi.org/10.34894/QRXGSJ"
+  },
+  {
+   "cita": "John Hillman, \"Bolivia and the International Tin Cartel, 1931-1941\", Journal of Latin American Studies 20(1), 1988",
+   "url": "https://www.cambridge.org/core/journals/journal-of-latin-american-studies/article/bolivia-and-the-international-tin-cartel-19311941/63492A987C5E34C4A3F07FFB14DD1559"
+  },
+  {
+   "cita": "FMI, Comunicado 16/577: concluye la consulta del Artículo IV de 2016 con Bolivia",
+   "url": "https://www.imf.org/en/news/articles/2016/12/22/pr16577-bolivia-imf-executive-board-concludes-2016-article-iv-consultation/index.md"
+  }
+ ],
+ "estado": "borrador"
+}
