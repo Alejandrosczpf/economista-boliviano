@@ -19,6 +19,11 @@
    "fuente": "INE",
    "url": "https://www.ine.gob.bo/index.php/bolivia-registro-una-variacion-positiva-de-110-en-el-ipc-de-noviembre-de-2026/",
    "nota": "",
+   "origen": {
+    "tipo": "oficial",
+    "etiqueta": "INE ✓",
+    "texto": "Dato oficial: Lo publica la institución boliviana que lo produce (BCB, INE, MEFP, UDAPE), y se leyó en su propio sitio o documento."
+   },
    "semaforo": "amarillo",
    "peso": 1,
    "puntos": 4.3,
@@ -40,6 +45,11 @@
    "fuente": "INE",
    "url": "https://www.ine.gob.bo/index.php/bolivia-registro-una-variacion-positiva-de-110-en-el-ipc-de-noviembre-de-2026/",
    "nota": "",
+   "origen": {
+    "tipo": "oficial",
+    "etiqueta": "INE ✓",
+    "texto": "Dato oficial: Lo publica la institución boliviana que lo produce (BCB, INE, MEFP, UDAPE), y se leyó en su propio sitio o documento."
+   },
    "semaforo": "amarillo",
    "peso": 1,
    "puntos": 4.3,
@@ -61,6 +71,11 @@
    "fuente": "BCB",
    "url": "https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx",
    "nota": "frente a 2.514 millones (30 nov 2025)",
+   "origen": {
+    "tipo": "oficial",
+    "etiqueta": "BCB ✓",
+    "texto": "Dato oficial: Lo publica la institución boliviana que lo produce (BCB, INE, MEFP, UDAPE), y se leyó en su propio sitio o documento."
+   },
    "semaforo": "verde",
    "peso": 2,
    "puntos": 0.0,
@@ -82,6 +97,11 @@
    "fuente": "BCB",
    "url": "https://www.bcb.gob.bo/webdocs/sector_externo/F%20Reservas%20Internacionales%20Netas/Reservas_Internacionales_Netas_del_Banco_Central_de_Bolivia_por_componentes.xlsx",
    "nota": "776 de 3.694 millones de reservas brutas",
+   "origen": {
+    "tipo": "oficial",
+    "etiqueta": "BCB ✓",
+    "texto": "Dato oficial: Lo publica la institución boliviana que lo produce (BCB, INE, MEFP, UDAPE), y se leyó en su propio sitio o documento."
+   },
    "semaforo": "rojo",
    "peso": 1,
    "puntos": 8.7,
@@ -103,6 +123,11 @@
    "fuente": "MEFP/FMI",
    "url": "",
    "nota": "",
+   "origen": {
+    "tipo": "oficial",
+    "etiqueta": "MEFP ✓",
+    "texto": "Dato oficial: Lo publica la institución boliviana que lo produce (BCB, INE, MEFP, UDAPE), y se leyó en su propio sitio o documento."
+   },
    "semaforo": "rojo",
    "peso": 1.5,
    "puntos": 13.0,
@@ -124,6 +149,11 @@
    "fuente": "paralelo.bo (CC-BY 4.0)",
    "url": "https://paralelo.bo",
    "nota": "paralelo 11,89 vs oficial 11,74",
+   "origen": {
+    "tipo": "mercado",
+    "etiqueta": "P2P",
+    "texto": "Mercado, no oficial: Precio de plataformas P2P (USDT/BOB) que recopila paralelo.bo. No es una cifra oficial ni el precio en efectivo de las casas de cambio."
+   },
    "semaforo": "verde",
    "peso": 1.5,
    "puntos": 0.0,
@@ -145,6 +175,11 @@
    "fuente": "JP Morgan vía eaduana",
    "url": "https://www.eaduana.com/articulos/riesgo-pais-en-america-latina-en-noviembre-2026",
    "nota": "",
+   "origen": {
+    "tipo": "prensa",
+    "etiqueta": "prensa",
+    "texto": "De la prensa: Cifra tomada de una nota de prensa que cita a la fuente original. Se carga a mano, con su enlace, porque la fuente no la publica en un formato que se pueda leer solo."
+   },
    "semaforo": "amarillo",
    "peso": 1,
    "puntos": 4.3,
@@ -166,6 +201,11 @@
    "fuente": "FMI WEO oct-2026",
    "url": "https://correodelsur.com/economia/20261014/fmi-bolivia-decrecera-un-3-en-2026-y-otro-1-5-en-2027.html",
    "nota": "promedio de FMI WEO oct-2026: -3,00 %; BCB RIPoM III-2026: -3,39 %; Banco Mundial vía Correo del Sur: -2,80 %",
+   "origen": {
+    "tipo": "estimado",
+    "etiqueta": "proyección",
+    "texto": "Estimado: Proyección o estimación con un modelo, de un organismo o de un banco central. No es un dato observado: puede cambiar mucho cuando llegue el dato real."
+   },
    "semaforo": "rojo",
    "peso": 1,
    "puntos": 8.7,
@@ -187,6 +227,11 @@
    "fuente": "BCB",
    "url": "https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php",
    "nota": "de Bs 11,70 (17 nov 2026) a Bs 11,74",
+   "origen": {
+    "tipo": "oficial",
+    "etiqueta": "BCB ✓",
+    "texto": "Dato oficial: Lo publica la institución boliviana que lo produce (BCB, INE, MEFP, UDAPE), y se leyó en su propio sitio o documento."
+   },
    "semaforo": "verde",
    "peso": 1.5,
    "puntos": 0.0,
@@ -9055,7 +9100,12 @@
    "rojo": 10,
    "mayor": true,
    "fuente": "Banco Mundial (M2 en Bs, tipo de cambio) y RIN brutas del BCB (o reservas del BM antes de 2002)",
-   "ruido_senal": 0.0
+   "ruido_senal": 0.0,
+   "origen": {
+    "tipo": "calculo",
+    "etiqueta": "cálculo propio",
+    "texto": "Cálculo propio: Lo calculamos con datos de las fuentes que se nombran y una fórmula publicada en «Cómo se calcula». Si una fuente revisa sus datos, el cálculo cambia."
+   }
   },
   {
    "id": "exportaciones_var",
@@ -9069,7 +9119,12 @@
    "rojo": -10,
    "mayor": false,
    "fuente": "Banco Mundial (NE.EXP.GNFS.CD)",
-   "ruido_senal": 0.41
+   "ruido_senal": 0.41,
+   "origen": {
+    "tipo": "calculo",
+    "etiqueta": "cálculo propio",
+    "texto": "Cálculo propio: Lo calculamos con datos de las fuentes que se nombran y una fórmula publicada en «Cómo se calcula». Si una fuente revisa sus datos, el cálculo cambia."
+   }
   },
   {
    "id": "ara",
@@ -9091,7 +9146,12 @@
     "Como es un techo, la cobertura real es de 68 % o menos: no llega al 100 % que pide el FMI y podría estar en rojo (el FMI, con todos los componentes, calculó 23 % para 2024). En 2024 era 41 %.",
     "De 3.713 millones de dólares de reservas brutas, solo 505 son divisas (BCB, a diciembre); casi todo el resto es oro, que hay que vender o dar en garantía antes de usarlo. El FMI cuenta el oro. La deuda externa que vence en 12 meses es 3,5 veces esa cifra.",
     "deuda externa que vence en 12 meses = 47 % de las reservas (referente: menos de 100 %)"
-   ]
+   ],
+   "origen": {
+    "tipo": "calculo",
+    "etiqueta": "cálculo propio",
+    "texto": "Cálculo propio: Lo calculamos con datos de las fuentes que se nombran y una fórmula publicada en «Cómo se calcula». Si una fuente revisa sus datos, el cálculo cambia."
+   }
   },
   {
    "id": "brecha_fiscal",
@@ -9111,7 +9171,12 @@
     "Medida tal cual, la brecha es -1,3: la deuda casi no cambió como proporción del PIB. Pero no fue por un ajuste: la inflación de 19,9 % la achicó 14,0 puntos. Sin la parte de esa inflación que pasa de 5 %, para que la deuda no suba faltarían 9,2 puntos del PIB.",
     "Deuda del gobierno general (sin empresas públicas): de 83,2 % a 83,3 % del PIB. En puntos del PIB, la subieron: déficit primario 8,8; intereses netos (pagados menos cobrados) 2,5; caída del PIB real 1,3; otros (lo que el déficit no explica: tipo de cambio, uso de depósitos, alivios) 1,4. La bajaron: inflación 14,0.",
     "Ojo: desde la flotación (jun-2026) el boliviano vale menos, así que la deuda en dólares pesa más en bolivianos; eso aparecerá en \"otros\"."
-   ]
+   ],
+   "origen": {
+    "tipo": "calculo",
+    "etiqueta": "cálculo propio",
+    "texto": "Cálculo propio: Lo calculamos con datos de las fuentes que se nombran y una fórmula publicada en «Cómo se calcula». Si una fuente revisa sus datos, el cálculo cambia."
+   }
   },
   {
    "id": "credito_gobierno",
@@ -9131,7 +9196,12 @@
     "Para dar la escala: el déficit total del gobierno fue 11,4 % del PIB (FMI WEO); este crédito equivale a 66 % de ese déficit.",
     "Es neto de los depósitos del gobierno: también sube cuando el gobierno gasta sus ahorros en el sistema financiero. No incluye el crédito del BCB a empresas públicas (YPFB, ENDE).",
     "Mezcla el BCB y los bancos: solo el crédito del BCB crea dinero nuevo."
-   ]
+   ],
+   "origen": {
+    "tipo": "calculo",
+    "etiqueta": "cálculo propio",
+    "texto": "Cálculo propio: Lo calculamos con datos de las fuentes que se nombran y una fórmula publicada en «Cómo se calcula». Si una fuente revisa sus datos, el cálculo cambia."
+   }
   }
  ],
  "notas_graficos": {
