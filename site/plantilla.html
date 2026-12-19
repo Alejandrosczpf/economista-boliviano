@@ -161,6 +161,14 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 .video-lista .tit{flex:1 1 300px}
 .leido{font-size:12px;color:var(--text-muted)}
 .tarjeta.vista-ya .miniatura svg{opacity:.55}
+.cadena{counter-reset:paso;list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.cadena li{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;background:var(--surface-2,var(--surface-1))}
+.cadena li+li::before{content:"→";margin:0 6px 0 -2px;color:var(--text-muted)}
+.canal{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px}
+.anio-suceso{font-size:15px;color:var(--text-primary)}
+.sucesos{display:grid;gap:14px}
+.suceso h3{margin:6px 0 4px;font-size:17px}
+.fila-g:focus{outline:2px solid var(--accent,var(--series-1));outline-offset:-2px}
 .borrador{display:inline-block;border:1px solid var(--warning);color:var(--text-primary);border-radius:4px;font-size:11px;padding:0 5px;text-transform:uppercase;letter-spacing:.03em}
 .filtros-linea{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13px;color:var(--text-muted)}
 .filtros-linea select{margin-left:6px;font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
@@ -1141,7 +1149,7 @@ function mostrarEpisodios(){
 }
 
 // Gráfico anual de una serie larga con la franja del episodio (escala logarítmica si los valores cambian más de mil veces)
-function graficoAnual(el, s, a0, a1, b0, b1, titulo){
+function graficoAnual(el, s, a0, a1, b0, b1, titulo, rotulo){
   const pts = s.puntos.filter(p=>p[0]>=a0 && p[0]<=a1);
   if (pts.length < 2) { el.remove(); return; }
   const vs = pts.map(p=>p[1]), pos = vs.every(v=>v>0), lg = pos && Math.max(...vs)/Math.min(...vs) > 1000;
@@ -1159,7 +1167,7 @@ function graficoAnual(el, s, a0, a1, b0, b1, titulo){
   pts.forEach((p,i)=>{ d += `${i && p[0]-pts[i-1][0]===1 ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`; });
   const bx0 = Math.max(ml, X(b0-0.5)), bx1 = Math.min(W-mr, X(b1+0.5));
   const banda = b0 == null ? '' : `<rect x="${bx0.toFixed(1)}" y="${mt}" width="${Math.max(4,bx1-bx0).toFixed(1)}" height="${H-mt-mb}" fill="var(--warning)" opacity=".18"/>
-    <text x="${((bx0+bx1)/2).toFixed(1)}" y="${mt+12}" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">episodio</text>`;
+    <text x="${((bx0+bx1)/2).toFixed(1)}" y="${mt+12}" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">${esc(rotulo||'episodio')}</text>`;
   const svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(titulo)}">
     ${banda}
     <g class="grid">${yt.map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`).join('')}</g>
@@ -1304,11 +1312,178 @@ document.addEventListener('keydown', ev=>{
   }
 });
 
+// ---------- Bolivia y el mundo (sesión 23) ----------
+// Lo calcula engine/mundo.py con reglas fijadas antes de mirar (en su docstring y en la metodología).
+// <mundo-logica>
+function razonEntra(x){
+  const mueve = !!(x && x.relacion && x.relacion.se_mueve);
+  if (x && x.pesa && mueve) return 'pesa en el comercio y se mueve con Bolivia';
+  if (x && x.pesa) return 'pesa en el comercio';
+  if (mueve) return 'se mueve con Bolivia';
+  return 'no entra';
+}
+function filasIC(items){
+  // una fila por candidato para el gráfico de intervalos: de mayor a menor correlación; sin dato, al final
+  return (items||[]).map(x=>{
+    const R = x.relacion || {}, ic = R.ic || [null, null];
+    return {id:x.id, nombre:x.nombre, r: R.r ?? null, lo: ic[0], hi: ic[1], n: R.n ?? null,
+      mitades: [R.r_primera ?? null, R.r_segunda ?? null], mueve: !!R.se_mueve, entra: !!x.entra, razon: razonEntra(x)};
+  }).sort((a,b)=>(b.r ?? -9)-(a.r ?? -9));
+}
+function ventanaSuceso(puntos, anio, antes, despues){
+  // años a mostrar alrededor de un suceso, recortados a lo que hay en la serie
+  if (!puntos || puntos.length < 2) return null;
+  const a0 = Math.max(puntos[0][0], anio-(antes ?? 10)), a1 = Math.min(puntos[puntos.length-1][0], anio+(despues ?? 10));
+  return a0 <= anio && a1 >= anio && a1-a0 >= 2 ? [a0, a1] : null;
+}
+const serieSuceso = (M, sid) => ((M||{}).precios||{})[sid] || ((M||{}).historicas||{})[sid] || null;
+const puntosDe = obj => Object.keys(obj||{}).map(a=>[+a, obj[a]]).filter(p=>Number.isFinite(p[0]) && p[1]!=null).sort((a,b)=>a[0]-b[0]);
+// </mundo-logica>
+let MUN = null, precioMundo = 'precio_petroleo', socioMundo = null;
+const mundoJSON = () => MUN ||= fetch('mundo.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .catch(e=>{ MUN = null; throw e; });
+const r2 = v => v==null ? '—' : nf(v, 2);
+
+function graficoPeso(el, socios, umbral){
+  // barras horizontales: participación promedio en el comercio de Bolivia; línea punteada en el umbral
+  const W = anchoUtil(el), fila = 26, ml = Math.min(150, W*0.32), mr = 56, mt = 22, H = mt + socios.length*fila + 8;
+  const max = Math.max(umbral*2, ...socios.map(s=>s.peso||0)), X = v => ml + v/max*(W-ml-mr);
+  const filas = socios.map((s,i)=>{
+    const y = mt + i*fila, w = Math.max(2, X(s.peso||0)-ml), col = s.pesa ? 'var(--series-1)' : 'var(--none)';
+    return `<g class="fila-g" tabindex="0" data-i="${i}"><title>${esc(s.nombre)}: ${nf(s.peso,1)} % del comercio</title>
+      <text x="${ml-8}" y="${y+fila/2+4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(s.nombre)}</text>
+      <rect x="${ml}" y="${y+6}" width="${w.toFixed(1)}" height="${fila-12}" rx="3" fill="${col}"/>
+      <text x="${(ml+w+6).toFixed(1)}" y="${y+fila/2+4}" style="font-size:12px;fill:var(--text-secondary)">${nf(s.peso,1)} %</text>
+      <rect class="hit-fila" x="0" y="${y}" width="${W}" height="${fila}" fill="transparent"/></g>`;
+  }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Peso de cada socio en el comercio de Bolivia">
+    <line x1="${X(umbral)}" x2="${X(umbral)}" y1="${mt-6}" y2="${H-4}" stroke="var(--text-muted)" stroke-dasharray="4 3"/>
+    <text x="${X(umbral)+4}" y="${mt-9}" style="font-size:11px;fill:var(--text-muted)">umbral ${nf(umbral,0)} %</text>
+    ${filas}</svg>`;
+  el.querySelectorAll('.fila-g').forEach(g=>{
+    const s = socios[+g.dataset.i];
+    const tip = e => mostrarTip(e, `<b>${esc(s.nombre)}</b><br>${nf(s.peso,1)} % del comercio (promedio)<br>exportaciones: ${nf(s.peso_exportaciones,1)} % · importaciones: ${nf(s.peso_importaciones,1)} %<br>desde 1980: ${nf(s.peso_1980,1)} %`);
+    g.addEventListener('pointermove', tip); g.addEventListener('pointerleave', ocultarTip);
+    g.addEventListener('focus', ()=>{ const b = g.getBoundingClientRect(); tip({clientX:b.left+b.width/2, clientY:b.top}); });
+    g.addEventListener('blur', ocultarTip);
+  });
+}
+
+function graficoIC(el, filas, etiqueta){
+  // correlación (punto) y su intervalo del 95 % (línea), en una escala fija de −1 a 1; lleno = "se mueve con Bolivia"
+  const W = anchoUtil(el), fila = 28, ml = Math.min(170, W*0.36), mr = 16, mt = 8, mb = 26, H = mt + filas.length*fila + mb;
+  const X = v => ml + (v+1)/2*(W-ml-mr), marcas = [-1, -0.5, 0, 0.5, 1];
+  const cuerpo = filas.map((f,i)=>{
+    const y = mt + i*fila + fila/2, col = f.mueve ? 'var(--series-1)' : 'var(--none)';
+    const ic = f.lo==null ? '' : `<line x1="${X(f.lo).toFixed(1)}" x2="${X(f.hi).toFixed(1)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`;
+    const pt = f.r==null ? '' : `<circle cx="${X(f.r).toFixed(1)}" cy="${y}" r="5" fill="${f.mueve ? col : 'var(--surface-1)'}" stroke="${f.mueve ? 'var(--surface-1)' : 'var(--text-muted)'}" stroke-width="${f.mueve ? 2 : 1.6}"/>`;
+    return `<g class="fila-g" tabindex="0" data-i="${i}"><title>${esc(f.nombre)}: r ${r2(f.r)}, intervalo ${r2(f.lo)} a ${r2(f.hi)}${f.mueve ? ', se mueve con Bolivia' : ''}</title>
+      <text x="${ml-8}" y="${y+4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(f.nombre.replace(/ \(.*\)$/,''))}</text>
+      ${ic}${pt}<rect class="hit-fila" x="0" y="${y-fila/2}" width="${W}" height="${fila}" fill="transparent"/></g>`;
+  }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(etiqueta)}">
+    <g class="grid">${marcas.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${mt}" y2="${H-mb}"/>`).join('')}</g>
+    <line x1="${X(0)}" x2="${X(0)}" y1="${mt}" y2="${H-mb}" stroke="var(--text-muted)" stroke-width="1.2"/>
+    <g class="axis">${marcas.map(v=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle">${nf(v, v%1 ? 1 : 0)}</text>`).join('')}</g>
+    ${cuerpo}</svg>`;
+  el.querySelectorAll('.fila-g').forEach(g=>{
+    const f = filas[+g.dataset.i];
+    const tip = e => mostrarTip(e, `<b>${esc(f.nombre)}</b><br>correlación: ${r2(f.r)} (${f.n||'—'} años)<br>intervalo del 95 %: ${r2(f.lo)} a ${r2(f.hi)}<br>
+      mitades: ${r2(f.mitades[0])} y ${r2(f.mitades[1])}<br>${f.mueve ? '✓ se mueve con Bolivia' : 'no alcanza la regla'} · ${esc(f.razon)}`);
+    g.addEventListener('pointermove', tip); g.addEventListener('pointerleave', ocultarTip);
+    g.addEventListener('focus', ()=>{ const b = g.getBoundingClientRect(); tip({clientX:b.left+b.width/2, clientY:b.top}); });
+    g.addEventListener('blur', ocultarTip);
+  });
+}
+const tablaIC = (filas, quien) => `<details style="margin-top:8px"><summary>Ver la tabla</summary><table><thead><tr><th>${quien}</th><th>Correlación</th><th>Intervalo 95 %</th><th>1981-2002</th><th>2003-2024</th><th>¿Entra?</th></tr></thead>
+  <tbody>${filas.map(f=>`<tr><td>${esc(f.nombre)}</td><td class="n">${r2(f.r)}</td><td class="n">${r2(f.lo)} a ${r2(f.hi)}</td><td class="n">${r2(f.mitades[0])}</td><td class="n">${r2(f.mitades[1])}</td><td>${f.entra ? '✓ ' : ''}${esc(f.razon)}</td></tr>`).join('')}</tbody></table></details>`;
+
+function tarjetaSuceso(M, s, C, i){
+  const ep = s.episodio && C ? C.episodios.find(e=>e.id===s.episodio) : null;
+  return `<article class="card suceso" id="suceso-${esc(s.id)}">
+    <div class="sub"><b class="anio-suceso">${s.anio}</b> · ${s.canales.map(c=>`<span class="canal">${esc(M.canales[c]||c)}</span>`).join(' ')}${s.estado==='borrador'
+      ? ' · <span class="borrador" title="Redactado por IA con fuentes y revisado por un verificador automático; todavía sin revisión humana">borrador</span>' : ''}</div>
+    <h3>${esc(s.titulo)}</h3>
+    <p>${esc(s.en_1_minuto)}</p>
+    <ol class="cadena" aria-label="Cómo llegó a Bolivia">${s.cadena.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+    <div class="g-suceso" id="g-suceso-${i}"></div>
+    <div class="sub">${ep ? `Episodio: <a href="#/episodio/${esc(ep.id)}">${esc(ep.titulo)}</a> · ` : ''}Fuentes: ${s.fuentes.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cita)}</a>`).join(' · ')}</div>
+  </article>`;
+}
+
+async function mostrarMundo(){
+  const el = document.getElementById('vista-mundo');
+  if (!el.innerHTML) el.innerHTML = '<div class="sub">Cargando…</div>';
+  let M, C = null;
+  try { M = await mundoJSON(); } catch(e) { el.innerHTML = `<h2 class="titulo-vista">Bolivia y el mundo</h2><div class="pronto">No se pudieron cargar los datos (${esc(e.message)}).</div>`; return; }
+  try { C = await catalogo(); } catch(e) { /* sin catálogo, los sucesos van sin enlace al episodio */ }
+  const I = M.incidencia, R = I.reglas, socios = I.socios, materias = I.materias;
+  const fS = filasIC(socios), fM = filasIC(materias), W = I.mundo || {};
+  const elegidos = Object.keys(M.participacion_exportaciones.series);
+  if (!elegidos.includes(socioMundo)) socioMundo = elegidos[0];
+  if (!M.precios[precioMundo]) precioMundo = Object.keys(M.precios)[0];
+  const fC = M.fuentes.comercio || {}, fG = M.fuentes.crecimiento || {}, fP = M.fuentes[precioMundo] || {};
+  el.innerHTML = `<h2 class="titulo-vista">Bolivia y el mundo</h2>
+    <p class="conclusion-linea">${esc(M.titulo)}</p>
+    <p class="sub">Reglas fijadas antes de calcular: entra quien pese al menos ${nf(R.umbral_peso,0)} % del comercio (promedio ${R.reciente[0]}-${R.reciente[1]})
+      o quien se mueva con Bolivia de ${R.desde} a ${R.hasta}. Correlación no es causa: sirve para elegir qué mirar, no para pronosticar.
+      <a href="metodologia.html#mundo">Cómo se calcula</a> · <a href="fuentes.html#mundo">fuentes y licencias</a></p>
+
+    <h3 class="sub-titulo">¿Con quién comercia Bolivia?</h3>
+    <div class="card"><div class="sub">Participación en el comercio de bienes de Bolivia (exportaciones más importaciones), promedio ${R.reciente[0]}-${R.reciente[1]} ·
+      fuente: ${esc(fC.fuente||'Atlas de Harvard')} ${chipOrigen({tipo:'historico', etiqueta:'Atlas de Harvard', texto:'Datos espejo del Atlas de Complejidad Económica (CC0).'})}</div>
+      <div id="g-peso"></div>
+      <p class="sub solo-aprendiz-inline">Azul: pesa al menos ${nf(R.umbral_peso,0)} %, así que entra en el análisis. Gris: pesa menos; entra solo si su economía se mueve con la boliviana (gráfico siguiente).</p>
+      <p class="sub">${esc(fC.nota||'')}</p></div>
+
+    <h3 class="sub-titulo">¿Qué economías se mueven con la boliviana?</h3>
+    <div class="card"><div class="sub">Correlación entre el crecimiento del PIB real de cada socio y el de Bolivia, mismo año, ${R.desde}-${R.hasta} · fuente: ${esc(fG.fuente||'Banco Mundial')} ${chipOrigen({tipo:'internacional', etiqueta:'Banco Mundial', texto:'Organismo internacional.'})}</div>
+      <div id="g-ic-socios"></div>
+      <p class="sub"><span aria-hidden="true">●</span> se mueve con Bolivia: el intervalo no toca el cero y la correlación tiene el mismo signo en ${R.desde}-${R.corte} y en ${R.corte+1}-${R.hasta}. <span aria-hidden="true">○</span> no alcanza.
+        ${W.r!=null ? `Con el crecimiento del mundo entero: ${r2(W.r)} (intervalo ${r2((W.ic||[])[0])} a ${r2((W.ic||[])[1])}), ${W.se_mueve ? 'se mueve con Bolivia' : 'no alcanza la regla'}.` : ''}</p>
+      <p class="sub solo-aprendiz-inline">La correlación va de −1 a 1: cerca de 1, cuando a ese país le va bien a Bolivia también; cerca de 0, no hay relación clara. La línea es el rango plausible: si cruza el cero, no se puede descartar que no haya relación.</p>
+      ${tablaIC(fS, 'Socio')}</div>
+
+    <h3 class="sub-titulo">¿Qué precios mueven las exportaciones?</h3>
+    <div class="card"><div class="sub">Correlación entre el cambio % del precio y el cambio % del valor de las exportaciones de Bolivia, ${R.desde}-${R.hasta} · precios: Pink Sheet del Banco Mundial ${chipOrigen({tipo:'internacional', etiqueta:'Banco Mundial', texto:'Organismo internacional.'})}</div>
+      <div id="g-ic-materias"></div>
+      <p class="sub solo-aprendiz-inline">Todas entran: las que no "se mueven" con las exportaciones (punto hueco) entran porque su grupo pesa en lo que Bolivia vende. Los cuatro metales comparten el grupo "minerales".</p>
+      ${tablaIC(fM, 'Materia prima')}</div>
+
+    <h3 class="sub-titulo">Precios desde 1960</h3>
+    <div class="card"><label>Materia prima <select id="sel-precio">${Object.entries(M.precios).map(([k,p])=>`<option value="${k}"${k===precioMundo?' selected':''}>${esc(p.nombre)}</option>`).join('')}</select></label>
+      <div id="g-precio" style="margin-top:8px"></div>
+      <div class="sub">Precios nominales (sin descontar la inflación) · licencia ${esc(fP.licencia||'CC BY 4.0')} · <a href="${esc(fP.url||'https://www.worldbank.org/en/research/commodity-markets')}" target="_blank" rel="noopener">Pink Sheet</a></div></div>
+
+    <h3 class="sub-titulo">A quién le vende Bolivia, año por año</h3>
+    <div class="card"><label>Socio <select id="sel-socio">${elegidos.map(k=>`<option value="${k}"${k===socioMundo?' selected':''}>${esc(M.participacion_exportaciones.nombres[k]||k)}</option>`).join('')}</select></label>
+      <div id="g-socio" style="margin-top:8px"></div></div>
+
+    <h3 class="sub-titulo">Grandes sucesos mundiales y cómo llegaron a Bolivia</h3>
+    <p class="sub">Cada suceso dice por qué canal llegó (${Object.values(M.canales).map(esc).join(', ').toLowerCase()}) y la cadena paso a paso. La franja marca el año del suceso.</p>
+    <div class="sucesos">${M.sucesos.map((s,i)=>tarjetaSuceso(M, s, C, i)).join('')}</div>`;
+
+  graficoPeso(document.getElementById('g-peso'), socios, R.umbral_peso);
+  graficoIC(document.getElementById('g-ic-socios'), fS, 'Correlación del crecimiento de cada socio con el de Bolivia');
+  graficoIC(document.getElementById('g-ic-materias'), fM, 'Correlación del precio de cada materia prima con las exportaciones de Bolivia');
+  const p = M.precios[precioMundo];
+  graficoAnual(document.getElementById('g-precio'), p, p.puntos[0][0], p.puntos[p.puntos.length-1][0], null, null, p.nombre);
+  const ps = puntosDe(M.participacion_exportaciones.series[socioMundo]), nom = M.participacion_exportaciones.nombres[socioMundo]||socioMundo;
+  graficoAnual(document.getElementById('g-socio'), {nombre:`Exportaciones a ${nom}`, unidad:'% de lo que exporta Bolivia', fuente: fC.fuente||'Atlas de Harvard',
+    origen:{tipo:'historico', etiqueta:'Atlas de Harvard', texto:'Datos espejo del Atlas de Complejidad Económica (CC0).'}, puntos: ps},
+    ps[0][0], ps[ps.length-1][0], null, null, `Qué parte de las exportaciones de Bolivia va a ${nom}`);
+  M.sucesos.forEach((s,i)=>{
+    const g = document.getElementById('g-suceso-'+i), sid = s.series.find(x=>serieSuceso(M, x)), sr = sid && serieSuceso(M, sid);
+    const v = sr && ventanaSuceso(sr.puntos, s.anio);
+    if (!v) { g.remove(); return; }
+    graficoAnual(g, sr, v[0], v[1], s.anio, s.anio, sr.nombre, 'suceso');
+  });
+  document.getElementById('sel-precio').onchange = ev=>{ precioMundo = ev.target.value; mostrarMundo(); };
+  document.getElementById('sel-socio').onchange = ev=>{ socioMundo = ev.target.value; mostrarMundo(); };
+}
+
 // Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
-const PROXIMAS = {
-  mundo: ['Bolivia y el mundo', 23, ['Análisis de incidencia: cuánto pesan en Bolivia los Estados Unidos, China, Brasil, Argentina, Chile, Perú y cada materia prima (comercio y relación estadística desde 1980).',
-    'Precios de gas, petróleo, estaño, zinc, plata, oro y soya desde 1960.', 'Grandes sucesos mundiales (1929, 1973, 1982, 2008, 2014, 2020, 2022) y su canal de transmisión hacia Bolivia.']],
-};
+const PROXIMAS = {};
 // ---------- Lo que arrastramos (sesión 22): hilos que cruzan la historia ----------
 // Cada hilo junta sus episodios (en orden), gráficos de largo plazo, cómo está hoy (del Pulso) y las condiciones que
 // lo empeorarían o lo mejorarían, enlazadas a los indicadores del día. Los textos no llevan cifras: salen de los datos.
@@ -1893,6 +2068,7 @@ function navegar(){
   if (r.v==='repaso') mostrarRepaso();
   if (r.v==='hilos') mostrarHilos(r.id);
   if (r.v==='linea') mostrarLinea(r.id);
+  if (r.v==='mundo') mostrarMundo();
   if (r.v==='video') mostrarVideo();
   if (r.v==='ajustes') mostrarAjustes();
   if (PROXIMAS[r.v]) mostrarProxima(r.v);

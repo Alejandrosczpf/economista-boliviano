@@ -1,0 +1,33 @@
+{
+  "id": "pandemia-2020",
+  "anio": 2020,
+  "titulo": "La pandemia frenó al mundo y bajó el precio de la energía",
+  "en_1_minuto": "En 2020 la pandemia del coronavirus paralizó fábricas, viajes y comercio en todo el mundo. Cayó la demanda de energía y el precio del petróleo, y con él el del gas que Bolivia exportaba. A eso se sumó la cuarentena en el país. El Estado pidió un crédito de emergencia al FMI. En 2021 los precios se recuperaron.",
+  "canales": [
+    "precios",
+    "demanda",
+    "credito"
+  ],
+  "cadena": [
+    "Pandemia y cierres en todo el mundo",
+    "Cae la demanda de energía y su precio",
+    "Bolivia exporta menos y además cierra su propia economía",
+    "El Estado se endeuda y pide ayuda de emergencia"
+  ],
+  "series": [
+    "precio_petroleo",
+    "precio_gas"
+  ],
+  "episodio": "pandemia-2020",
+  "fuentes": [
+    {
+      "cita": "FMI, 'El Directorio Ejecutivo del FMI aprueba apoyo de emergencia para Bolivia para enfrentar la pandemia de la COVID-19', 17 de abril de 2020",
+      "url": "https://www.imf.org/es/news/articles/2020/04/17/pr20170-bolivia-imf-executive-board-approvesemergency-support-to-address-covid-19/index.md"
+    },
+    {
+      "cita": "UDAPE, 'El empleo en Bolivia durante los años 2019, 2020 y 2021' (2022)",
+      "url": "https://www.udape.gob.bo/archivos/290420"
+    }
+  ],
+  "estado": "borrador"
+}

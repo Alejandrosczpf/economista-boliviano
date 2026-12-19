@@ -1,0 +1,32 @@
+{
+  "id": "choque-petrolero-1973",
+  "anio": 1973,
+  "titulo": "El choque petrolero de 1973 trajo bonanza y crédito fácil",
+  "en_1_minuto": "En 1973 los países petroleros cortaron la oferta y el precio del petróleo se multiplicó. Bolivia, que vendía petróleo, estaño y empezaba a vender gas a Argentina, ganó más dólares. Además, los bancos del mundo se llenaron de petrodólares y prestaron con facilidad a países como Bolivia. El gobierno se endeudó, y esa deuda pesó cuando el crédito se cortó en los años ochenta.",
+  "canales": [
+    "precios",
+    "credito"
+  ],
+  "cadena": [
+    "Embargo petrolero de 1973",
+    "Suben los precios del petróleo y del estaño",
+    "Entran más dólares por exportaciones",
+    "Los bancos prestan petrodólares y la deuda externa crece"
+  ],
+  "series": [
+    "precio_petroleo",
+    "precio_estano"
+  ],
+  "episodio": "banzer-1971",
+  "fuentes": [
+    {
+      "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC, Universidad Católica Boliviana (sección sobre el gobierno de Bánzer y la deuda externa).",
+      "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+    },
+    {
+      "cita": "Banco Mundial, Commodity Price Data (Pink Sheet), series anuales de petróleo y estaño",
+      "url": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+  ],
+  "estado": "borrador"
+}

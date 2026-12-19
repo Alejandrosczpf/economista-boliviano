@@ -1,0 +1,32 @@
+{
+  "id": "tasas-1982",
+  "anio": 1982,
+  "titulo": "La subida de tasas en Estados Unidos cerró el crédito a América Latina",
+  "en_1_minuto": "Para frenar la inflación, la Reserva Federal de Estados Unidos subió mucho las tasas de interés a partir de 1979. Las deudas en dólares se volvieron más caras de pagar y, cuando México dejó de pagar en 1982, los bancos dejaron de prestar a toda América Latina. Bolivia, endeudada en los años setenta, se quedó sin crédito justo cuando bajaban sus exportaciones.",
+  "canales": [
+    "tasas",
+    "credito"
+  ],
+  "cadena": [
+    "La Reserva Federal sube las tasas de interés",
+    "Pagar la deuda en dólares cuesta más",
+    "México deja de pagar en 1982 y los bancos cierran el crédito",
+    "Bolivia se queda sin dólares y el gobierno imprime dinero"
+  ],
+  "series": [
+    "precio_estano",
+    "clio_deuda_pib"
+  ],
+  "episodio": "crisis-deuda-1982",
+  "fuentes": [
+    {
+      "cita": "Morales, J. A. y Sachs, J. (1987). La crisis económica en Bolivia. Documento de Trabajo 08/87, IISEC-UCB (fuga de capitales de 1980-1981, cierre del crédito).",
+      "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/La_Crisis_Economica_en_Bolivia.pdf"
+    },
+    {
+      "cita": "Morales, J. A. (1986). Crisis y política económica en Bolivia de 1982 a 1985. Documento de Trabajo 08/86, IISEC-UCB",
+      "url": "https://iisec.ucb.edu.bo/assets_iisec/publicacion/Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf"
+    }
+  ],
+  "estado": "borrador"
+}

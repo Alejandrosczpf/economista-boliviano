@@ -120,6 +120,11 @@ Las series de Clio Infra se redistribuyen con su licencia CC BY-SA 4.0 (ver <cod
 <tbody>{''.join(filas)}</tbody></table></details>"""
 
 
+def _mundo_html() -> str:
+    from engine import mundo
+    return mundo.html_metodologia() if mundo.leer() else ""
+
+
 def _modelos_html(modelos: dict | None) -> str:
     if not modelos:
         return ""
@@ -207,6 +212,7 @@ publicación. Al reconstruir el pasado, un dato solo cuenta desde que se public�
 oficiales (BCB, INE, FMI, Banco Mundial) o, para el riesgo país y las proyecciones, notas de prensa con su enlace.
 La licencia de cada serie y el origen de cada cifra están en la <a href="fuentes.html">Biblioteca de fuentes</a>.</p>
 {_largo_plazo_html(largo)}
+{_mundo_html()}
 
 <h2>Controles de calidad</h2>
 <ul>

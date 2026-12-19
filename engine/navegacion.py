@@ -33,7 +33,7 @@ PRINCIPALES = [
     ("repaso", "Repasar", "#/repaso", None),
     ("hilos", "Lo que arrastramos", "#/hilos", None),
     ("video", "Para video", "#/video", None),
-    ("mundo", "Bolivia y el mundo", "#/mundo", 23),
+    ("mundo", "Bolivia y el mundo", "#/mundo", None),
 ]
 SECUNDARIAS = [
     ("metodologia", "Cómo se calcula", "metodologia.html"),

@@ -1,0 +1,35 @@
+{
+  "id": "gran-depresion-1929",
+  "anio": 1929,
+  "titulo": "La Gran Depresión hundió el estaño boliviano",
+  "en_1_minuto": "En 1929 cayó la bolsa de Nueva York y el mundo entró en recesión. Las fábricas compraron menos metal y el precio del estaño, casi lo único que Bolivia vendía, se desplomó. Con menos exportaciones el Estado recaudó menos y dejó de pagar su deuda externa en 1931.",
+  "canales": [
+    "precios",
+    "credito"
+  ],
+  "cadena": [
+    "Recesión en Estados Unidos y Europa",
+    "Las fábricas compran menos estaño y su precio cae",
+    "Bolivia produce y exporta menos estaño, y el Estado recauda menos",
+    "Default de la deuda externa en 1931"
+  ],
+  "series": [
+    "clio_estano"
+  ],
+  "episodio": "gran-depresion-1929",
+  "fuentes": [
+    {
+      "cita": "John Hillman, \"Bolivia and the International Tin Cartel, 1931-1941\", Journal of Latin American Studies 20(1), 1988",
+      "url": "https://www.cambridge.org/core/journals/journal-of-latin-american-studies/article/bolivia-and-the-international-tin-cartel-19311941/63492A987C5E34C4A3F07FFB14DD1559"
+    },
+    {
+      "cita": "Manuel E. Contreras, \"Debt, Taxes, and War: The Political Economy of Bolivia, c. 1920-1935\", Journal of Latin American Studies 22, 1990",
+      "url": "https://www.cambridge.org/core/journals/journal-of-latin-american-studies/article/debt-taxes-and-war-the-political-economy-of-bolivia-c-19201935/3B68B193633EFE25118E10F94BBAE538"
+    },
+    {
+      "cita": "Library of Congress, Bolivia: A Country Study, \"The Republican Party and the Great Depression\"",
+      "url": "https://countrystudies.us/bolivia/14.htm"
+    }
+  ],
+  "estado": "borrador"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "caida-petroleo-2014",
+  "anio": 2014,
+  "titulo": "La caída del petróleo en 2014 abarató el gas que Bolivia vendía",
+  "en_1_minuto": "A mediados de 2014 el precio del petróleo se desplomó. El precio del gas que Bolivia vendía a Brasil y Argentina estaba atado por contrato al de derivados del petróleo, así que cayó unos meses después. Bajaron las exportaciones y los ingresos del Estado, y el país pasó a tener déficits.",
+  "canales": [
+    "precios"
+  ],
+  "cadena": [
+    "El precio mundial del petróleo se desploma",
+    "Por contrato, el precio del gas boliviano cae unos meses después",
+    "Bajan las exportaciones y la renta del gas",
+    "Aparecen los déficits fiscal y externo y bajan las reservas"
+  ],
+  "series": [
+    "precio_petroleo",
+    "precio_gas"
+  ],
+  "episodio": "caida-gas-2014",
+  "fuentes": [
+    {
+      "cita": "FMI, Comunicado 16/577: concluye la consulta del Artículo IV de 2016 con Bolivia",
+      "url": "https://www.imf.org/en/news/articles/2016/12/22/pr16577-bolivia-imf-executive-board-concludes-2016-article-iv-consultation/index.md"
+    },
+    {
+      "cita": "Los Tiempos, 'Precio de gas exportado baja en 50%', 15 de abril de 2016 (fórmula ligada a tres tipos de fuel oil)",
+      "url": "https://www.lostiempos.com/node/24648"
+    }
+  ],
+  "estado": "borrador"
+}

@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name "economista-bot"
           git config user.email "economista-bot@users.noreply.github.com"
-          git add data/ site/pulso.json site/historico.json site/episodios.json site/hilos.json site/novedades.json reports/salud.md reports/historia.md reports/candidatos.md reports/modelos.md reports/criterio.md reports/fiscal.md reports/crisis.md
+          git add data/ site/pulso.json site/historico.json site/episodios.json site/hilos.json site/novedades.json site/mundo.json reports/salud.md reports/historia.md reports/candidatos.md reports/modelos.md reports/criterio.md reports/fiscal.md reports/crisis.md reports/mundo.md
           git diff --cached --quiet || git commit -m "Datos $(TZ=America/La_Paz date +%F)"
           git pull --rebase --autostash -q   # por si alguien subió cambios mientras corría el robot
           git push

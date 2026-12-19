@@ -1,0 +1,110 @@
+{
+ "precio_petroleo": {
+  "nombre": "Petróleo (promedio Brent, Dubai y WTI)",
+  "unidad": "USD por barril",
+  "grupo": "petroleo",
+  "columna": "Crude oil, average",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "precio_gas": {
+  "nombre": "Gas natural (Europa)",
+  "unidad": "USD por millón de BTU",
+  "grupo": "gas",
+  "columna": "Natural gas, Europe",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "precio_estano": {
+  "nombre": "Estaño",
+  "unidad": "USD por tonelada",
+  "grupo": "minerales",
+  "columna": "Tin",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "precio_zinc": {
+  "nombre": "Zinc",
+  "unidad": "USD por tonelada",
+  "grupo": "minerales",
+  "columna": "Zinc",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "precio_plata": {
+  "nombre": "Plata",
+  "unidad": "USD por onza troy",
+  "grupo": "minerales",
+  "columna": "Silver",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "precio_plomo": {
+  "nombre": "Plomo",
+  "unidad": "USD por tonelada",
+  "grupo": "minerales",
+  "columna": "Lead",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "precio_oro": {
+  "nombre": "Oro",
+  "unidad": "USD por onza troy",
+  "grupo": "oro",
+  "columna": "Gold",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "precio_soya": {
+  "nombre": "Soya (grano)",
+  "unidad": "USD por tonelada",
+  "grupo": "oleaginosas",
+  "columna": "Soybeans",
+  "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios anuales nominales",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "descargado": "2026-12-19"
+ },
+ "comercio": {
+  "nombre": "Comercio de bienes de Bolivia por socio (exportaciones e importaciones, USD)",
+  "fuente": "Atlas of Economic Complexity (Harvard Growth Lab)",
+  "cita": "The Growth Lab at Harvard University, \"International Trade Data (SITC, Rev. 2)\", Harvard Dataverse, doi:10.7910/DVN/H8SFD2; Atlas of Economic Complexity (atlas.hks.harvard.edu). Datos de origen: UN Comtrade, conciliados por el Growth Lab",
+  "archivo": "sitc_country_country_year.csv",
+  "url": "https://doi.org/10.7910/DVN/H8SFD2",
+  "licencia": "CC0 1.0 (comprobada en Harvard Dataverse, versión 18.0)",
+  "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "nota": "Cifras del Atlas: comercio conciliado con lo que declaran los países compradores (datos espejo), no las cifras oficiales del INE o del BCB; pueden diferir, sobre todo antes de 1990 y en oro y minerales.",
+  "descargado": "2026-12-19"
+ },
+ "crecimiento": {
+  "nombre": "Crecimiento del PIB real de los socios y del mundo, %",
+  "fuente": "Banco Mundial NY.GDP.MKTP.KD.ZG",
+  "codigo": "NY.GDP.MKTP.KD.ZG",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "descargado": "2026-12-19"
+ }
+}

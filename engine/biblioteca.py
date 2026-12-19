@@ -242,7 +242,7 @@ a.origen:hover{background:var(--surface-2)}
 
 
 def html_pagina(contratos: dict, licencias_bm: dict, codigos_bm: dict, largo: dict, eps: list[dict],
-                hilos: list[dict], fichas_panel: dict | None = None) -> str:
+                hilos: list[dict], fichas_panel: dict | None = None, fichas_mundo: dict | None = None) -> str:
     """Cuerpo de site/fuentes.html."""
     tipos = "".join(f'<tr id="origen-{k}"><td>{chip(origen_demo(k))}</td><td><b>{E(n)}</b><br>{E(t)}</td></tr>'
                     for k, (n, t) in TIPOS.items())
@@ -275,6 +275,12 @@ def html_pagina(contratos: dict, licencias_bm: dict, codigos_bm: dict, largo: di
                      f'<td><a href="{E(f.get("url", ""))}">{E(f.get("fuente", ""))}</a></td>'
                      f'<td>{_lic(nombre_lic or "sin comprobar", url_lic)}</td><td>{E(f.get("descargado", ""))}</td></tr>')
     panel = "".join(panel)
+    mundo = "".join(
+        f'<tr data-serie="mundo:{E(k)}"><td>{E(f.get("nombre", k))}</td>'
+        f'<td>{chip(origen(f.get("fuente", ""), url=f.get("url", "")) if "Atlas" not in f.get("fuente", "") else {"tipo": "historico", "etiqueta": "Atlas de Harvard", "texto": "Base académica con datos espejo (CC0)."})}</td>'
+        f'<td><a href="{E(f.get("url", ""))}">{E(f.get("fuente", ""))}</a></td>'
+        f'<td>{_lic(f.get("licencia", ""), f.get("licencia_url", ""))}</td><td>{E(f.get("descargado", ""))}</td></tr>'
+        for k, f in (fichas_mundo or {}).items())
     docs = documentos(eps, hilos)
     lis = "".join(
         f'<li>{chip(d["origen"])} <a href="{E(d["url"])}">{E(d["cita"])}</a> '
@@ -309,6 +315,11 @@ asesoría legal.</p>
 mano con <code>python -m collectors.panel</code>.</p>
 <details><summary>Ver la tabla</summary><table id="biblioteca-panel"><thead><tr><th>Serie</th><th>Origen</th><th>Fuente</th><th>Licencia</th>
 <th>Descargada</th></tr></thead><tbody>{panel}</tbody></table></details>""" if panel else ''}
+
+{f"""<h2 id="mundo">Bolivia y el mundo</h2><p>Precios de materias primas, comercio por socio y crecimiento de los socios
+(sesión 23). Se descarga a mano con <code>python -m collectors.mundo</code>.</p>
+<details><summary>Ver la tabla</summary><table id="biblioteca-mundo"><thead><tr><th>Serie</th><th>Origen</th><th>Fuente</th><th>Licencia</th>
+<th>Descargada</th></tr></thead><tbody>{mundo}</tbody></table></details>""" if mundo else ''}
 
 <h2 id="documentos">Documentos citados ({len(docs)})</h2>
 <p>Estudios, leyes, informes y notas de prensa que citan los episodios y los hilos. Son textos de sus autores:
@@ -355,7 +366,12 @@ def guardar(contratos: dict, largo: dict, eps: list[dict], hilos: list[dict], ru
     if os.path.exists(ruta_panel):
         with open(ruta_panel, encoding="utf-8") as f:
             fichas_panel = json.load(f)
-    cuerpo = html_pagina(contratos, licencias.leer(), codigos_bm(), largo, eps, hilos, fichas_panel)
+    fichas_mundo = None
+    ruta_mundo = os.path.join(paginas.RAIZ, "data", "mundo", "fuentes.json")
+    if os.path.exists(ruta_mundo):
+        with open(ruta_mundo, encoding="utf-8") as f:
+            fichas_mundo = json.load(f)
+    cuerpo = html_pagina(contratos, licencias.leer(), codigos_bm(), largo, eps, hilos, fichas_panel, fichas_mundo)
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(paginas._pagina("Biblioteca de fuentes", cuerpo, activo="fuentes"))
     return ruta

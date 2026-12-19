@@ -1,0 +1,32 @@
+{
+  "id": "guerra-ucrania-2022",
+  "anio": 2022,
+  "titulo": "La guerra en Ucrania encareció el combustible que Bolivia importa",
+  "en_1_minuto": "En 2022 Rusia invadió Ucrania y subieron los precios del petróleo, del diésel y de los alimentos. Bolivia ganó algo más por su gas, pero ya producía menos, y compraba al exterior gran parte del diésel y la gasolina que el Estado vende subvencionados. Pagar esas importaciones a precios altos consumió dólares que ya escaseaban, y desde 2023 hubo filas en bancos y surtidores.",
+  "canales": [
+    "importaciones",
+    "precios"
+  ],
+  "cadena": [
+    "Invasión rusa de Ucrania en 2022",
+    "Sube el precio internacional del diésel y la gasolina",
+    "El Estado paga más dólares por combustible importado y subvencionado",
+    "Las reservas se agotan y en 2023 faltan dólares y combustible"
+  ],
+  "series": [
+    "precio_petroleo",
+    "precio_gas"
+  ],
+  "episodio": "escasez-dolares-2023",
+  "fuentes": [
+    {
+      "cita": "FMI, Comunicado 25/018: concluye la consulta del Artículo IV de 2024 con Bolivia",
+      "url": "https://www.imf.org/en/news/articles/2025/01/28/pr25018-bolivia-imf-executive-board-concludes-2024-article-iv-consultation-with-bolivia"
+    },
+    {
+      "cita": "Correo del Sur, 'Bolivia, con segundos precios más bajos de los carburantes desde 2005 y filas desde 2023', 16 de agosto de 2026",
+      "url": "https://correodelsur.com/economia/20260816/bolivia-con-segundos-precios-mas-bajos-de-los-carburantes-desde-2005-y-filas-desde-2023.html"
+    }
+  ],
+  "estado": "borrador"
+}

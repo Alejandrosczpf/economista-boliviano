@@ -1,0 +1,33 @@
+{
+  "id": "crisis-financiera-2008",
+  "anio": 2008,
+  "titulo": "La crisis financiera de 2008 llegó a Bolivia por el comercio, no por los bancos",
+  "en_1_minuto": "En 2008 quebraron bancos en Estados Unidos y el mundo entró en recesión. A Bolivia el golpe le llegó por el comercio: bajaron los precios del petróleo, del gas y de los minerales, Brasil compró menos gas y los migrantes enviaron menos remesas. Sus bancos casi no estaban expuestos a los mercados financieros del mundo y el país tenía reservas de la bonanza, así que siguió creciendo en 2009.",
+  "canales": [
+    "precios",
+    "demanda",
+    "remesas"
+  ],
+  "cadena": [
+    "Quiebras bancarias en Estados Unidos y recesión mundial",
+    "Bajan los precios de las materias primas",
+    "Brasil compra menos gas y llegan menos remesas",
+    "Bolivia exporta menos pero usa sus reservas y sigue creciendo"
+  ],
+  "series": [
+    "precio_petroleo",
+    "precio_zinc"
+  ],
+  "episodio": "crisis-mundial-2008",
+  "fuentes": [
+    {
+      "cita": "FMI, Nota de Información al Público 10/09: concluye la consulta del Artículo IV de 2009 con Bolivia (enero de 2010)",
+      "url": "https://www.imf.org/en/news/articles/2015/09/28/04/53/pn1009"
+    },
+    {
+      "cita": "Banco Central de Bolivia, Memoria 2009, capítulo 1: entorno internacional",
+      "url": "https://www.bcb.gob.bo/webdocs/publicacionesbcb/gestion2009_cap1.pdf"
+    }
+  ],
+  "estado": "borrador"
+}
