@@ -23,7 +23,10 @@ def test_en_el_pulso_las_secciones_son_anclas_y_fuera_van_a_index():
     adentro, afuera = barra("hoy", en_index=True), barra("archivo", en_index=False)
     assert 'href="#/episodios"' in adentro and 'href="index.html#/episodios"' in afuera
     for _, _, destino in SECUNDARIAS:
-        assert f'href="{destino}"' in adentro and f'href="{destino}"' in afuera
+        if destino.startswith("#"):   # secciones de la aplicación (Ajustes): como las principales
+            assert f'href="{destino}"' in adentro and f'href="index.html{destino}"' in afuera
+        else:
+            assert f'href="{destino}"' in adentro and f'href="{destino}"' in afuera
 
 
 def test_la_seccion_activa_se_marca():

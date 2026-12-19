@@ -140,16 +140,18 @@ def comparar(antes: dict, hoy: dict, tarjetas: dict, eps: dict, a_un_paso: dict,
         fa, fh = (da.get(i) or {}).get("fecha"), x.get("fecha")
         if i in tarjetas and i not in cambiaron and fa and fh and fh != fa and _dias(fa, fh) > MIN_DIAS_DATO:
             t = tarjetas[i]
-            nuevos.append((t["titulo"], f"{t['titulo']}: {_num(x['valor'], t.get('unidad', ''))} ({fe(fh)})"))
+            nuevos.append((t["titulo"], f"{t['titulo']}: {_num(x['valor'], t.get('unidad', ''))} ({fe(fh)})", i))
     nuevos.sort()
+    # "series": los indicadores del aviso, para que quien silenció todos ellos no lo vea (sesión 33)
     if len(nuevos) == 1:
         nov(f"datos:{d}", "datos", f"Dato nuevo: {nuevos[0][1]}; no cambia su semáforo",
-            "Llegó una cifra más reciente de una fuente oficial.", "#/hoy")
+            "Llegó una cifra más reciente de una fuente oficial.", "#/hoy", series=[nuevos[0][2]])
     elif nuevos:
-        nombres = ", ".join(n.lower() if k else n for k, (n, _) in enumerate(nuevos[:3]))
+        nombres = ", ".join(n.lower() if k else n for k, (n, _, _) in enumerate(nuevos[:3]))
         nov(f"datos:{d}", "datos",
             f"{len(nuevos)} datos nuevos ({nombres}{'…' if len(nuevos) > 3 else ''}); ninguno cambia el semáforo",
-            "Llegaron cifras más recientes de las fuentes oficiales.", "#/hoy", detalle=[t for _, t in nuevos])
+            "Llegaron cifras más recientes de las fuentes oficiales.", "#/hoy", detalle=[t for _, t, _ in nuevos],
+            series=[i for _, _, i in nuevos])
 
     # 6. episodios publicados, revisados o corregidos
     ea, eh = antes.get("episodios"), hoy.get("episodios")

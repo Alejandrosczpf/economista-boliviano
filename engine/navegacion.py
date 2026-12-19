@@ -15,6 +15,8 @@ ICONOS = {
     "episodios": '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/>',
     "repaso": '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M9 12l2 2 4-4"/>',
     "hilos": '<path d="M4 18c4-8 12-4 16-12"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="6" r="2"/><path d="M9 13l2 2M13 9l2 2"/>',
+    "video": '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/><path d="M8 9.5v5l4-2.5z"/>',
+    "ajustes": '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
     "mundo": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
     "metodologia": '<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 8h6M9 12h6"/>',
     "fuentes": '<path d="M4 5h5v15H4zM10 5h4v15h-4z"/><path d="M15.5 6.2l3.8-1 3.2 13.6-3.8 1z"/>',
@@ -30,12 +32,14 @@ PRINCIPALES = [
     ("episodios", "Episodios", "#/episodios", None),
     ("repaso", "Repasar", "#/repaso", None),
     ("hilos", "Lo que arrastramos", "#/hilos", None),
+    ("video", "Para video", "#/video", None),
     ("mundo", "Bolivia y el mundo", "#/mundo", 23),
 ]
 SECUNDARIAS = [
     ("metodologia", "Cómo se calcula", "metodologia.html"),
     ("fuentes", "Biblioteca de fuentes", "fuentes.html"),
     ("archivo", "Archivo", "archivo.html"),
+    ("ajustes", "Ajustes", "#/ajustes"),
     ("rss", "Informes por RSS", "informes.xml"),
 ]
 
@@ -55,7 +59,10 @@ def barra(activo: str = "hoy", en_index: bool = True) -> str:
     secundarios = []
     for clave, etiqueta, destino in SECUNDARIAS:
         actual = ' aria-current="page"' if clave == activo else ""
-        secundarios.append(f'<a href="{destino}" class="secundario"{actual}>{_icono(clave)}<span>{html.escape(etiqueta)}</span></a>')
+        # las secciones de la aplicación (#/...) llevan data-vista, como las principales, para marcarse al navegar
+        vista = f' data-vista="{clave}"' if destino.startswith("#") else ""
+        href = (pre + destino) if destino.startswith("#") else destino
+        secundarios.append(f'<a href="{href}" class="secundario"{vista}{actual}>{_icono(clave)}<span>{html.escape(etiqueta)}</span></a>')
     return f"""<nav class="lateral" aria-label="Secciones">
   <div class="marca"><button type="button" class="compactar" aria-label="Mostrar u ocultar los nombres de las secciones" title="Compactar la barra">{_icono('menu')}</button><span>Economista<br>Boliviano</span></div>
   {''.join(enlaces)}

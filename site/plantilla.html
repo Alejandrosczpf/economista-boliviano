@@ -142,7 +142,24 @@ main{min-width:0}
 /* episodios estilo YouTube (sesión 21): visto, borrador, causa -> efecto, cifras */
 .lateral .contador{margin-left:auto;background:var(--critical);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;line-height:1.5}
 .lateral .contador[hidden]{display:none}
-.barra-visto{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--critical)}
+.barra-progreso{position:absolute;left:0;bottom:0;height:4px;background:var(--critical);border-radius:0 2px 2px 0}
+.miniatura:has(.barra-progreso)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(128,128,128,.35);z-index:0}
+.barra-progreso{z-index:1}
+.lateral .contador.neutro{background:var(--text-secondary)}
+.visto-atenuado{opacity:.6}
+.aviso-exportar{border-left:4px solid var(--warning)}
+.ajustes h3{margin:0 0 8px;font-size:15px}
+.ajustes .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.ajustes .fila:first-of-type{border-top:0}
+.ajustes .fila > span:first-child{flex:1 1 260px}
+.ajustes select{font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.ajustes table td,.ajustes table th{padding:6px 8px}
+kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface-1)}
+.video-lista{list-style:none;padding:0;margin:0}
+.video-lista li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.video-lista li:first-child{border-top:0}
+.video-lista .tit{flex:1 1 300px}
+.leido{font-size:12px;color:var(--text-muted)}
 .tarjeta.vista-ya .miniatura svg{opacity:.55}
 .borrador{display:inline-block;border:1px solid var(--warning);color:var(--text-primary);border-radius:4px;font-size:11px;padding:0 5px;text-transform:uppercase;letter-spacing:.03em}
 .filtros-linea{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13px;color:var(--text-muted)}
@@ -269,6 +286,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 
   <section class="vista" data-vista="hoy" aria-label="Hoy">
   <section class="card resumen" id="resumen" aria-label="En pocas palabras"></section>
+  <section class="card aviso-exportar" id="aviso-exportar" aria-label="Guardar su avance" hidden></section>
   <section class="card aviso-repaso" id="aviso-repaso" aria-label="Repaso" hidden></section>
   <section class="card novedades" id="novedades" aria-label="Novedades" hidden></section>
 
@@ -332,6 +350,8 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   <section class="vista" data-vista="linea" aria-label="Línea de tiempo" hidden><div id="vista-linea"></div></section>
   <section class="vista" data-vista="hilos" aria-label="Lo que arrastramos" hidden><div id="vista-hilos"></div></section>
   <section class="vista" data-vista="mundo" aria-label="Bolivia y el mundo" hidden><div id="vista-mundo"></div></section>
+  <section class="vista" data-vista="video" aria-label="Para video" hidden><div id="vista-video"></div></section>
+  <section class="vista" data-vista="ajustes" aria-label="Ajustes" hidden><div id="vista-ajustes"></div></section>
 
   <footer id="pie"></footer>
 </div>
@@ -770,6 +790,7 @@ function vistos(){ try { return JSON.parse(localStorage.getItem(LS_VISTOS)||'{}'
 function marcarVisto(id, si){
   const v = vistos(); if (si) v[id] = new Date().toISOString().slice(0,10); else delete v[id];
   try { localStorage.setItem(LS_VISTOS, JSON.stringify(v)); } catch(e){}
+  if (si) pedirPersistencia(false);
   catalogo().then(C=>{ contador(C); sincronizarRepaso(C); }).catch(()=>{});
   if (typeof novedadesJSON==='function') novedadesJSON().then(contadorHoy).catch(()=>{});
 }
@@ -828,6 +849,141 @@ function mezclarRepaso(a, b){
   return n;
 }
 // </repaso-logica>
+// ---------- Pulido estilo YouTube (sesión 33): lógica pura, probada con node (tests/test_pulido.py) ----------
+// Ideas de la investigación del 14-dic-2026: barra roja de progreso bajo la miniatura (ayuda de YouTube), lo ya
+// visto en modo normal / atenuado / oculto por sección (youtube-hide-watched, MIT), silenciar indicadores,
+// recordatorio de exportar (Safari borra lo guardado por un sitio tras 7 días sin uso: WebKit, 2020),
+// "marcar todo lo anterior a una fecha", atajos j / k / v y la lista "Para video".
+// <pulido-logica>
+const MODOS = ['normal', 'atenuado', 'oculto'];
+const SECCIONES_VISTO = {episodios:'Grilla de episodios (con el filtro «Todos»)', relacionados:'Relacionados, al lado de un episodio',
+  hilos:'Episodios dentro de un hilo', linea:'Episodios bajo la línea de tiempo'};
+const DIAS_RECORDAR = 6;        // Safari borra a los 7 días sin uso: avisar antes
+const MAX_VIDEO = 200;
+const idValido = k => typeof k === 'string' && k.length > 0 && k.length < 200;
+const esFecha = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const diasEntre = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+// modo de lo ya visto en una sección; por omisión "atenuado" (lo que la aplicación hacía antes)
+function modoDe(cfg, seccion){ const m = cfg && cfg[seccion]; return MODOS.includes(m) ? m : 'atenuado'; }
+// progreso de lectura de un episodio, de 0 a 1: partes vistas sobre partes totales; marcado como visto = 1
+function progreso(p, visto){
+  if (visto) return 1;
+  if (!p || !Array.isArray(p.pasos) || !(p.total > 0)) return 0;
+  return Math.min(1, new Set(p.pasos).size / p.total);
+}
+function registrarPaso(prog, id, paso, total){
+  const p = prog[id] && Array.isArray(prog[id].pasos) ? prog[id] : {pasos:[]};
+  if (!p.pasos.includes(paso)) p.pasos.push(paso);
+  p.total = total; prog[id] = p;
+  return p;
+}
+// una novedad está silenciada si es de un indicador silenciado (o si todos sus datos lo son); las del índice, nunca
+function silenciada(i, sil){
+  if (!sil) return false;
+  if (i.serie) return !!sil[i.serie];
+  if (Array.isArray(i.series) && i.series.length) return i.series.every(s=>sil[s]);
+  return false;
+}
+// "marcar todo lo anterior a [fecha]": ids de las novedades con fecha anterior que todavía no se vieron
+function anterioresA(items, fecha, yaVistas){
+  if (!esFecha(fecha)) return [];
+  return items.filter(i=>i.fecha < fecha && !(yaVistas && yaVistas[i.id])).map(i=>i.id);
+}
+// ¿recordar exportar? Solo si el navegador no prometió guardar, hay avance que perder y pasaron más de 6 días
+// desde la visita anterior sin exportar después de ella
+function recordarExportar(uso, hoy, persistido, hayAvance){
+  if (persistido || !hayAvance || !uso || !esFecha(uso.anterior)) return false;
+  if (diasEntre(uso.anterior, hoy) <= DIAS_RECORDAR) return false;
+  return !(esFecha(uso.exportado) && uso.exportado >= uso.anterior);
+}
+function registrarVisita(uso, hoy){
+  const u = Object.assign({}, uso);
+  if (u.ultima !== hoy) { u.anterior = esFecha(u.ultima) ? u.ultima : undefined; u.ultima = hoy; }
+  return u;
+}
+// atajos j / k: el vecino en una lista ordenada (sin dar la vuelta)
+function vecino(ids, id, dir){
+  const i = ids.indexOf(id);
+  if (i < 0) return ids.length ? ids[dir > 0 ? 0 : ids.length - 1] : null;
+  const j = i + (dir > 0 ? 1 : -1);
+  return j >= 0 && j < ids.length ? ids[j] : null;
+}
+// "Para video": clave tipo:id, con la fecha en que se guardó
+function alternarVideo(lista, tipo, id, hoy){
+  const k = tipo + ':' + id;
+  if (lista[k]) { delete lista[k]; return false; }
+  if (Object.keys(lista).length >= MAX_VIDEO) return false;
+  lista[k] = {tipo, id, fecha: hoy}; return true;
+}
+// importar: solo se aceptan valores con la forma esperada; importar dos veces no daña nada
+function mezclarModos(a, b){
+  let n = 0; if (!b || typeof b !== 'object' || Array.isArray(b)) return 0;
+  for (const [k, v] of Object.entries(b)) if (k in SECCIONES_VISTO && MODOS.includes(v)) { a[k] = v; n++; }
+  return n;
+}
+function mezclarSilenciados(a, b){
+  let n = 0; if (!b || typeof b !== 'object' || Array.isArray(b)) return 0;
+  for (const [k, v] of Object.entries(b)) if (idValido(k) && v === true && !a[k]) { a[k] = true; n++; }
+  return n;
+}
+function mezclarVideo(a, b){
+  let n = 0; if (!b || typeof b !== 'object' || Array.isArray(b)) return 0;
+  for (const [k, v] of Object.entries(b)) {
+    if (!idValido(k) || !v || typeof v !== 'object' || !['episodio', 'hilo'].includes(v.tipo) || !idValido(v.id)
+        || k !== v.tipo + ':' + v.id || !esFecha(v.fecha) || a[k] || Object.keys(a).length >= MAX_VIDEO) continue;
+    a[k] = {tipo:v.tipo, id:v.id, fecha:v.fecha}; n++;
+  }
+  return n;
+}
+function mezclarProgreso(a, b){
+  let n = 0; if (!b || typeof b !== 'object' || Array.isArray(b)) return 0;
+  for (const [k, v] of Object.entries(b)) {
+    if (!idValido(k) || !v || !Array.isArray(v.pasos) || !(Number.isInteger(v.total) && v.total > 0 && v.total < 50)) continue;
+    const pasos = v.pasos.filter(p=>idValido(p)).slice(0, 50);
+    const y = a[k] && Array.isArray(a[k].pasos) ? a[k] : {pasos:[], total:v.total};
+    const antes = y.pasos.length;
+    pasos.forEach(p=>{ if (!y.pasos.includes(p)) y.pasos.push(p); });
+    y.total = Math.max(y.total || 0, v.total); a[k] = y;
+    if (y.pasos.length > antes) n++;
+  }
+  return n;
+}
+// </pulido-logica>
+const LS_MODOS = 'eb.v1.modos', LS_SIL = 'eb.v1.silenciados', LS_VIDEO = 'eb.v1.video', LS_PROG = 'eb.v1.progreso', LS_USO = 'eb.v1.uso';
+function leerLS(k){ try { const s = JSON.parse(localStorage.getItem(k)||'{}'); return s && typeof s==='object' && !Array.isArray(s) ? s : {}; } catch(e){ return {}; } }
+function guardarLS(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+const modoVisto = seccion => modoDe(leerLS(LS_MODOS), seccion);
+const barraProgreso = pr => pr > 0 ? `<span class="barra-progreso" style="width:${Math.round(pr*100)}%" aria-hidden="true"></span>` : '';
+function hayAvance(){ return Object.keys(vistos()).length + Object.keys(leerLS(LS_VIDEO)).length + Object.keys(estadoRep()).length > 0; }
+function pedirPersistencia(manual){
+  // el navegador decide; Chrome lo concede según el uso, Firefox pregunta, Safari lo concede a las apps en la pantalla de inicio
+  const uso = leerLS(LS_USO);
+  if (!manual && uso.pidio) return Promise.resolve(null);
+  uso.pidio = hoyISO(); guardarLS(LS_USO, uso);
+  return navigator.storage && navigator.storage.persist ? navigator.storage.persist().catch(()=>false) : Promise.resolve(false);
+}
+const persistido = () => navigator.storage && navigator.storage.persisted ? navigator.storage.persisted().catch(()=>false) : Promise.resolve(false);
+function contadorVideo(){
+  const a = document.querySelector('.lateral a[data-vista="video"]');
+  if (!a) return;
+  const n = Object.keys(leerLS(LS_VIDEO)).length;
+  let b = a.querySelector('.contador');
+  if (!b) { b = document.createElement('span'); b.className = 'contador neutro'; a.appendChild(b); }
+  b.textContent = n; b.hidden = !n; b.setAttribute('aria-label', `${n} guardados para video`);
+}
+function botonVideo(tipo, id){
+  const si = !!leerLS(LS_VIDEO)[tipo + ':' + id];
+  return `<button type="button" class="boton" data-video-tipo="${tipo}" data-video-id="${esc(id)}" aria-pressed="${si}" title="Guárdelo para armar un video después (vista «Para video»)">${si ? '★ Guardado para video' : '☆ Guardar para video'}</button>`;
+}
+document.addEventListener('click', ev=>{
+  const b = ev.target.closest && ev.target.closest('button[data-video-tipo]');
+  if (!b) return;
+  const lista = leerLS(LS_VIDEO), si = alternarVideo(lista, b.dataset.videoTipo, b.dataset.videoId, hoyISO());
+  guardarLS(LS_VIDEO, lista); pedirPersistencia(false);
+  b.setAttribute('aria-pressed', si); b.textContent = si ? '★ Guardado para video' : '☆ Guardar para video';
+  contadorVideo();
+  avisoDeshacer(si ? 'Guardado en «Para video».' : 'Quitado de «Para video».');
+});
 const LS_REP = 'eb.v1.repaso';
 function estadoRep(){ try { const s = JSON.parse(localStorage.getItem(LS_REP)||'{}'); return s && typeof s==='object' && !Array.isArray(s) ? s : {}; } catch(e){ return {}; } }
 function guardarRep(s){ try { localStorage.setItem(LS_REP, JSON.stringify(s)); } catch(e){} }
@@ -945,10 +1101,14 @@ function miniaturaEp(C, e){
 }
 // tiempo de lectura (como la duración de un video): unas 200 palabras por minuto
 const minutos = e => Math.max(1, Math.round([e.en_1_minuto, e.que_paso, ...e.causas, ...e.consecuencias].join(' ').split(/\s+/).length / 200));
-function tarjetaEp(C, e){
+function tarjetaEp(C, e, seccion){
+  // seccion: dónde aparece (modo de lo ya visto: normal, atenuado u oculto; ver Ajustes). Sin seccion, normal.
   const visto = vistos()[e.id], car = e.carriles.map(c=>C.carriles[c]).join(' · ');
-  return `<a class="tarjeta${visto?' vista-ya':''}" href="#/episodio/${e.id}"><div class="miniatura">${miniaturaEp(C, e)}
-      <span class="duracion" title="Tiempo de lectura">${minutos(e)} min</span>${visto?'<span class="barra-visto" aria-hidden="true"></span>':''}</div>
+  const modo = seccion ? modoVisto(seccion) : 'normal';
+  if (visto && modo === 'oculto') return '';
+  const pr = progreso(leerLS(LS_PROG)[e.id], visto);
+  return `<a class="tarjeta${visto && modo==='atenuado'?' vista-ya':''}" href="#/episodio/${e.id}" data-id="${e.id}"><div class="miniatura">${miniaturaEp(C, e)}
+      <span class="duracion" title="Tiempo de lectura">${minutos(e)} min</span>${barraProgreso(pr)}</div>
     <h3>${esc(e.titulo)}</h3><div class="meta">${car}${e.estado==='borrador'?' · <span class="borrador">borrador</span>':''}${visto?' · visto':''}</div></a>`;
 }
 
@@ -973,7 +1133,7 @@ function mostrarEpisodios(){
       && (F.carril==='todos' || e.carriles.includes(F.carril)) && (F.hilo==='todos' || e.hilos.includes(F.hilo))
       && e.anio_fin>=era[2] && e.anio_inicio<=era[3]);
     lista.sort((a,b)=>(a.anio_inicio-b.anio_inicio)*(F.orden==='antiguos'?1:-1));
-    g.innerHTML = lista.map(e=>tarjetaEp(C, e)).join('') || (F.ver==='sin-ver' && !sinVer
+    g.innerHTML = lista.map(e=>tarjetaEp(C, e, F.ver==='todos' ? 'episodios' : null)).join('') || (F.ver==='sin-ver' && !sinVer
       ? `<div class="pronto"><b>Ya vio todos los episodios.</b> Puede volver a verlos con el filtro "Vistos" o "Todos".</div>`
       : '<div class="sub">Ningún episodio con esos filtros.</div>');
     contador(C);
@@ -1047,29 +1207,30 @@ function mostrarEpisodio(id){
       <div class="sub">${anios(e)} · ${e.carriles.map(c=>C.carriles[c]).join(' · ')}${e.estado==='borrador'
         ? ' · <span class="borrador" title="Redactado por IA con fuentes y revisado por un verificador automático; todavía sin revisión humana">borrador</span>' : ''}</div>
       <div class="acciones"><button type="button" class="boton" id="btn-visto" aria-pressed="${visto}">${visto ? '✓ Visto' : 'Marcar como visto'}</button>
-        ${siguiente ? `<a class="boton principal" href="#/episodio/${siguiente.id}" id="btn-siguiente">Siguiente sin ver →</a>` : ''}</div>
-      <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(e.en_1_minuto)}</div>
-      ${pide ? `<div class="card prediga" id="prediga" style="margin-top:14px"><b>Prediga antes de ver.</b> ${esc(e.pregunta)}
+        ${siguiente ? `<a class="boton principal" href="#/episodio/${siguiente.id}" id="btn-siguiente">Siguiente sin ver →</a>` : ''}
+        ${botonVideo('episodio', e.id)} <span class="leido" id="leido" aria-live="polite"></span></div>
+      <div class="card" data-paso="minuto" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(e.en_1_minuto)}</div>
+      ${pide ? `<div class="card prediga" id="prediga" data-paso="pregunta" style="margin-top:14px"><b>Prediga antes de ver.</b> ${esc(e.pregunta)}
         <div class="sub" style="margin:6px 0 10px">Piense su respuesta unos segundos: comparar lo que uno espera con lo que pasó ayuda a recordarlo.</div>
-        <button type="button" class="boton principal" id="btn-revelar">Ver la respuesta</button></div>` : (e.pregunta ? `<div class="card" style="margin-top:14px"><b>Pregunta del episodio.</b> ${esc(e.pregunta)}</div>` : '')}
-      <div id="graficos-ep"${pide?' hidden':''}>${graficos.map((s,i)=>`<div class="card chart" id="g-ep-${i}" style="margin-top:14px"></div>`).join('')}</div>
-      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:15px">Qué pasó</h3>${esc(e.que_paso).split(/\n\n+/).map(p=>`<p>${p}</p>`).join('')}</div>
-      <div class="card causa-efecto" style="margin-top:14px"><div><h3>Causas</h3><ul>${e.causas.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+        <button type="button" class="boton principal" id="btn-revelar">Ver la respuesta</button></div>` : (e.pregunta ? `<div class="card" data-paso="pregunta" style="margin-top:14px"><b>Pregunta del episodio.</b> ${esc(e.pregunta)}</div>` : '')}
+      <div id="graficos-ep" data-paso="graficos"${pide?' hidden':''}>${graficos.map((s,i)=>`<div class="card chart" id="g-ep-${i}" style="margin-top:14px"></div>`).join('')}</div>
+      <div class="card" data-paso="que_paso" style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:15px">Qué pasó</h3>${esc(e.que_paso).split(/\n\n+/).map(p=>`<p>${p}</p>`).join('')}</div>
+      <div class="card causa-efecto" data-paso="causas" style="margin-top:14px"><div><h3>Causas</h3><ul>${e.causas.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
         <div class="flecha" aria-hidden="true">→</div><div><h3>Consecuencias</h3><ul>${e.consecuencias.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
-      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Cifras clave</h3><ul class="cifras">${e.cifras.map(cifra).join('')}</ul></div>
-      ${(e.repaso||[]).length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Preguntas para recordar</h3>
+      <div class="card" data-paso="cifras" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Cifras clave</h3><ul class="cifras">${e.cifras.map(cifra).join('')}</ul></div>
+      ${(e.repaso||[]).length ? `<div class="card" data-paso="repaso" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Preguntas para recordar</h3>
         ${e.repaso.map(q=>`<details class="repaso-q"><summary>${esc(q.pregunta)}</summary><p>${esc(q.respuesta)}</p></details>`).join('')}
         <div class="nota" id="nota-repaso">${notaRepaso(visto)}</div></div>` : ''}
-      ${indiceAnios.length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Qué marcaba nuestro índice de riesgo</h3>
+      ${indiceAnios.length ? `<div class="card" data-paso="indice" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Qué marcaba nuestro índice de riesgo</h3>
         <div class="chips">${indiceAnios.map(r=>`<a class="chip" href="#/episodio/${r.anio}">${icono(ESTL2[r.estado][0])} ${r.anio}: ${nf(r.indice,0)}/100</a>`).join('')}</div>
         <div class="nota">Calculado después, con los datos oficiales de cada año (prueba histórica). Un clic muestra qué marcaba cada indicador.</div></div>` : ''}
-      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Lo que arrastramos desde aquí</h3>
+      <div class="card" data-paso="hilos" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Lo que arrastramos desde aquí</h3>
         <div class="chips">${e.hilos.map(h=>`<a class="chip" href="#/hilos/${h}">${esc(C.hilos[h]||h)}</a>`).join('')}</div></div>
-      <div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Fuentes</h3>
+      <div class="card" data-paso="fuentes" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Fuentes</h3>
         <ul class="fuentes">${e.fuentes.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cita)}</a></li>`).join('')}</ul>
         <div class="nota">${e.estado==='borrador' ? 'Borrador: lo redactó una IA a partir de estas fuentes y otro agente verificó cada afirmación y cada cifra; las cifras atadas a una serie se comprueban solas en cada actualización. Falta la revisión de una persona.' : 'Revisado por una persona.'}</div></div>
      </div>
-     <aside class="relacionados" aria-label="Episodios relacionados"><div class="sub">Relacionados</div>${rel.map(x=>tarjetaEp(C, x)).join('')}</aside></div>`;
+     <aside class="relacionados" aria-label="Episodios relacionados"><div class="sub">Relacionados</div>${rel.map(x=>tarjetaEp(C, x, 'relacionados')).join('') || '<div class="nota">Ya vio todos los relacionados (están ocultos: ver <a href="#/ajustes">Ajustes</a>).</div>'}</aside></div>`;
     const dibujar = () => graficos.forEach((sid,i)=>{
       const s = C.series[sid];
       graficoAnual(document.getElementById('g-ep-'+i), s, e.anio_inicio-15, e.anio_fin+15, e.anio_inicio, e.anio_fin, s.nombre);
@@ -1083,9 +1244,65 @@ function mostrarEpisodio(id){
       const nr = document.getElementById('nota-repaso'); if (nr) nr.innerHTML = notaRepaso(ya); });
     const sg = document.getElementById('btn-siguiente');
     if (sg) sg.addEventListener('click', ()=>marcarVisto(e.id, true));
+    seguirPasos(e.id);
     contador(C);
   }).catch(err=>{ el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div><div class="pronto">No se pudo cargar el catálogo (${esc(err.message)}).</div>`; });
 }
+
+// Partes leídas de un episodio (barra de progreso de la miniatura): una parte cuenta cuando se ve al menos la mitad
+let OBS = null;
+function seguirPasos(id){
+  if (OBS) OBS.disconnect();
+  const partes = [...document.querySelectorAll('#episodio [data-paso]')], total = partes.length;
+  const mostrarLeido = () => {
+    const el = document.getElementById('leido'), p = leerLS(LS_PROG)[id], n = p ? new Set(p.pasos).size : 0;
+    if (el) el.textContent = vistos()[id] ? '' : n ? `Leyó ${Math.min(n, total)} de ${total} partes` : '';
+  };
+  mostrarLeido();
+  if (!('IntersectionObserver' in window) || !total) return;
+  OBS = new IntersectionObserver(ents=>{
+    let cambio = false;
+    const prog = leerLS(LS_PROG);
+    ents.forEach(en=>{ if (en.isIntersecting && !en.target.hidden) { const antes = (prog[id]||{pasos:[]}).pasos.length;
+      registrarPaso(prog, id, en.target.dataset.paso, total); cambio ||= prog[id].pasos.length > antes; OBS.unobserve(en.target); } });
+    if (cambio) { guardarLS(LS_PROG, prog); mostrarLeido(); }
+  }, {threshold: 0.5});
+  partes.forEach(x=>OBS.observe(x));
+  const rv = document.getElementById('btn-revelar');   // los gráficos ocultos se cuentan cuando aparecen
+  if (rv) rv.addEventListener('click', ()=>{ const g = document.getElementById('graficos-ep'); if (g) { OBS.observe(g); } });
+}
+
+// Atajos (sesión 33): j = siguiente, k = anterior, v = marcar o desmarcar como visto (en Episodios y en un episodio)
+document.addEventListener('keydown', ev=>{
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || !['j','k','v'].includes(ev.key)) return;
+  const tag = (ev.target && ev.target.tagName) || '';
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (ev.target && ev.target.isContentEditable)) return;
+  const r = ruta();
+  if (r.v === 'episodio') {
+    catalogo().then(C=>{
+      if (ev.key === 'v') { const b = document.getElementById('btn-visto'); if (b) b.click(); return; }
+      const ids = C.episodios.slice().sort((a,b)=>a.anio_inicio-b.anio_inicio || a.anio_fin-b.anio_fin).map(e=>e.id);
+      const otro = vecino(ids, r.id, ev.key === 'j' ? 1 : -1);
+      if (otro) location.hash = '#/episodio/' + otro;
+    }).catch(()=>{});
+    ev.preventDefault();
+  } else if (r.v === 'episodios') {
+    const cartas = [...document.querySelectorAll('#grilla-episodios .tarjeta')];
+    if (!cartas.length) return;
+    const actual = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.tarjeta') : null;
+    if (ev.key === 'v') {
+      if (!actual) return;
+      const id = actual.dataset.id, i = cartas.indexOf(actual), ya = !vistos()[id];
+      marcarVisto(id, ya); mostrarEpisodios();
+      avisoDeshacer(ya ? 'Marcado como visto.' : 'Desmarcado.', ()=>{ marcarVisto(id, !ya); mostrarEpisodios(); });
+      setTimeout(()=>{ const n = [...document.querySelectorAll('#grilla-episodios .tarjeta')]; const f = n.find(x=>x.dataset.id===id) || n[Math.min(i, n.length-1)]; if (f) f.focus(); }, 60);
+    } else {
+      const ids = cartas.map(c=>c.dataset.id), otro = vecino(ids, actual ? actual.dataset.id : null, ev.key === 'j' ? 1 : -1);
+      const c = cartas.find(x=>x.dataset.id===otro); if (c) { c.focus(); c.scrollIntoView({block:'nearest'}); }
+    }
+    ev.preventDefault();
+  }
+});
 
 // Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
 const PROXIMAS = {
@@ -1146,7 +1363,7 @@ function mostrarHilos(id){
         <div class="sub">Problemas que cruzan la historia de Bolivia. Cada hilo junta sus episodios en orden, gráficos de largo plazo,
           cómo está hoy y qué lo empeoraría o lo mejoraría. Las franjas de cada miniatura son sus episodios.</div>
         <div class="grilla" style="margin-top:14px">${H.hilos.map(h=>`<a class="tarjeta" href="#/hilos/${h.id}"><div class="miniatura">${miniaturaHilo(H, C, h)}
-          <span class="duracion">${h.episodios.length} episodios</span></div><h3>${esc(h.titulo)}</h3>
+          <span class="duracion">${h.episodios.length} episodios</span>${barraProgreso(h.episodios.length ? h.episodios.filter(i=>vistos()[i]).length / h.episodios.length : 0)}</div><h3>${esc(h.titulo)}</h3>
           <div class="meta">${resumenHoy(h) || esc(h.nombre)}${borr(h)}</div></a>`).join('')}</div>`;
       return;
     }
@@ -1159,9 +1376,11 @@ function mostrarHilos(id){
     el.innerHTML = `<div class="migas"><a href="#/hilos">← Lo que arrastramos</a></div>
       <h2 class="titulo-vista">${esc(h.titulo)}</h2>
       <div class="sub">${esc(h.nombre)} · ${eps.length} episodios${vistosN ? ` (vio ${vistosN})` : ''}${borr(h)}</div>
+      <div class="acciones">${botonVideo('hilo', h.id)}</div>
       <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(h.en_1_minuto)}</div>
       ${eps.length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">La historia, episodio por episodio</h3>
-        <ol class="hilo-historia">${eps.map(e=>`<li><span class="anios">${anios(e)}</span><span><a href="#/episodio/${e.id}">${esc(e.titulo)}</a>${v[e.id] ? ' <span class="sub">· ✓ visto</span>' : ''}</span></li>`).join('')}</ol></div>` : ''}
+        <ol class="hilo-historia">${eps.filter(e=>!(v[e.id] && modoVisto('hilos')==='oculto')).map(e=>`<li class="${v[e.id] && modoVisto('hilos')==='atenuado' ? 'visto-atenuado' : ''}"><span class="anios">${anios(e)}</span><span><a href="#/episodio/${e.id}">${esc(e.titulo)}</a>${v[e.id] ? ' <span class="sub">· ✓ visto</span>' : ''}</span></li>`).join('')}</ol>
+        ${modoVisto('hilos')==='oculto' && vistosN ? `<div class="nota">${vistosN} ya vistos, ocultos (<a href="#/ajustes">Ajustes</a>).</div>` : ''}</div>` : ''}
       ${series.map((s,i)=>`<div class="card chart" id="g-hilo-${i}" style="margin-top:14px"></div>`).join('')}
       ${(h.hoy||[]).some(datoPulso) ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Cómo está hoy</h3>
         <ul class="hilo-hoy">${h.hoy.filter(datoPulso).map(i=>`<li>${lineaPulso(i)}</li>`).join('')}</ul>
@@ -1251,7 +1470,7 @@ async function mostrarLinea(clave){
     ${era ? `<p class="era-nota">Esta era empieza con <a href="#/episodio/${era.ep}">${esc((C.episodios.find(e=>e.id===era.ep)||{}).titulo||era.ep)}</a>.
       <span class="sub">Las eras son una forma de agrupar los episodios (una interpretación), no un dato.</span></p>` : ''}
     <h3 class="sub-titulo">Episodios ${era ? 'de esta era' : 'en orden'}</h3>
-    <ol class="linea-lista">${visibles.slice().sort((x,y)=>x.anio_inicio-y.anio_inicio).map(e=>`<li class="${vistos()[e.id]?'visto':''}">
+    <ol class="linea-lista">${visibles.slice().sort((x,y)=>x.anio_inicio-y.anio_inicio).filter(e=>!(vistos()[e.id] && modoVisto('linea')==='oculto')).map(e=>`<li class="${vistos()[e.id] && modoVisto('linea')!=='normal' ? 'visto' : ''}">
       <span class="anio">${anios(e)}</span> <a href="#/episodio/${e.id}">${esc(e.titulo)}</a>
       <span class="sub">${e.carriles.map(c=>C.carriles[c]).join(' · ')}${vistos()[e.id]?' · ✓ visto':''}</span></li>`).join('')}</ol>`;
   document.getElementById('serie-linea').onchange = ev=>{ serieLinea = ev.target.value; mostrarLinea(clave); };
@@ -1392,6 +1611,7 @@ function tarjetaNov(i, vista){
     <div class="nov-botones">
       <button class="boton chico" data-visto="${esc(i.id)}" aria-label="${vista ? 'Volver a mostrar' : 'Marcar como visto'}: ${esc(i.titulo)}">${vista ? 'Volver a mostrar' : '✓ Visto'}</button>
       <button class="boton chico sutil" data-copiar="${esc(i.id)}" title="Copia un párrafo con la fuente, para un guion o para WhatsApp">Copiar explicación</button>
+      ${i.serie ? `<button class="boton chico sutil" data-silenciar="${esc(i.serie)}" title="No volver a mostrar novedades de este indicador (se deshace en Ajustes)">Silenciar este indicador</button>` : ''}
     </div>
   </li>`;
 }
@@ -1408,8 +1628,8 @@ function avisoDeshacer(texto, deshacer){
 function contadorHoy(N){
   const a = document.querySelector('.lateral a[data-vista="hoy"]');
   if (!a || !N) return;
-  const s = estadoNov() || {vistos:{}};
-  const n = N.items.filter(i=>!novVista(s, i)).length;
+  const s = estadoNov() || {vistos:{}}, sil = leerLS(LS_SIL);
+  const n = N.items.filter(i=>!novVista(s, i) && !silenciada(i, sil)).length;
   let b = a.querySelector('.contador');
   if (!b) { b = document.createElement('span'); b.className = 'contador'; a.appendChild(b); }
   b.textContent = n; b.hidden = !n; b.setAttribute('aria-label', `${n} novedades sin ver`);
@@ -1421,9 +1641,10 @@ async function mostrarNovedades(){
   let N;
   try { N = await novedadesJSON(); } catch(e) { caja.hidden = true; return; }
   caja.hidden = false;
-  const s = estadoInicial(N);
-  const pend = N.items.filter(i=>!novVista(s, i));
-  const vistas = N.items.filter(i=>novVista(s, i)).sort((a,b)=> (s.vistos[b.id]||'').localeCompare(s.vistos[a.id]||'') || b.fecha.localeCompare(a.fecha));
+  const s = estadoInicial(N), sil = leerLS(LS_SIL);
+  const activas = N.items.filter(i=>!silenciada(i, sil)), nSil = N.items.length - activas.length;
+  const pend = activas.filter(i=>!novVista(s, i));
+  const vistas = activas.filter(i=>novVista(s, i)).sort((a,b)=> (s.vistos[b.id]||'').localeCompare(s.vistos[a.id]||'') || b.fecha.localeCompare(a.fecha));
   const principal = pend.slice(0, 5), resto = pend.slice(5);
   let cuerpo;
   if (verHistorial) {
@@ -1451,13 +1672,19 @@ async function mostrarNovedades(){
       ${!verHistorial && pend.length > 1 ? '<button class="boton chico" data-todo="1">Marcar todo como visto</button>' : ''}
       <button class="boton chico sutil" data-exportar="1" title="Descarga un archivo con lo que ya vio, para pasarlo a otro dispositivo">Exportar mi avance</button>
       <label class="boton chico sutil">Importar avance<input type="file" accept="application/json,.json" data-importar="1" hidden></label>
-    </div>`;
+    </div>
+    ${!verHistorial && pend.length ? `<div class="nov-pie"><label class="sub">Marcar como visto todo lo anterior al
+      <input type="date" data-antes-fecha="1" max="${hoyISO()}" value="${hoyISO()}"></label>
+      <button class="boton chico sutil" data-antes="1">Marcar</button></div>` : ''}
+    ${nSil ? `<p class="nota">${nSil} ${nSil===1 ? 'novedad silenciada' : 'novedades silenciadas'}: son de indicadores que usted silenció. <a href="#/ajustes">Ajustes</a></p>` : ''}`;
   contadorHoy(N);
 }
 
 function exportarAvance(){
   const datos = {app:'economista-boliviano', v:1, exportado:hoyISO(), novedades:(estadoNov()||{vistos:{}}).vistos, episodios:vistos(),
-                 repaso:estadoRep()};
+                 repaso:estadoRep(), modos:leerLS(LS_MODOS), silenciados:leerLS(LS_SIL), video:leerLS(LS_VIDEO), progreso:leerLS(LS_PROG)};
+  const uso = leerLS(LS_USO); uso.exportado = hoyISO(); guardarLS(LS_USO, uso);
+  const av = document.getElementById('aviso-exportar'); if (av) av.hidden = true;
   const url = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 1)], {type:'application/json'}));
   const a = document.createElement('a'); a.href = url; a.download = `economista-avance-${hoyISO()}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 1000);
@@ -1480,9 +1707,15 @@ async function importarAvance(archivo){
     Object.assign(s.vistos, n); guardarNov(s);
     const v = Object.assign(vistos(), e); try { localStorage.setItem(LS_VISTOS, JSON.stringify(v)); } catch(_){}
     const est = estadoRep(), r = mezclarRepaso(est, d.repaso); guardarRep(est);
-    avisoDeshacer(`Avance importado: ${Object.keys(n).length} novedades, ${Object.keys(e).length} episodios vistos y ${r} preguntas de repaso.`);
+    const mo = leerLS(LS_MODOS); mezclarModos(mo, d.modos); guardarLS(LS_MODOS, mo);
+    const si = leerLS(LS_SIL); mezclarSilenciados(si, d.silenciados); guardarLS(LS_SIL, si);
+    const vi = leerLS(LS_VIDEO), nv = mezclarVideo(vi, d.video); guardarLS(LS_VIDEO, vi);
+    const pg = leerLS(LS_PROG); mezclarProgreso(pg, d.progreso); guardarLS(LS_PROG, pg);
+    avisoDeshacer(`Avance importado: ${Object.keys(n).length} novedades, ${Object.keys(e).length} episodios vistos, ${r} preguntas de repaso y ${nv} guardados para video.`);
     catalogo().then(C=>{ contador(C); sincronizarRepaso(C); }).catch(()=>{});
+    contadorVideo();
     mostrarNovedades();
+    if (ruta().v === 'ajustes') mostrarAjustes();
   } catch(err) { avisoDeshacer('No se pudo importar: ' + err.message); }
 }
 
@@ -1516,6 +1749,21 @@ document.addEventListener('click', ev=>{
     }); return;
   }
   if (b.dataset.exportar) { exportarAvance(); return; }
+  if (b.dataset.silenciar) {
+    const id = b.dataset.silenciar, sil = leerLS(LS_SIL); sil[id] = true; guardarLS(LS_SIL, sil); mostrarNovedades();
+    avisoDeshacer('Indicador silenciado: sus novedades ya no aparecen.', ()=>{ const t = leerLS(LS_SIL); delete t[id]; guardarLS(LS_SIL, t); mostrarNovedades(); });
+    return;
+  }
+  if (b.dataset.antes) {
+    const f = (caja.querySelector('input[data-antes-fecha]')||{}).value;
+    novedadesJSON().then(N=>{
+      const s = estadoNov() || {v:1, vistos:{}, desde:hoyISO()};
+      const ids = anterioresA(N.items, f, s.vistos);
+      ids.forEach(id=>{ s.vistos[id] = hoyISO(); }); guardarNov(s); mostrarNovedades();
+      avisoDeshacer(`${ids.length} ${ids.length===1 ? 'novedad anterior' : 'novedades anteriores'} al ${fechaCorta(f)} marcadas como vistas.`,
+        ids.length ? ()=>{ const t = estadoNov(); ids.forEach(id=>delete t.vistos[id]); guardarNov(t); mostrarNovedades(); } : null);
+    }); return;
+  }
 });
 document.addEventListener('change', ev=>{
   if (ev.target.matches && ev.target.matches('input[data-importar]') && ev.target.files[0]) importarAvance(ev.target.files[0]);
@@ -1524,12 +1772,113 @@ document.addEventListener('change', ev=>{
 addEventListener('storage', ev=>{
   if (ev.key === LS_NOV || ev.key === LS_VISTOS) { novedadesJSON().then(contadorHoy).catch(()=>{}); if (ruta().v==='hoy') mostrarNovedades(); }
   if (ev.key === LS_REP || ev.key === LS_VISTOS) { catalogo().then(sincronizarRepaso).catch(()=>{}); if (ruta().v==='repaso') { SES = null; mostrarRepaso(); } }
+  if (ev.key === LS_VIDEO) { contadorVideo(); if (ruta().v==='video') mostrarVideo(); }
+  if (ev.key === LS_SIL) { novedadesJSON().then(contadorHoy).catch(()=>{}); if (ruta().v==='hoy') mostrarNovedades(); }
 });
+
+// ---------- Ajustes (sesión 33): lo ya visto por sección, suscripciones, cuidado del avance y atajos ----------
+function mostrarAjustes(){
+  const el = document.getElementById('vista-ajustes');
+  const mo = leerLS(LS_MODOS), sil = leerLS(LS_SIL), uso = leerLS(LS_USO);
+  const inds = [...P.tarjetas.map(t=>[t.id, t.titulo, 'vota en el índice']), ...(P.contexto||[]).map(c=>[c.id, c.titulo, 'contexto'])];
+  const opc = s => MODOS.map(m=>`<option value="${m}"${modoDe(mo, s)===m?' selected':''}>${{normal:'Normal', atenuado:'Atenuado', oculto:'Oculto'}[m]}</option>`).join('');
+  el.innerHTML = `<h2 class="titulo-vista">Ajustes</h2>
+    <div class="sub">Todo se guarda solo en este navegador. Para pasarlo a otro dispositivo, use «Exportar mi avance».</div>
+    <div class="card ajustes" style="margin-top:14px"><h3>Lo que ya vio</h3>
+      <p class="nota" style="margin-top:0">Cómo se muestran los episodios que ya marcó como vistos en cada lugar.</p>
+      ${Object.entries(SECCIONES_VISTO).map(([k,t])=>`<div class="fila"><span>${t}</span><select data-modo="${k}" aria-label="${t}">${opc(k)}</select></div>`).join('')}</div>
+    <div class="card ajustes" style="margin-top:14px"><h3>Suscripciones: qué indicadores avisan en Novedades</h3>
+      <p class="nota" style="margin-top:0">Si silencia un indicador, sus cambios de color, «a un paso» y datos nuevos no aparecen en Novedades ni en el contador.
+        Sigue votando en el índice. Los cambios de estado del índice siempre avisan.</p>
+      ${inds.map(([id,t,q])=>`<div class="fila"><span>${esc(t)} <span class="sub">· ${q}</span></span>
+        <label><input type="checkbox" data-suscripcion="${esc(id)}"${sil[id]?'':' checked'}> Avisarme</label></div>`).join('')}</div>
+    <div class="card ajustes" style="margin-top:14px"><h3>Su avance en este navegador</h3>
+      <div class="fila"><span>¿El navegador promete no borrarlo?</span><b id="estado-persistencia">consultando…</b>
+        <button class="boton chico sutil" data-persistir="1">Pedirlo</button></div>
+      <div class="fila"><span>Última vez que exportó su avance</span><b>${uso.exportado ? fechaCorta(uso.exportado) : 'nunca'}</b>
+        <button class="boton chico" data-ajustes-exportar="1">Exportar mi avance</button>
+        <label class="boton chico sutil">Importar avance<input type="file" accept="application/json,.json" data-importar="1" hidden></label></div>
+      <p class="nota">Safari borra lo que guarda un sitio después de 7 días sin abrirlo (salvo que la app esté en la pantalla de inicio).
+        Si pasan más de ${DIAS_RECORDAR} días entre visitas y el navegador no prometió guardarlo, Hoy le recuerda exportar.</p></div>
+    <div class="card ajustes" style="margin-top:14px" id="atajos"><h3>Atajos de teclado</h3>
+      <table><tbody>
+        <tr><td><kbd>j</kbd></td><td>Siguiente episodio (en la grilla, mueve la selección; dentro de un episodio, abre el siguiente en el tiempo)</td></tr>
+        <tr><td><kbd>k</kbd></td><td>Episodio anterior</td></tr>
+        <tr><td><kbd>v</kbd></td><td>Marcar o desmarcar como visto</td></tr>
+        <tr><td><kbd>Espacio</kbd> <kbd>1</kbd> <kbd>2</kbd></td><td>En Repasar: ver la respuesta; la recordé; no la recordé</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Cerrar una explicación emergente</td></tr></tbody></table></div>`;
+  persistido().then(p=>{ const b = document.getElementById('estado-persistencia'); if (b) b.textContent = p ? 'Sí ✓' : 'No (puede borrarlo si falta espacio o pasa mucho tiempo)'; });
+}
+document.addEventListener('change', ev=>{
+  const t = ev.target;
+  if (!t || !t.closest || !t.closest('#vista-ajustes')) return;
+  if (t.dataset.modo) { const mo = leerLS(LS_MODOS); mo[t.dataset.modo] = t.value; guardarLS(LS_MODOS, mo); avisoDeshacer('Guardado.'); }
+  if (t.dataset.suscripcion) {
+    const sil = leerLS(LS_SIL); if (t.checked) delete sil[t.dataset.suscripcion]; else sil[t.dataset.suscripcion] = true;
+    guardarLS(LS_SIL, sil); novedadesJSON().then(contadorHoy).catch(()=>{});
+    avisoDeshacer(t.checked ? 'Volverá a avisar en Novedades.' : 'Silenciado en Novedades.');
+  }
+});
+document.addEventListener('click', ev=>{
+  const b = ev.target.closest && ev.target.closest('#vista-ajustes button, #aviso-exportar button');
+  if (!b) return;
+  if (b.dataset.ajustesExportar) exportarAvance();
+  if (b.dataset.persistir) pedirPersistencia(true).then(p=>{ avisoDeshacer(p ? 'El navegador guardará su avance.' : 'El navegador no lo prometió; exporte su avance de vez en cuando.'); if (ruta().v==='ajustes') mostrarAjustes(); });
+  if (b.dataset.cerrarAviso) { const u = leerLS(LS_USO); u.anterior = hoyISO(); guardarLS(LS_USO, u); document.getElementById('aviso-exportar').hidden = true; }
+});
+
+// ---------- Para video (sesión 33): episodios e hilos guardados para armar un video ----------
+function mostrarVideo(){
+  const el = document.getElementById('vista-video');
+  el.innerHTML = '<div class="sub">Cargando…</div>';
+  Promise.all([catalogo(), hilosJSON().catch(()=>({hilos:[]}))]).then(([C, H])=>{
+    const lista = Object.entries(leerLS(LS_VIDEO)).map(([k,v])=>{
+      const x = v.tipo==='episodio' ? C.episodios.find(e=>e.id===v.id) : H.hilos.find(h=>h.id===v.id);
+      return x ? {k, v, titulo:x.titulo, enlace: v.tipo==='episodio' ? `#/episodio/${x.id}` : `#/hilos/${x.id}`,
+                  sub: v.tipo==='episodio' ? `Episodio · ${anios(x)}` : `Hilo · ${x.nombre}`} : null;
+    }).filter(Boolean).sort((a,b)=>b.v.fecha.localeCompare(a.v.fecha) || a.titulo.localeCompare(b.titulo));
+    el.innerHTML = `<h2 class="titulo-vista">Para video</h2>
+      <div class="sub">Lo que guardó con «☆ Guardar para video» en un episodio o un hilo. Se guarda en este navegador y entra en «Exportar mi avance».</div>
+      ${lista.length ? `<div class="card" style="margin-top:14px"><ol class="video-lista">${lista.map(x=>`<li>
+          <span class="tit"><a href="${x.enlace}">${esc(x.titulo)}</a><br><span class="sub">${esc(x.sub)} · guardado el ${fechaCorta(x.v.fecha)}</span></span>
+          <button class="boton chico sutil" data-quitar-video="${esc(x.k)}">Quitar</button></li>`).join('')}</ol></div>
+        <div class="acciones"><button class="boton" data-copiar-video="1" title="Copia títulos y enlaces, para el guion o la descripción del video">Copiar la lista con enlaces</button></div>`
+      : `<div class="pronto" style="margin-top:14px"><b>Todavía no guardó nada.</b> En cada episodio y cada hilo hay un botón «☆ Guardar para video».</div>`}`;
+    el.querySelectorAll('[data-quitar-video]').forEach(b=>b.addEventListener('click', ()=>{
+      const l = leerLS(LS_VIDEO), k = b.dataset.quitarVideo, antes = l[k]; delete l[k]; guardarLS(LS_VIDEO, l); contadorVideo(); mostrarVideo();
+      avisoDeshacer('Quitado de «Para video».', ()=>{ const t = leerLS(LS_VIDEO); t[k] = antes; guardarLS(LS_VIDEO, t); contadorVideo(); mostrarVideo(); });
+    }));
+    const cv = el.querySelector('[data-copiar-video]');
+    if (cv) cv.addEventListener('click', ()=>{
+      const base = location.origin + location.pathname;
+      const txt = lista.map((x,i)=>`${i+1}. ${x.titulo} (${x.sub}) ${base}${x.enlace}`).join('\n') + '\nFuente: Economista Boliviano';
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(
+        ()=>avisoDeshacer('Lista copiada, con los enlaces.'), ()=>avisoDeshacer('No se pudo copiar en este navegador.'));
+    });
+  }).catch(err=>{ el.innerHTML = `<div class="pronto">No se pudo cargar (${esc(err.message)}).</div>`; });
+}
+
+// Visita de hoy y recordatorio de exportar (Safari borra tras 7 días sin uso)
+(function(){
+  const uso = registrarVisita(leerLS(LS_USO), hoyISO()); guardarLS(LS_USO, uso);
+  persistido().then(p=>{
+    if (!recordarExportar(uso, hoyISO(), p, hayAvance())) return;
+    const av = document.getElementById('aviso-exportar'); if (!av) return;
+    av.innerHTML = `<b>Guarde una copia de su avance.</b> Pasaron ${diasEntre(uso.anterior, hoyISO())} días desde su última visita.
+      Algunos navegadores (Safari) borran lo que guarda un sitio después de 7 días sin abrirlo, y con eso se perderían sus episodios vistos,
+      sus repasos y su lista para video.
+      <div class="acciones"><button class="boton principal" data-ajustes-exportar="1">Exportar mi avance</button>
+      <button class="boton chico sutil" data-persistir="1">Pedir al navegador que no lo borre</button>
+      <button class="boton chico sutil" data-cerrar-aviso="1">Ahora no</button></div>`;
+    av.hidden = false;
+  });
+  contadorVideo();
+})();
 novedadesJSON().then(N=>{ estadoInicial(N); contadorHoy(N); }).catch(()=>{});
 
 // Enrutador: #/hoy, #/episodios, #/episodio/1985, #/repaso, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
-const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo'];
-const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo'};
+const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo','video','ajustes'];
+const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo', video:'Para video', ajustes:'Ajustes'};
 function ruta(){ const [v,id] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id}; }
 let primeraVez = true;
 function navegar(){
@@ -1544,6 +1893,8 @@ function navegar(){
   if (r.v==='repaso') mostrarRepaso();
   if (r.v==='hilos') mostrarHilos(r.id);
   if (r.v==='linea') mostrarLinea(r.id);
+  if (r.v==='video') mostrarVideo();
+  if (r.v==='ajustes') mostrarAjustes();
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
   document.title = NOMBRES[r.v] + ' · Economista Boliviano';
   document.getElementById('titulo-app').textContent = NOMBRES[r.v === 'episodio' ? 'episodios' : r.v] + ' · Economista Boliviano';
