@@ -1,0 +1,172 @@
+{
+ "_nota": "Licencia que declara la ficha de cada indicador del Banco Mundial que usamos. Se genera con python -m collectors.licencias (a mano).",
+ "indicadores": {
+  "BN.CAB.XOKA.GD.ZS": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF); World Development Indicators Database, World Bank (WB); National Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
+   "series": [
+    "panel:cuenta_corriente"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "BX.GSR.GNFS.CD": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF)",
+   "series": [
+    "wb_exportaciones_bp"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "DT.AMT.DLXF.CD": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "World Bank, International Debt Statistics.",
+   "nota": "Los datos vienen de IDS (fuente 6); la licencia, de la ficha WDI del mismo código.",
+   "series": [
+    "wb_amortizacion_siguiente"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "DT.DOD.DSTC.CD": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Debt Statistics, World Bank (WB)",
+   "series": [
+    "wb_deuda_cp"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "FI.RES.TOTL.CD": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF)",
+   "series": [
+    "wb_reservas"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "FI.RES.XGLD.CD": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF)",
+   "series": [
+    "wb_reservas_sin_oro",
+    "panel:reservas_sin_oro"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "FM.LBL.BMNY.CN": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF)",
+   "series": [
+    "wb_m2_bs"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "FM.LBL.BMNY.GD.ZS": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF); World Development Indicators Database, World Bank (WB); National Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
+   "series": [
+    "wb_dinero_amplio_pib"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "FP.CPI.TOTL.ZG": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF)",
+   "series": [
+    "wb_inflacion",
+    "panel:inflacion"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "FS.AST.CGOV.GD.ZS": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF); World Development Indicators Database, World Bank (WB); National Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
+   "series": [
+    "wb_credito_gobierno_pib"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "FS.AST.PRVT.GD.ZS": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF); World Development Indicators Database, World Bank (WB); National Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
+   "series": [
+    "wb_credito_privado_pib"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "NE.EXP.GNFS.CD": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "Country official statistics, National Statistical Offices (NSOs); National Accounts data files, Central Banks; Staff estimates, World Bank (WB)",
+   "series": [
+    "wb_exportaciones"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "NE.IMP.GNFS.CD": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "Country official statistics, National Statistical Offices (NSOs); National Accounts data files, Central Banks; Staff estimates, World Bank (WB)",
+   "series": [
+    "wb_importaciones",
+    "panel:importaciones"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "NY.GDP.MKTP.KD.ZG": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "Country official statistics, National Statistical Organizations and/or Central Banks; National Accounts data files, Organisation for Economic Co-operation and Development (OECD); Staff estimates, World Bank (WB)",
+   "series": [
+    "wb_pib_crec",
+    "panel:crecimiento"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "PA.NUS.FCRF": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF)",
+   "series": [
+    "wb_tc_oficial"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "PX.REX.REER": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "International Financial Statistics database, International Monetary Fund (IMF)",
+   "series": [
+    "wb_tcr"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "SI.POV.GINI": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "World Bank, Poverty and Inequality Platform. Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database. For more information and methodology, please see http://pip.worldbank.org., World Bank (WB), uri: http://pip.worldbank.org, note: Data are based on primary household survey data obtained from government statistical agencies and World Bank country departments. Data for high-income economies are mostly from the Luxembourg Income Study database.",
+   "series": [
+    "wb_gini"
+   ],
+   "comprobado": "2026-12-19"
+  },
+  "SL.EMP.VULN.ZS": {
+   "licencia": "CC BY-4.0",
+   "licencia_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "fuente_original": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: estimates based on external database; Staff estimates, World Bank (WB)",
+   "series": [
+    "wb_empleo_vulnerable"
+   ],
+   "comprobado": "2026-12-19"
+  }
+ }
+}

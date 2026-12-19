@@ -14,6 +14,7 @@ import re
 from datetime import date
 
 from engine.motor import (ESTADOS, INICIO_FLOTACION, INSUMOS, MARGEN_HISTERESIS, PESOS, UMBRALES, es, fe)
+from engine.biblioteca import AVISO
 from engine.pulso import EXPLICA, INFORMES, _md_a_html
 from pipeline.store import RAIZ
 
@@ -27,7 +28,9 @@ def _estilos() -> str:
     from engine import navegacion
     with open(os.path.join(SITIO, "plantilla.html"), encoding="utf-8") as f:
         m = re.search(r"<style>(.*?)</style>", f.read(), re.S)
-    return (m.group(1) if m else "").replace("/*NAV_ESTILOS*/", navegacion.ESTILOS)
+    from engine import biblioteca
+    return ((m.group(1) if m else "").replace("/*NAV_ESTILOS*/", navegacion.ESTILOS)
+            .replace("/*ORIGEN_ESTILOS*/", biblioteca.ESTILO))
 
 
 def _pagina(titulo: str, cuerpo: str, script: str = "", activo: str = "") -> str:
@@ -35,8 +38,8 @@ def _pagina(titulo: str, cuerpo: str, script: str = "", activo: str = "") -> str
     from engine import navegacion
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(titulo)} · Pulso · Economista Boliviano</title>
-<link rel="alternate" type="application/rss+xml" title="Informes semanales del Pulso" href="informes.xml">
+<title>{E(titulo)} · Economista Boliviano</title>
+<link rel="alternate" type="application/rss+xml" title="Informes semanales del Economista Boliviano" href="informes.xml">
 <style>{_estilos()}
 .doc{{max-width:880px}} .doc h2{{margin-top:30px}} .doc p,.doc li{{line-height:1.6}} .doc table{{margin:8px 0 4px}}
 .doc td.n{{white-space:nowrap}} .doc tr.elegido td{{font-weight:650;background:var(--surface-2)}}
@@ -159,6 +162,8 @@ def metodologia(contratos: dict, anual: list[dict] | None = None, evaluacion: di
     txt_alerta = ", ".join(f"{a}" if a == b else f"{a}-{b}" for a, b in rangos)
     cuerpo = f"""
 <p class="sub">Esta página se arma sola con el código del sistema. Si cambia un umbral o una fuente, cambia aquí también.</p>
+<div class="aviso-esrb" role="note" id="aviso"><div><b>Qué es y qué no es</b>{E(AVISO)} Ver la
+<a href="#modelos">comparación de modelos</a> y la <a href="#alerta">alerta temprana con 30 países</a>.</div></div>
 
 <h2>Qué es el índice</h2>
 <p>Es un <b>índice de alerta temprana</b> de 0 a 100, construido con el método de señales de Kaminsky, Lizondo y
@@ -199,7 +204,8 @@ publicación. Al reconstruir el pasado, un dato solo cuenta desde que se public�
 <tbody>{''.join(fuentes)}</tbody></table></details>
 <p>El dólar paralelo es la mediana diaria del USDT en plataformas P2P, según <a href="https://paralelo.bo">paralelo.bo</a>
 (datos bajo licencia CC-BY 4.0); no es el precio en efectivo de las casas de cambio. Las demás fuentes son datos públicos
-oficiales (BCB, INE, FMI, Banco Mundial) o, para el riesgo país y las proyecciones, notas de prensa con su enlace.</p>
+oficiales (BCB, INE, FMI, Banco Mundial) o, para el riesgo país y las proyecciones, notas de prensa con su enlace.
+La licencia de cada serie y el origen de cada cifra están en la <a href="fuentes.html">Biblioteca de fuentes</a>.</p>
 {_largo_plazo_html(largo)}
 
 <h2>Controles de calidad</h2>

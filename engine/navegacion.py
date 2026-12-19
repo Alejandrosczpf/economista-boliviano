@@ -1,5 +1,5 @@
 """Barra de navegación de la aplicación (sesión 17). Una sola definición para todas las páginas: el Pulso
-(index.html, secciones con #/...) y las páginas generadas (metodologia.html, archivo.html).
+(index.html, secciones con #/...) y las páginas generadas (metodologia.html, fuentes.html, archivo.html).
 
 En computadora es una barra a la izquierda, como en YouTube (con modo compacto de solo íconos); en el celular,
 una barra inferior.
@@ -17,6 +17,7 @@ ICONOS = {
     "hilos": '<path d="M4 18c4-8 12-4 16-12"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="6" r="2"/><path d="M9 13l2 2M13 9l2 2"/>',
     "mundo": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
     "metodologia": '<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 8h6M9 12h6"/>',
+    "fuentes": '<path d="M4 5h5v15H4zM10 5h4v15h-4z"/><path d="M15.5 6.2l3.8-1 3.2 13.6-3.8 1z"/>',
     "archivo": '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
     "rss": '<path d="M5 19a1 1 0 1 0 0-.01M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -33,6 +34,7 @@ PRINCIPALES = [
 ]
 SECUNDARIAS = [
     ("metodologia", "Cómo se calcula", "metodologia.html"),
+    ("fuentes", "Biblioteca de fuentes", "fuentes.html"),
     ("archivo", "Archivo", "archivo.html"),
     ("rss", "Informes por RSS", "informes.xml"),
 ]

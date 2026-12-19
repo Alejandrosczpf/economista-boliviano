@@ -18,7 +18,7 @@ import json
 import os
 import re
 
-from engine import largo_plazo
+from engine import biblioteca, largo_plazo
 
 RAIZ = os.path.join(largo_plazo._BASE, "data", "episodios")
 SALIDA = os.path.join(largo_plazo._BASE, "site", "episodios.json")
@@ -190,6 +190,7 @@ def series_para(eps: list[dict], recientes: dict | None = None, contratos: dict 
             c = (contratos or {}).get(sid, {})
             meta = {"nombre": c.get("nombre", sid), "unidad": c.get("unidad", ""), "fuente": c.get("fuente", ""), "nota": ""}
         if datos:
+            meta["origen"] = biblioteca.origen(meta["fuente"], serie=sid)
             out[sid] = dict(meta, puntos=[[a, float(f"{v:.6g}")] for a, v in sorted(datos.items())])
     return out
 
@@ -197,10 +198,21 @@ def series_para(eps: list[dict], recientes: dict | None = None, contratos: dict 
 def guardar(eps: list[dict], ruta: str = SALIDA, recientes: dict | None = None, contratos: dict | None = None) -> None:
     """site/episodios.json: los episodios sanos (los borradores van marcados) y los datos de sus gráficos."""
     limpios = [{k: v for k, v in ep.items() if not k.startswith("_")} for ep in eps]
+    series = series_para(limpios, recientes, contratos)
+    fichas = largo_plazo.leer_fichas(os.path.join(largo_plazo.RAIZ, "fuentes.json"))
+
+    def de_serie(sid: str) -> dict | None:
+        fuente = (fichas.get(sid) or (contratos or {}).get(sid) or {}).get("fuente", "")
+        return biblioteca.origen(fuente, serie=sid)
+
+    for ep in limpios:   # origen de cada cifra (sesión 32), sin tocar los episodios originales
+        ep["cifras"] = [dict(c, origen=(de_serie(c["serie"]) if c.get("serie")
+                                        else biblioteca.origen(c.get("fuente"), url=c.get("url", ""))))
+                        for c in ep.get("cifras", [])]
     with open(ruta, "w", encoding="utf-8") as fh:
         json.dump({"_nota": "Catálogo de episodios. 'borrador' = redactado por IA, aún sin revisión humana.",
                    "carriles": CARRILES, "hilos": HILOS, "episodios": limpios,
-                   "series": series_para(limpios, recientes, contratos)}, fh, ensure_ascii=False, separators=(",", ":"))
+                   "series": series}, fh, ensure_ascii=False, separators=(",", ":"))
 
 
 def markdown(eps: list[dict], revision: dict[str, list[str]] | None = None) -> str:

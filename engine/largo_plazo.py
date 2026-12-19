@@ -18,6 +18,8 @@ import json
 import os
 from statistics import median
 
+from engine import biblioteca
+
 _BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAIZ = os.path.join(_BASE, "data", "historico")
 SALIDA = os.path.join(_BASE, "site", "historico.json")
@@ -140,7 +142,7 @@ def exportar(recientes: dict, raiz: str = RAIZ) -> dict:
                     "descargado": f["descargado"], "desde": min(s["datos"]), "hasta": max(s["datos"]),
                     "anios": len(s["datos"]),
                     "licencia": f["licencia"].split(":")[0], "licencia_url": f["licencia_url"],
-                    "nota": f.get("nota", ""), "con": con,
+                    "nota": f.get("nota", ""), "con": con, "origen": biblioteca.origen(f["fuente"]),
                     "coincidencia": comparar(s["datos"], rec, en_puntos=(modo == "tasa" and "%" in f["unidad"]))
                     if rec else None,
                     "puntos": [[a, float(f"{v:.6g}"), o] for a, v, o in puntos]}

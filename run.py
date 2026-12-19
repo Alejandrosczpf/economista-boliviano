@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import alerta_panel, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, largo_plazo, memoria, novedades, paginas
+from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -101,6 +101,8 @@ def main(argv=None) -> dict:
     pul["contexto"] += criterio.contexto(series)
     # Deuda, dominancia fiscal y tipo de cambio fijo (sesión 26b; reports/fiscal.md)
     pul["contexto"] += fiscal.contexto(series)
+    for c in pul["contexto"]:   # origen de cada cifra (sesión 32): las tarjetas de contexto son cálculos nuestros
+        c["origen"] = biblioteca.origen(c.get("fuente"), calculo=True)
     with open(os.path.join(store.RAIZ, "reports", "fiscal.md"), "w", encoding="utf-8") as fh:
         fh.write(fiscal.informe(series))
     with open(os.path.join(store.RAIZ, "reports", "criterio.md"), "w", encoding="utf-8") as fh:
@@ -131,8 +133,10 @@ def main(argv=None) -> dict:
     episodios.guardar(publicados, recientes=series, contratos=contratos)
     # Lo que arrastramos (sesión 22): hilos que cruzan la historia; solo los que pasan la revisión
     rev_hilos = hilos.revisar(recientes=series)
-    hilos.guardar([h for h in hilos.cargar() if not rev_hilos.get(h["id"])], publicados, recientes=series,
-                  contratos=contratos)
+    hilos_sanos = [h for h in hilos.cargar() if not rev_hilos.get(h["id"])]
+    hilos.guardar(hilos_sanos, publicados, recientes=series, contratos=contratos)
+    # Biblioteca de fuentes (sesión 32): licencia de cada serie y documentos citados → site/fuentes.html
+    biblioteca.guardar(contratos, largo, publicados, hilos_sanos)
     # Novedades del día (sesión 21b): solo cambios respecto de la corrida anterior, para marcar como vistos
     novedades.guardar(novedades.actualizar(pul, publicados, novedades.leer(), a.hoy))
     # Comparación de modelos fuera de muestra (sesión 25): ¿hay uno mejor que el índice? (reports/modelos.md)

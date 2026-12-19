@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pulso — Economista Boliviano</title>
+<title>Hoy · Economista Boliviano</title>
 <meta name="description" content="__OG_DESC__">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pulso · Economista Boliviano">
+<meta property="og:site_name" content="Economista Boliviano">
 <meta property="og:title" content="__OG_TITULO__">
 <meta property="og:description" content="__OG_DESC__">
 <meta property="og:url" content="__OG_URL__">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="__OG_TITULO__">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Informes semanales del Pulso" href="informes.xml">
+<link rel="alternate" type="application/rss+xml" title="Informes semanales del Economista Boliviano" href="informes.xml">
 <style>
 :root{
   color-scheme: light;
@@ -117,6 +117,8 @@ footer{margin-top:40px;font-size:12px;color:var(--text-muted)}
 .aprendiz-off .solo-aprendiz{display:none}
 .solo-aprendiz{font-size:12px;color:var(--text-secondary);background:var(--surface-2);border-radius:6px;padding:8px 10px;margin-top:10px}
 /*NAV_ESTILOS*/
+/*ORIGEN_ESTILOS*/
+.aviso-indice{font-size:12px;color:var(--text-secondary);margin-top:8px}
 main{min-width:0}
 .vista[hidden]{display:none}
 .titulo-vista{font-size:22px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--text-primary);margin:6px 0 4px}
@@ -259,7 +261,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 <div class="wrap" id="app">
   <header>
     <div>
-      <h1 id="titulo-app">Pulso · Economista Boliviano</h1>
+      <h1 id="titulo-app">Hoy · Economista Boliviano</h1>
       <div class="sub" id="meta"></div>
     </div>
     <label class="toggle"><input type="checkbox" id="aprendiz" checked> Modo aprendiz (explicaciones visibles)</label>
@@ -280,6 +282,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
       <div class="bar"><i id="marca"></i></div>
       <div class="escala"><span>0 calma</span><span>35</span><span>60</span><span>100 alerta</span></div>
       <div class="lectura" id="lectura"></div>
+      <div class="aviso-indice">__AVISO__ <a href="metodologia.html#aviso">Más</a></div>
       <div class="tip"><b>Qué es</b>Promedio ponderado de señales de alerta temprana (método KLR). Cada indicador vota verde (0), amarillo (½) o rojo (1); los que no tienen dato fresco no votan.<b>Cómo leerlo</b>Menos de 35: calma. 35 a 60: vigilancia. Más de 60: alerta, la zona donde Bolivia estuvo de 2023 a 2025. Subir de estado es inmediato; para bajar, el índice debe quedar 3 puntos por debajo del umbral.<b>¿Funciona?</b>Calculado año por año con datos oficiales desde 1980, marca alerta en la hiperinflación (desde 1981), calma en el auge 2005-2014 y vigilancia en 2022, un año antes de la escasez de dólares.</div>
     </div>
     <div class="card">
@@ -377,6 +380,12 @@ document.getElementById('aportes').innerHTML = P.tarjetas.slice().sort((a,b)=>b.
     <span class="pts">${t.semaforo==='gris'?'no vota':nf(t.puntos,1)}</span></div>`;
 }).join('');
 
+// Origen de cada cifra (sesión 32): etiqueta corta con enlace a su explicación en la Biblioteca de fuentes
+const chipOrigen = o => {
+  if (!o) return '';
+  const e = s => String(s ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  return `<a class="origen o-${e(o.tipo)}" href="fuentes.html#origen-${e(o.tipo)}" title="${e(o.texto)}">${e(o.etiqueta)}</a>`;
+};
 // tarjetas
 document.getElementById('tiles').innerHTML = P.tarjetas.map(t=>{
   const [k,l]=SEM[t.semaforo];
@@ -385,7 +394,7 @@ document.getElementById('tiles').innerHTML = P.tarjetas.map(t=>{
   return `<div class="card tile tt" tabindex="0">
     <div class="t"><span>${t.titulo}</span><span class="sem">${icono(k)} ${l}</span></div>
     <div class="v">${t.valor==null?'—':nf(t.valor,dec)}<small>${t.unidad}</small></div>
-    <div class="m">${t.fecha?fecha(t.fecha)+' · ':''}${t.fuente||'sin fuente reciente'}</div>
+    <div class="m">${t.fecha?fecha(t.fecha)+' · ':''}${t.fuente||'sin fuente reciente'} ${chipOrigen(t.origen)}</div>
     ${t.nota?`<div class="m">${t.nota}</div>`:''}
     <div class="solo-aprendiz">${t.familia}</div>
     <div class="tip"><b>Qué es</b>${t.que}<b>Cómo leerlo</b>${t.lectura} Umbral amarillo ${dir} ${nf(u.amarillo,u.amarillo%1?1:0)}, rojo ${dir} ${nf(u.rojo,u.rojo%1?1:0)}.<b>Para una familia</b>${t.familia}${t.url?`<b>Fuente</b><a href="${t.url}" target="_blank" rel="noopener">${t.fuente}</a>`:''}</div>
@@ -433,7 +442,7 @@ if (P.informe) {
     return `<div class="card tile tt" tabindex="0">
       <div class="t"><span>${c.titulo}</span><span class="sem">${icono(k)} ${l}</span></div>
       <div class="v">${nf(c.valor, Math.abs(c.valor)>=100?0:2)}<small>${c.unidad}</small></div>
-      <div class="m">${c.anio} · dato anual · no vota</div>
+      <div class="m">${c.anio} · dato anual · no vota ${chipOrigen(c.origen)}</div>
       <div class="solo-aprendiz">${c.por_que}</div>
       ${(c.detalle||[]).length ? `<ul class="contexto-detalle">${c.detalle.map(x=>`<li>${e2(x)}</li>`).join('')}</ul>` : ''}
       <div class="tip"><b>Por qué no vota</b>${c.no_vota ? e2(c.no_vota) : `Se probó con la historia desde 1980: avisa bien por sí solo (ruido/señal ${nf(c.ruido_senal,2)}), pero agregado al índice empeoraba su desempeño en otras crisis. Se muestra como contexto.`}${c.no_vota && c.ruido_senal!=null && !c.no_vota.includes('ruido/señal') ? ` Con la historia desde 1980, ruido/señal ${nf(c.ruido_senal,2)}.` : ''}<b>Umbrales</b>Amarillo ${d} ${nf(c.amarillo,0)}, rojo ${d} ${nf(c.rojo,0)}.<b>Fuente</b>${c.fuente}</div>
@@ -1000,7 +1009,7 @@ function graficoAnual(el, s, a0, a1, b0, b1, titulo){
     ${pts.length<=45 ? pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.2"/>`).join('') : ''}
     <line class="xh" y1="${mt}" y2="${H-mb}" stroke="var(--text-muted)" stroke-dasharray="3 3" style="display:none"/>
     <rect class="hit" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
-  el.innerHTML = `<h3>${esc(titulo)}</h3><div class="sub">${esc(s.unidad)} · fuente: ${esc(s.fuente)}${lg?' · escala logarítmica: cada línea multiplica por 10':''}</div>${svg}
+  el.innerHTML = `<h3>${esc(titulo)}</h3><div class="sub">${esc(s.unidad)} · fuente: ${esc(s.fuente)} ${chipOrigen(s.origen)}${lg?' · escala logarítmica: cada línea multiplica por 10':''}</div>${svg}
     <details style="margin-top:8px"><summary>Ver los datos (${pts.length} años)</summary><table><thead><tr><th>Año</th><th>${esc(s.nombre)}</th></tr></thead>
     <tbody>${pts.slice().reverse().map(p=>`<tr><td>${p[0]}</td><td class="n">${grande(p[1])}</td></tr>`).join('')}</tbody></table></details>`;
   const sv = el.querySelector('svg'), hit = sv.querySelector('.hit'), ln = sv.querySelector('.xh');
@@ -1030,7 +1039,7 @@ function mostrarEpisodio(id){
     const pide = e.pregunta && graficos.length && !visto;
     const indiceAnios = A.filter(r=>r.anio>=e.anio_inicio-1 && r.anio<=e.anio_fin+1);
     const cifra = c => `<li><span class="cifra-valor">${grande(+c.valor)} <small>${esc(c.unidad)}</small></span>
-      <span>${esc(c.texto)}${String(c.texto).includes(c.anio) ? '' : ` (${c.anio})`}. ${c.serie ? `<span class="sub">Serie: ${esc((C.series[c.serie]||{}).nombre||c.serie)}</span>`
+      <span>${esc(c.texto)}${String(c.texto).includes(c.anio) ? '' : ` (${c.anio})`}. ${chipOrigen(c.origen)} ${c.serie ? `<span class="sub">Serie: ${esc((C.series[c.serie]||{}).nombre||c.serie)}</span>`
         : `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.fuente)}</a>`}</span></li>`;
     el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div>
      <div class="detalle"><div>
@@ -1247,7 +1256,7 @@ async function mostrarLinea(clave){
       <span class="sub">${e.carriles.map(c=>C.carriles[c]).join(' · ')}${vistos()[e.id]?' · ✓ visto':''}</span></li>`).join('')}</ol>`;
   document.getElementById('serie-linea').onchange = ev=>{ serieLinea = ev.target.value; mostrarLinea(clave); };
   dibujarLinea(document.getElementById('linea-svg'), C, s, a0, a1, era, H.crisis);
-  document.getElementById('linea-fuente').innerHTML = `${esc(s.nombre)} (${esc(s.unidad)}) · fuente: ${esc(s.fuente)}${s.con ? ' · empalmada con '+esc(s.con) : ''}
+  document.getElementById('linea-fuente').innerHTML = `${esc(s.nombre)} (${esc(s.unidad)}) · fuente: ${esc(s.fuente)} ${chipOrigen(s.origen)}${s.con ? ' · empalmada con '+esc(s.con) : ''}
     · <a href="metodologia.html#largo-plazo">cómo se armó</a>`;
 }
 
@@ -1520,7 +1529,7 @@ novedadesJSON().then(N=>{ estadoInicial(N); contadorHoy(N); }).catch(()=>{});
 
 // Enrutador: #/hoy, #/episodios, #/episodio/1985, #/repaso, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
 const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo'];
-const NOMBRES = {hoy:'Pulso', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo'};
+const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo'};
 function ruta(){ const [v,id] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id}; }
 let primeraVez = true;
 function navegar(){

@@ -11,7 +11,7 @@ PUL = {"indice": 47.8, "estado": "vigilancia", "generado": "2026-11-25",
 
 def test_vista_previa_dice_el_estado_del_dia():
     m = metas(PUL)
-    assert m["titulo"] == "Pulso · Economista Boliviano: índice 48/100, vigilancia (25 nov 2026)"
+    assert m["titulo"] == "Economista Boliviano: índice de riesgo 48/100, vigilancia (25 nov 2026)"
     assert m["descripcion"].startswith("El índice de riesgo está en 48 de 100")
     assert m["imagen"].endswith("og.png?v=2026-11-25")  # la fecha evita que WhatsApp muestre la imagen de otro día
 

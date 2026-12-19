@@ -5,6 +5,7 @@ import json
 import os
 from datetime import date
 
+from engine import biblioteca
 from engine.motor import (INICIO_FLOTACION, PESOS, UMBRALES, es, evaluar, fe, indicadores_actuales, regimen_en)
 from pipeline.store import RAIZ
 
@@ -63,6 +64,7 @@ def construir(series: dict, contratos: dict, salud: dict, hoy: date) -> dict:
         s = res.senales.get(ind)
         tarjetas.append({"id": ind, **EXPLICA[ind], "valor": d.get("valor"), "fecha": d.get("fecha"),
                          "fuente": d.get("fuente"), "url": d.get("url"), "nota": d.get("nota"),
+                         "origen": biblioteca.origen(d.get("fuente"), serie=ind, url=d.get("url") or ""),
                          "semaforo": COLOR[s], "peso": PESOS[regimen][ind],
                          "puntos": res.contribuciones.get(ind, 0), "umbrales": UMBRALES[ind]})
     hist = {k: [{"fecha": o.fecha, "valor": o.valor} for o in series.get(k, [])] for k in SERIES_GRAFICO}
@@ -260,6 +262,8 @@ def guardar(pulso: dict, ruta: str | None = None) -> str:
         # barra de navegación de la aplicación (sesión 17): una sola definición para todas las páginas
         from engine import navegacion
         pagina = pagina.replace("/*NAV_ESTILOS*/", navegacion.ESTILOS)
+        # origen de cada cifra y aviso de qué es el índice (sesión 32)
+        pagina = pagina.replace("/*ORIGEN_ESTILOS*/", biblioteca.ESTILO).replace("__AVISO__", H.escape(biblioteca.AVISO))
         pagina = pagina.replace("<!--NAV-->", navegacion.barra("hoy", en_index=True) + navegacion.SCRIPT_COMPACTAR)
         with open(os.path.join(RAIZ, "site", "index.html"), "w", encoding="utf-8") as f:
             f.write(pagina.replace("/*PULSO*/", datos))

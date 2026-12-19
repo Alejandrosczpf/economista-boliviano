@@ -458,7 +458,7 @@ def html(res: dict, enlace_informe: str = "") -> str:
     p_rivales = ("Tampoco los rivales." if not rival_anticipa else
                  "Algún rival sí muestra algo de anticipación: " + ", ".join(E(NOMBRES[k]) for k in rival_anticipa) + ".")
     return f"""
-<h2>¿Hay un modelo matemático mejor? Comparación fuera de muestra</h2>
+<h2 id="modelos">¿Hay un modelo matemático mejor? Comparación fuera de muestra</h2>
 <p>Comparamos el índice con tres rivales de la literatura de alerta temprana: señales con pesos según su historial
 (Kaminsky, Lizondo y Reinhart), una regresión logística penalizada de Firth con inflación, reservas y déficit, y el
 promedio de los tres. Cada año se predice con un modelo que <b>no lo vio</b> (se entrena dejando fuera bloques de

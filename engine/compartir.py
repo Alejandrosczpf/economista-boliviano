@@ -26,7 +26,7 @@ FUENTES = {  # (normal, negrita): Linux (GitHub Actions) y Windows
 
 def metas(pul: dict) -> dict:
     """Título y descripción para la vista previa al compartir el enlace."""
-    titulo = (f"Pulso · Economista Boliviano: índice {es(pul['indice'], 0)}/100, {pul['estado']} "
+    titulo = (f"Economista Boliviano: índice de riesgo {es(pul['indice'], 0)}/100, {pul['estado']} "
               f"({fe(pul['generado'])})")
     desc = (pul.get("resumen") or [""])[0]
     if len(desc) > 200:
@@ -58,7 +58,7 @@ def imagen_og(pul: dict, ruta: str | None = None) -> bool:
     im = Image.new("RGB", (W, H), fondo)
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 14], fill=color)
-    d.text((70, 60), "PULSO · ECONOMISTA BOLIVIANO", font=_fuente(34, True), fill=suave)
+    d.text((70, 60), "ECONOMISTA BOLIVIANO", font=_fuente(34, True), fill=suave)
     d.text((70, 108), f"Índice de riesgo macro · {fe(pul['generado'])}", font=_fuente(30), fill=suave)
     d.text((64, 165), es(pul["indice"], 0), font=_fuente(220, True), fill=tinta)
     ancho_num = d.textlength(es(pul["indice"], 0), font=_fuente(220, True))
@@ -97,7 +97,7 @@ def rss(informes: list[dict], ruta: str | None = None) -> str:
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>Pulso · Economista Boliviano: informes semanales</title>
+  <title>Economista Boliviano: informes semanales</title>
   <link>{URL_SITIO}</link>
   <description>Informe semanal sobre el riesgo macroeconómico de Bolivia. Cada cifra fue verificada contra los datos del día.</description>
   <language>es-BO</language>
