@@ -1280,6 +1280,7 @@ paralelo,2026-12-14,11.93,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2
 paralelo,2026-12-15,11.9,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-16T05:03Z
 paralelo,2026-12-16,11.85,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-17T17:14Z
 paralelo,2026-12-17,11.86,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-18T16:47Z
+paralelo,2026-12-18,11.89,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-19T20:04Z
 pib_proy_bcb,2026-10-08,-3.39,BCB RIPoM III-2026,https://eju.tv/?p=5113536,,2026-11-25T12:59Z
 pib_proy_bm,2026-01-23,-1.1,Banco Mundial vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/bolivia/exclusiva-economia-de-bolivia-vera-crecimiento-positivo-en-2026-dice-ministro-espinoza/,Perspectivas Económicas Mundiales de enero; fecha de la nota,2026-11-25T18:50Z
 pib_proy_bm,2026-06-11,-3.2,Banco Mundial vía eju.tv (La Razón),https://eju.tv/2026/06/banco-mundial-mantiene-previsiones-de-decrecimiento-para-bolivia-en-2026/,Perspectivas Económicas Mundiales de junio,2026-11-25T18:50Z
@@ -2357,6 +2358,7 @@ tco,2026-12-15,11.87,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/peri
 tco,2026-12-16,11.83,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-16T05:03Z
 tco,2026-12-17,11.81,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-17T17:14Z
 tco,2026-12-18,11.75,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-18T16:47Z
+tco,2026-12-19,11.74,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-19T20:04Z
 wb_amortizacion_siguiente,1969-12-31,23273242.9,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1970 (pagadas),2026-12-15T05:06Z
 wb_amortizacion_siguiente,1970-12-31,21949351.7,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1971 (pagadas),2026-12-15T05:06Z
 wb_amortizacion_siguiente,1971-12-31,34238850.4,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1972 (pagadas),2026-12-15T05:06Z
@@ -3243,49 +3245,49 @@ wb_tc_oficial,2022-12-31,6.91,Banco Mundial,https://data.worldbank.org/indicator
 wb_tc_oficial,2023-12-31,6.91,Banco Mundial,https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=BO,,2026-11-25T21:09Z
 wb_tc_oficial,2024-12-31,6.91,Banco Mundial,https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=BO,,2026-11-25T21:09Z
 wb_tc_oficial,2025-12-31,6.91,Banco Mundial,https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=BO,,2026-11-25T21:09Z
-wb_tcr,1980-12-31,174.096309670818,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1981-12-31,221.29781413466,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1982-12-31,239.419940267913,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1983-12-31,223.575074226678,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1984-12-31,295.479478639194,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1985-12-31,503.031602120321,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1986-12-31,147.568087040457,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1987-12-31,139.862919815606,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1988-12-31,133.625502624406,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1989-12-31,128.826048531658,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1990-12-31,106.338392153055,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1991-12-31,110.535200684093,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1992-12-31,108.688002200985,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1993-12-31,107.578709198296,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1994-12-31,102.619093090719,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1995-12-31,99.8577149981385,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1996-12-31,104.450129164966,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1997-12-31,106.74330836415,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1998-12-31,111.623032156373,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,1999-12-31,114.941555801893,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2000-12-31,113.092038286073,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2001-12-31,111.125017375184,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2002-12-31,109.51058215596,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2003-12-31,98.5737834308103,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2004-12-31,92.142654888136,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2005-12-31,87.0688905535931,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2006-12-31,85.4987277981356,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2007-12-31,86.6688790145979,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2008-12-31,97.2296053138271,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2009-12-31,105.952908703444,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
+wb_tcr,1980-12-31,174.084614550574,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1981-12-31,221.282948558206,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1982-12-31,239.403857163206,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1983-12-31,223.560055281714,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1984-12-31,295.45963019364,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1985-12-31,502.997811970478,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1986-12-31,147.558174711037,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1987-12-31,139.853526704018,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1988-12-31,133.616530156252,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1989-12-31,128.817395658169,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1990-12-31,106.331021240292,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1991-12-31,110.52753411532,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1992-12-31,108.680513753867,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1993-12-31,107.571433824275,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1994-12-31,102.612162442378,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1995-12-31,99.8509339040695,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1996-12-31,104.447637273773,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1997-12-31,106.740741147197,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1998-12-31,111.620398516151,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,1999-12-31,114.938770818774,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2000-12-31,113.089509447219,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2001-12-31,111.122407660285,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2002-12-31,109.508084136789,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2003-12-31,98.5715996162145,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2004-12-31,92.1404887416894,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2005-12-31,87.0669418764677,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2006-12-31,85.496773716097,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2007-12-31,86.6675409567741,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2008-12-31,97.2282309060156,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2009-12-31,105.951798168436,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
 wb_tcr,2010-12-31,100.0,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2011-12-31,102.285138599677,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2012-12-31,106.657015925529,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2013-12-31,112.270824536659,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2014-12-31,120.129517357569,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2015-12-31,137.628998600096,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2016-12-31,143.326825429045,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2017-12-31,140.482922066927,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2018-12-31,144.075886072153,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2019-12-31,150.759036016429,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2020-12-31,159.27366624755,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2021-12-31,152.771605374858,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2022-12-31,151.131396965376,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2023-12-31,148.632694852521,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2024-12-31,156.447793936005,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
-wb_tcr,2025-12-31,181.031366221325,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-15T05:06Z
+wb_tcr,2011-12-31,102.288472598011,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2012-12-31,106.659109566816,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2013-12-31,112.300032058912,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2014-12-31,120.15716545311,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2015-12-31,137.659074433192,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2016-12-31,143.413709858938,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2017-12-31,140.568119856795,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2018-12-31,144.163323114853,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2019-12-31,150.850603278631,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2020-12-31,159.370511931057,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2021-12-31,152.86466956633,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2022-12-31,151.224029024584,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2023-12-31,148.723980024289,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2024-12-31,156.54308801405,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
+wb_tcr,2025-12-31,181.144067355875,Banco Mundial,https://data.worldbank.org/indicator/PX.REX.REER?locations=BO,,2026-12-19T20:06Z
