@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, historia, largo_plazo, memoria, novedades, paginas
+from engine import alerta_panel, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -138,7 +138,10 @@ def main(argv=None) -> dict:
     paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo, modelos,
                     criterio.html(series, f"{paginas.REPO}/blob/main/reports/criterio.md")
                     + fiscal.html(series, f"{paginas.REPO}/blob/main/reports/fiscal.md")
-                    + (crisis.html(panel, series, f"{paginas.REPO}/blob/main/reports/crisis.md") if panel else ""))
+                    + (crisis.html(panel, series, f"{paginas.REPO}/blob/main/reports/crisis.md") if panel else "")
+                    # Alerta temprana con 30 países (sesión 29): se calcula a mano (python -m engine.alerta_panel)
+                    + alerta_panel.html(alerta_panel.leer(), crisis.provisional_2026(series, panel) if panel else None,
+                                        f"{paginas.REPO}/blob/main/reports/alerta_panel.md"))
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)
     compartir.rss(informes)

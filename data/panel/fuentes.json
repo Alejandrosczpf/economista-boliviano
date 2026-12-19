@@ -1,6 +1,6 @@
 {
  "inflacion": {
-  "nombre": "Inflación anual del IPC (promedio del año), %",
+  "nombre": "Inflación anual del IPC (promedio del año), % (los 30 países y Estados Unidos, para el tipo de cambio real)",
   "fuente": "Banco Mundial FP.CPI.TOTL.ZG",
   "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
   "descargado": "2026-12-19"
@@ -15,6 +15,18 @@
   "nombre": "Crecimiento del PIB real, %",
   "fuente": "Banco Mundial NY.GDP.MKTP.KD.ZG",
   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+  "descargado": "2026-12-19"
+ },
+ "importaciones": {
+  "nombre": "Importaciones de bienes y servicios, USD corrientes",
+  "fuente": "Banco Mundial NE.IMP.GNFS.CD",
+  "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.CD",
+  "descargado": "2026-12-19"
+ },
+ "cuenta_corriente": {
+  "nombre": "Saldo de la cuenta corriente, % del PIB",
+  "fuente": "Banco Mundial BN.CAB.XOKA.GD.ZS",
+  "url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS",
   "descargado": "2026-12-19"
  },
  "tc_fin": {

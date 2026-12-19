@@ -5,7 +5,8 @@
 La lista de países está fijada en data/panel/paises.json (antes de ver resultados). Fuentes oficiales y abiertas:
 - FMI, Exchange Rates (IMF.STA/ER): tipo de cambio de FIN de período, moneda local por dólar (el que usan Laeven y
   Valencia para fechar crisis cambiarias). Una sola consulta para los 30 países.
-- Banco Mundial (WDI): inflación del IPC, reservas sin oro y crecimiento del PIB real. Una consulta por indicador.
+- Banco Mundial (WDI): inflación del IPC, reservas sin oro, crecimiento del PIB real, importaciones y cuenta corriente
+  (en tandas de 10 países), más la inflación de Estados Unidos para el tipo de cambio real.
 """
 from __future__ import annotations
 
@@ -26,7 +27,12 @@ FUENTES = os.path.join(DIR, "fuentes.json")
 
 BM = {"inflacion": ("FP.CPI.TOTL.ZG", "Inflación anual del IPC (promedio del año), %"),
       "reservas_sin_oro": ("FI.RES.XGLD.CD", "Reservas internacionales sin oro, USD corrientes"),
-      "crecimiento": ("NY.GDP.MKTP.KD.ZG", "Crecimiento del PIB real, %")}
+      "crecimiento": ("NY.GDP.MKTP.KD.ZG", "Crecimiento del PIB real, %"),
+      # sesión 29: para las variables del modelo de alerta (meses de importaciones y cuenta corriente)
+      "importaciones": ("NE.IMP.GNFS.CD", "Importaciones de bienes y servicios, USD corrientes"),
+      "cuenta_corriente": ("BN.CAB.XOKA.GD.ZS", "Saldo de la cuenta corriente, % del PIB")}
+# Inflación de Estados Unidos: para el tipo de cambio REAL (sesión 29). Se guarda como serie "inflacion", país "USA".
+REFERENCIA = "USA"
 FMI_TC = ("tc_fin", "Tipo de cambio de fin de período, moneda local por dólar (FMI, Exchange Rates, EOP_RT)")
 
 
@@ -90,6 +96,10 @@ def descargar(isos: list[str]) -> tuple[list[tuple], dict]:
             filas += parsear_bm_panel(serie, _get(url), set(tanda))
         fuentes[serie] = {"nombre": nombre, "fuente": f"Banco Mundial {codigo}",
                           "url": f"https://data.worldbank.org/indicator/{codigo}"}
+    url = (f"https://api.worldbank.org/v2/country/{REFERENCIA}/indicator/{BM['inflacion'][0]}"
+           "?format=json&per_page=1000&date=1960:2030")
+    filas += parsear_bm_panel("inflacion", _get(url), {REFERENCIA})
+    fuentes["inflacion"]["nombre"] += " (los 30 países y Estados Unidos, para el tipo de cambio real)"
     url = (f"https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/ER/+/{'+'.join(isos)}.XDC_USD.EOP_RT.A"
            "?dimensionAtObservation=TIME_PERIOD&attributes=dsd&measures=all")
     filas += parsear_fmi_tc(_get(url))
