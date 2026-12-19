@@ -160,6 +160,9 @@ a.chip{text-decoration:none}
 .linea-scroll .carril-nombre{font-size:12px;fill:var(--text-secondary);font-weight:600}
 .linea-scroll .carril-linea{stroke:var(--line)}
 .linea-scroll .ep-barra rect{fill:var(--series-2)}
+.linea-scroll .crisis-marca{fill:var(--critical);opacity:.85}
+.linea-scroll .crisis-marca.cita{fill:var(--warning)}
+.linea-scroll .crisis-marca.provisional{fill:transparent;stroke:var(--critical);stroke-width:1.5;stroke-dasharray:3 2}
 .linea-scroll .ep-barra.visto rect{fill:var(--none);opacity:.6}
 .linea-scroll .ep-barra.secundario rect{fill:transparent;stroke:var(--series-2);stroke-width:1.5;opacity:.7}
 .linea-scroll .ep-barra.secundario.visto rect{stroke:var(--none)}
@@ -985,7 +988,8 @@ async function mostrarLinea(clave){
   const opciones = SERIES_LINEA.filter(([id])=>H.series[id]).map(([id,t])=>`<option value="${id}"${id===serieLinea?' selected':''}>${esc(t)}</option>`).join('');
   el.innerHTML = `<h2 class="titulo-vista">${era ? esc(era.t)+` (${era.d}–${era.h>=2026?'hoy':era.h})` : 'Bolivia de 1899 a hoy'}</h2>
     <p class="conclusion-linea">${esc(conclusionSerie(s, a0, a1))} En el camino, ${visibles.length} episodios.</p>
-    <p class="sub solo-aprendiz-inline">Barra llena: el tema principal del episodio; contorno: otros temas que tocó. Toque un episodio para abrirlo; toque una era para acercarse.</p>
+    <p class="sub solo-aprendiz-inline">Barra llena: el tema principal del episodio; contorno: otros temas que tocó. Toque un episodio para abrirlo; toque una era para acercarse.
+      Las filas de <b>crisis</b> salen de reglas fijas, iguales para 30 países (rojo: nuestras reglas; ámbar: fechas de Laeven y Valencia, FMI); <a href="metodologia.html#crisis">cómo se fechan</a>.</p>
     <div class="chips" role="group" aria-label="Acercarse a una era">
       <a class="chip" href="#/linea" ${era?"":"aria-current=\"true\""}>Todo</a>
       ${ERAS_LINEA.map(x=>`<a class="chip" href="#/linea/${x.k}" ${era&&era.k===x.k?"aria-current=\"true\"":""}>${x.d}–${x.h>=2026?'hoy':String(x.h).slice(2)}</a>`).join('')}
@@ -1000,18 +1004,27 @@ async function mostrarLinea(clave){
       <span class="anio">${anios(e)}</span> <a href="#/episodio/${e.id}">${esc(e.titulo)}</a>
       <span class="sub">${e.carriles.map(c=>C.carriles[c]).join(' · ')}${vistos()[e.id]?' · ✓ visto':''}</span></li>`).join('')}</ol>`;
   document.getElementById('serie-linea').onchange = ev=>{ serieLinea = ev.target.value; mostrarLinea(clave); };
-  dibujarLinea(document.getElementById('linea-svg'), C, s, a0, a1, era);
+  dibujarLinea(document.getElementById('linea-svg'), C, s, a0, a1, era, H.crisis);
   document.getElementById('linea-fuente').innerHTML = `${esc(s.nombre)} (${esc(s.unidad)}) · fuente: ${esc(s.fuente)}${s.con ? ' · empalmada con '+esc(s.con) : ''}
     · <a href="metodologia.html#largo-plazo">cómo se armó</a>`;
 }
 
-function dibujarLinea(el, C, s, a0, a1, era){
+function dibujarLinea(el, C, s, a0, a1, era, K){
   const W = Math.max(760, anchoUtil(el)), ml = 96, mr = 14;
   const X = a => ml + (a-a0)/(a1-a0+1)*(W-ml-mr);
   const carriles = Object.keys(C.carriles);
   const eps = C.episodios.filter(e=>e.anio_fin>=a0 && e.anio_inicio<=a1);
   // alturas: eras (22), serie (150), carriles (sub-filas de 16 px)
-  const topEras = 4, hEras = 20, topSerie = topEras+hEras+8, hSerie = 150, topCarr = topSerie+hSerie+26;
+  const topEras = 4, hEras = 20, topSerie = topEras+hEras+8, hSerie = 150, topCrisis = topSerie+hSerie+26;
+  // filas de crisis (sesión 28): [nombre, marcas [desde, hasta, clase, texto]]
+  const FC = !K ? [] : [
+    ['Crisis cambiaria', K.cambiaria.map(a=>[a,a,'',`${a}: el dólar subió 30 % o más y 10 puntos más que el año anterior`])
+      .concat(K.provisional && K.provisional.cumple ? [[K.provisional.anio, K.provisional.anio, 'provisional', `${K.provisional.anio} (provisional): el dólar oficial subió ${Math.round(K.provisional.depreciacion)} % en el año`]] : [])],
+    ['Inflación ≥ 20 %', K.inflacion.map(([x,y])=>[x,y,'',`${x===y?x:x+'–'+y}: inflación de 20 % o más`])],
+    ['Presión cambiaria', K.presion.map(a=>[a,a,'',`${a}: el dólar y la caída de reservas juntos, muy por encima de lo habitual`])],
+    ['Bancaria y deuda', K.lv_banca.map(a=>[a,a,'cita',`${a}: crisis bancaria (Laeven y Valencia)`])
+      .concat(K.lv_deuda.map(a=>[a,a,'cita',`${a}: impago o reestructuración de la deuda (Laeven y Valencia)`]))]];
+  const topCarr = topCrisis + (FC.length ? FC.length*16 + 18 : 0);
   const porCarril = carriles.map(c=>empacar(eps.filter(e=>e.carriles.includes(c))));
   let y = topCarr; const yCarril = porCarril.map(f=>{ const y0 = y; y += Math.max(1,f.length)*18 + 14; return y0; });
   const H = y + 6;
@@ -1047,6 +1060,11 @@ function dibujarLinea(el, C, s, a0, a1, era){
       ${xt.map(a=>`<text x="${X(a).toFixed(1)}" y="${topSerie+hSerie+16}" text-anchor="middle">${a}</text>`).join('')}</g>
     ${pts.length ? `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>` :
       `<text x="${(W/2).toFixed(1)}" y="${topSerie+hSerie/2}" text-anchor="middle" class="sin-datos">Esta serie no tiene datos en este período</text>`}
+    ${FC.length ? `<line x1="${ml}" x2="${W-mr}" y1="${topCrisis-5}" y2="${topCrisis-5}" class="carril-linea"/>` : ''}
+    ${FC.map(([nom, marcas], i)=>{ const yy = topCrisis + i*16;
+      return `<text x="8" y="${yy+9}" class="carril-nombre">${esc(nom)}</text>` + marcas.filter(m=>m[1]>=a0 && m[0]<=a1).map(m=>{
+        const x = X(Math.max(m[0], a0)), w = Math.max(4, X(Math.min(m[1], a1)+1)-x-1);
+        return `<rect class="crisis-marca ${m[2]}" x="${x.toFixed(1)}" y="${yy}" width="${w.toFixed(1)}" height="11" rx="2"><title>${esc(m[3])}</title></rect>`; }).join(''); }).join('')}
     ${carriles.map((c,i)=>`<text x="8" y="${yCarril[i]+10}" class="carril-nombre">${esc(C.carriles[c])}</text>
       <line x1="${ml}" x2="${W-mr}" y1="${yCarril[i]-5}" y2="${yCarril[i]-5}" class="carril-linea"/>
       ${porCarril[i].map((fila,j)=>fila.map(e=>barra(e, yCarril[i]+j*18, c)).join('')).join('')}`).join('')}

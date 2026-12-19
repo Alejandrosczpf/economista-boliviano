@@ -11,8 +11,9 @@ import json
 import os
 from datetime import date, datetime, timedelta, timezone
 
+from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import candidatos, cercania, compartir, criterio, episodios, evaluacion, fiscal, hechos, historia, largo_plazo, memoria, novedades, paginas
+from engine import candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, historia, largo_plazo, memoria, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -118,7 +119,12 @@ def main(argv=None) -> dict:
     informes = paginas.informes_verificados()
     # Series de largo plazo (desde 1900), empalmadas con las del Banco Mundial: para la línea de tiempo
     largo = largo_plazo.exportar(series)
-    largo_plazo.guardar(largo)
+    # Nuestras fechas de crisis y el panel de países (sesión 28; reports/crisis.md): franja de crisis en la línea
+    panel = panel_paises.leer()
+    largo_plazo.guardar(largo, crisis=crisis.bolivia(panel, series) if panel else None)
+    if panel:
+        with open(os.path.join(store.RAIZ, "reports", "crisis.md"), "w", encoding="utf-8") as fh:
+            fh.write(crisis.informe(panel, series))
     # Catálogo de episodios: solo los que pasan la revisión (los borradores van marcados como tales)
     revision = episodios.revisar(recientes=series)
     publicados = [ep for ep in episodios.cargar() if not revision.get(ep.get("id"))]
@@ -131,7 +137,8 @@ def main(argv=None) -> dict:
         fh.write(evaluacion.informe(modelos))
     paginas.guardar(contratos, filas, anual, informes, candidatos.evaluar_candidatos(series), largo, modelos,
                     criterio.html(series, f"{paginas.REPO}/blob/main/reports/criterio.md")
-                    + fiscal.html(series, f"{paginas.REPO}/blob/main/reports/fiscal.md"))
+                    + fiscal.html(series, f"{paginas.REPO}/blob/main/reports/fiscal.md")
+                    + (crisis.html(panel, series, f"{paginas.REPO}/blob/main/reports/crisis.md") if panel else ""))
     # Compartir: imagen de vista previa (WhatsApp, redes) y RSS de los informes
     compartir.imagen_og(pul)
     compartir.rss(informes)

@@ -1,0 +1,26 @@
+{
+ "inflacion": {
+  "nombre": "Inflación anual del IPC (promedio del año), %",
+  "fuente": "Banco Mundial FP.CPI.TOTL.ZG",
+  "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+  "descargado": "2026-12-19"
+ },
+ "reservas_sin_oro": {
+  "nombre": "Reservas internacionales sin oro, USD corrientes",
+  "fuente": "Banco Mundial FI.RES.XGLD.CD",
+  "url": "https://data.worldbank.org/indicator/FI.RES.XGLD.CD",
+  "descargado": "2026-12-19"
+ },
+ "crecimiento": {
+  "nombre": "Crecimiento del PIB real, %",
+  "fuente": "Banco Mundial NY.GDP.MKTP.KD.ZG",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+  "descargado": "2026-12-19"
+ },
+ "tc_fin": {
+  "nombre": "Tipo de cambio de fin de período, moneda local por dólar (FMI, Exchange Rates, EOP_RT)",
+  "fuente": "FMI, Exchange Rates (IMF.STA/ER)",
+  "url": "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/ER/+/BOL+ARG+BRA+CHL+COL+CRI+DOM+ECU+SLV+GTM+HND+MEX+NIC+PAN+PRY+PER+URY+VEN+GUY+SUR+JAM+TTO+NGA+AGO+GHA+ZMB+EGY+KAZ+MNG+IDN.XDC_USD.EOP_RT.A?dimensionAtObservation=TIME_PERIOD&attributes=dsd&measures=all",
+  "descargado": "2026-12-19"
+ }
+}

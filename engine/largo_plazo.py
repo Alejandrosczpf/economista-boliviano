@@ -147,8 +147,10 @@ def exportar(recientes: dict, raiz: str = RAIZ) -> dict:
     return out
 
 
-def guardar(datos: dict, ruta: str = SALIDA) -> None:
-    """site/historico.json: lo que lee la línea de tiempo (sesión 20)."""
+def guardar(datos: dict, ruta: str = SALIDA, crisis: dict | None = None) -> None:
+    """site/historico.json: lo que lee la línea de tiempo (sesión 20). crisis: fechas de engine/crisis.py (sesión 28)."""
+    salida = {"_nota": "Series de largo plazo de Bolivia, empalmadas. Fuente y licencia en cada serie.", "series": datos}
+    if crisis:
+        salida["crisis"] = crisis
     with open(ruta, "w", encoding="utf-8") as fh:
-        json.dump({"_nota": "Series de largo plazo de Bolivia, empalmadas. Fuente y licencia en cada serie.",
-                   "series": datos}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump(salida, fh, ensure_ascii=False, separators=(",", ":"))

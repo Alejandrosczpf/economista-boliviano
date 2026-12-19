@@ -1,0 +1,469 @@
+{
+ "_fuente": "Laeven, L. y F. Valencia (2018), 'Systemic Banking Crises Revisited', IMF Working Paper 18/206, Apéndice, Tabla 1 (Crisis Dates). https://www.imf.org/en/Publications/WP/Issues/2018/09/14/Systemic-Banking-Crises-Revisited-46232",
+ "_nota": "Fechas citadas como referencia para comparar (1970-2017), transcritas el 19-dic-2026 solo para los 30 países del panel. Claves: banca = crisis bancaria sistémica; cambiaria = depreciación de al menos 30 % frente al dólar y 10 puntos más que el año anterior (tipo de fin de período del WEO; primer año de cada ventana de 5 años); deuda = impago soberano; reestructura = reestructuración de deuda soberana. Una lista vacía = ninguna crisis de ese tipo.",
+ "paises": {
+  "BOL": {
+   "banca": [
+    1986,
+    1994
+   ],
+   "cambiaria": [
+    1973,
+    1981
+   ],
+   "deuda": [
+    1980
+   ],
+   "reestructura": [
+    1992
+   ]
+  },
+  "ARG": {
+   "banca": [
+    1980,
+    1989,
+    1995,
+    2001
+   ],
+   "cambiaria": [
+    1975,
+    1981,
+    1987,
+    2002,
+    2013
+   ],
+   "deuda": [
+    1982,
+    2001,
+    2014
+   ],
+   "reestructura": [
+    1993,
+    2005,
+    2016
+   ]
+  },
+  "BRA": {
+   "banca": [
+    1990,
+    1994
+   ],
+   "cambiaria": [
+    1976,
+    1982,
+    1987,
+    1992,
+    1999,
+    2015
+   ],
+   "deuda": [
+    1983
+   ],
+   "reestructura": [
+    1994
+   ]
+  },
+  "CHL": {
+   "banca": [
+    1976,
+    1981
+   ],
+   "cambiaria": [
+    1972,
+    1982
+   ],
+   "deuda": [
+    1983
+   ],
+   "reestructura": [
+    1990
+   ]
+  },
+  "COL": {
+   "banca": [
+    1982,
+    1998
+   ],
+   "cambiaria": [
+    1985
+   ],
+   "deuda": [],
+   "reestructura": []
+  },
+  "CRI": {
+   "banca": [
+    1987,
+    1994
+   ],
+   "cambiaria": [
+    1981,
+    1991
+   ],
+   "deuda": [
+    1981
+   ],
+   "reestructura": [
+    1990
+   ]
+  },
+  "DOM": {
+   "banca": [
+    2003
+   ],
+   "cambiaria": [
+    1985,
+    1990,
+    2003
+   ],
+   "deuda": [
+    1982,
+    2003
+   ],
+   "reestructura": [
+    1994,
+    2005
+   ]
+  },
+  "ECU": {
+   "banca": [
+    1982,
+    1998
+   ],
+   "cambiaria": [
+    1982,
+    1999
+   ],
+   "deuda": [
+    1982,
+    1999,
+    2008
+   ],
+   "reestructura": [
+    1995,
+    2000,
+    2009
+   ]
+  },
+  "SLV": {
+   "banca": [
+    1989
+   ],
+   "cambiaria": [
+    1986
+   ],
+   "deuda": [],
+   "reestructura": []
+  },
+  "GTM": {
+   "banca": [],
+   "cambiaria": [
+    1986
+   ],
+   "deuda": [],
+   "reestructura": []
+  },
+  "HND": {
+   "banca": [],
+   "cambiaria": [
+    1990
+   ],
+   "deuda": [
+    1981
+   ],
+   "reestructura": [
+    1992
+   ]
+  },
+  "MEX": {
+   "banca": [
+    1981,
+    1994
+   ],
+   "cambiaria": [
+    1977,
+    1982,
+    1995
+   ],
+   "deuda": [
+    1982
+   ],
+   "reestructura": [
+    1990
+   ]
+  },
+  "NIC": {
+   "banca": [
+    1990,
+    2000
+   ],
+   "cambiaria": [
+    1979,
+    1985,
+    1990
+   ],
+   "deuda": [
+    1980
+   ],
+   "reestructura": [
+    1995
+   ]
+  },
+  "PAN": {
+   "banca": [
+    1988
+   ],
+   "cambiaria": [],
+   "deuda": [
+    1983
+   ],
+   "reestructura": [
+    1996
+   ]
+  },
+  "PRY": {
+   "banca": [
+    1995
+   ],
+   "cambiaria": [
+    1984,
+    1989,
+    2002
+   ],
+   "deuda": [
+    1982
+   ],
+   "reestructura": [
+    1992
+   ]
+  },
+  "PER": {
+   "banca": [
+    1983
+   ],
+   "cambiaria": [
+    1976,
+    1981,
+    1988
+   ],
+   "deuda": [
+    1978
+   ],
+   "reestructura": [
+    1996
+   ]
+  },
+  "URY": {
+   "banca": [
+    1981,
+    2002
+   ],
+   "cambiaria": [
+    1972,
+    1983,
+    1990,
+    2002
+   ],
+   "deuda": [
+    1983,
+    2002
+   ],
+   "reestructura": [
+    1991,
+    2003
+   ]
+  },
+  "VEN": {
+   "banca": [
+    1994
+   ],
+   "cambiaria": [
+    1984,
+    1989,
+    1994,
+    2002,
+    2010
+   ],
+   "deuda": [
+    1982,
+    2017
+   ],
+   "reestructura": [
+    1990
+   ]
+  },
+  "GUY": {
+   "banca": [
+    1993
+   ],
+   "cambiaria": [
+    1987
+   ],
+   "deuda": [
+    1982
+   ],
+   "reestructura": [
+    1992
+   ]
+  },
+  "SUR": {
+   "banca": [],
+   "cambiaria": [
+    1990,
+    1995,
+    2001,
+    2016
+   ],
+   "deuda": [],
+   "reestructura": []
+  },
+  "JAM": {
+   "banca": [
+    1996
+   ],
+   "cambiaria": [
+    1978,
+    1983,
+    1991
+   ],
+   "deuda": [
+    1978,
+    2010
+   ],
+   "reestructura": [
+    1990,
+    2010,
+    2013
+   ]
+  },
+  "TTO": {
+   "banca": [],
+   "cambiaria": [
+    1986
+   ],
+   "deuda": [
+    1989
+   ],
+   "reestructura": [
+    1989
+   ]
+  },
+  "NGA": {
+   "banca": [
+    1991,
+    2009
+   ],
+   "cambiaria": [
+    1983,
+    1989,
+    1997,
+    2016
+   ],
+   "deuda": [
+    1983
+   ],
+   "reestructura": [
+    1992
+   ]
+  },
+  "AGO": {
+   "banca": [],
+   "cambiaria": [
+    1991,
+    1996,
+    2015
+   ],
+   "deuda": [
+    1988
+   ],
+   "reestructura": [
+    1992
+   ]
+  },
+  "GHA": {
+   "banca": [
+    1982
+   ],
+   "cambiaria": [
+    1978,
+    1983,
+    1993,
+    2000,
+    2009,
+    2014
+   ],
+   "deuda": [],
+   "reestructura": []
+  },
+  "ZMB": {
+   "banca": [
+    1995
+   ],
+   "cambiaria": [
+    1983,
+    1989,
+    1996,
+    2009,
+    2015
+   ],
+   "deuda": [
+    1983
+   ],
+   "reestructura": [
+    1994
+   ]
+  },
+  "EGY": {
+   "banca": [
+    1980
+   ],
+   "cambiaria": [
+    1979,
+    1990,
+    2016
+   ],
+   "deuda": [
+    1984
+   ],
+   "reestructura": [
+    1992
+   ]
+  },
+  "KAZ": {
+   "banca": [
+    2008
+   ],
+   "cambiaria": [
+    1999,
+    2015
+   ],
+   "deuda": [],
+   "reestructura": []
+  },
+  "MNG": {
+   "banca": [
+    2008
+   ],
+   "cambiaria": [
+    1990,
+    1997
+   ],
+   "deuda": [],
+   "reestructura": []
+  },
+  "IDN": {
+   "banca": [
+    1997
+   ],
+   "cambiaria": [
+    1979,
+    1998
+   ],
+   "deuda": [
+    1999
+   ],
+   "reestructura": [
+    2002
+   ]
+  }
+ }
+}
