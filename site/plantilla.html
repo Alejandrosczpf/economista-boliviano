@@ -169,6 +169,22 @@ kbd{font:600 12px ui-monospace,monospace;border:1px solid var(--line);border-bot
 .sucesos{display:grid;gap:14px}
 .suceso h3{margin:6px 0 4px;font-size:17px}
 .fila-g:focus{outline:2px solid var(--accent,var(--series-1));outline-offset:-2px}
+.barra-esc{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;margin:10px 0 6px;background:var(--surface-1)}
+.barra-esc span{display:block;height:100%}
+.leyenda-esc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+.leyenda-esc i,.esc-j i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.paso-j{margin-top:12px}
+.control-j{display:block;margin:6px 0;font-size:14px}
+.esc-j{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0}
+.esc-j label{display:flex;align-items:center;gap:8px}
+.esc-j input{width:4.5em;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
+#j-premortem{display:block;width:100%;box-sizing:border-box;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.errores-j{margin:6px 0;padding-left:20px;color:var(--text-primary);font-size:13.5px}
+.errores-j li.aviso{color:var(--text-secondary)}
+.tabla-j td:first-child,.tabla-j td:nth-child(5){white-space:nowrap}
+.tabla-j tr.anulada td{text-decoration:line-through;color:var(--text-muted)}
+.tabla-j tr.premortem-j td{border-top:0;padding-top:0}
+.boton:disabled{opacity:.45;cursor:not-allowed}
 .borrador{display:inline-block;border:1px solid var(--warning);color:var(--text-primary);border-radius:4px;font-size:11px;padding:0 5px;text-transform:uppercase;letter-spacing:.03em}
 .filtros-linea{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13px;color:var(--text-muted)}
 .filtros-linea select{margin-left:6px;font:inherit;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
@@ -358,6 +374,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   <section class="vista" data-vista="linea" aria-label="Línea de tiempo" hidden><div id="vista-linea"></div></section>
   <section class="vista" data-vista="hilos" aria-label="Lo que arrastramos" hidden><div id="vista-hilos"></div></section>
   <section class="vista" data-vista="mundo" aria-label="Bolivia y el mundo" hidden><div id="vista-mundo"></div></section>
+  <section class="vista" data-vista="juicio" aria-label="Ficha de juicio" hidden><div id="vista-juicio"></div></section>
   <section class="vista" data-vista="video" aria-label="Para video" hidden><div id="vista-video"></div></section>
   <section class="vista" data-vista="ajustes" aria-label="Ajustes" hidden><div id="vista-ajustes"></div></section>
 
@@ -1482,6 +1499,224 @@ async function mostrarMundo(){
   document.getElementById('sel-socio').onchange = ev=>{ socioMundo = ev.target.value; mostrarMundo(); };
 }
 
+// ---------- Ficha de juicio y registro de aciertos (sesión 31) ----------
+// Una persona pone sus probabilidades con método: tasa base primero, lista de control, tres escenarios y pre-mortem.
+// A los 12 meses se resuelve sola con la memoria diaria del índice (reglas en engine/juicio.py) y se calcula el Brier.
+// <juicio-logica>
+const LETRAS_J = {c:'calma', v:'vigilancia', a:'alerta', V:'verde', A:'amarillo', R:'rojo'};
+const CONTROL_J = [
+  'Empecé por la tasa base (lo que pasó en casos parecidos) y desde ahí me moví.',
+  'Revisé cómo está hoy cada indicador relacionado.',
+  'Busqué el argumento más fuerte en contra de lo que pienso.',
+  'Anoté qué dato nuevo me haría cambiar de opinión.',
+  'Evité 0 % y 100 %: casi nada es seguro en un año.',
+  'Distingo entre "poco probable" (10-20 %) y "muy poco probable" (menos de 5 %).',
+];
+const MIN_PREMORTEM = 20;
+function sumarDias(f, n){ const d = new Date(f + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function difDias(a, b){ return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5); }
+function resolverJ(fecha, preg, H, hoy, R){
+  // misma regla que engine/juicio.py: el día del vencimiento o el último dato válido de los 7 anteriores
+  const vence = sumarDias(fecha, R.horizonte), out = {vence, estado:'pendiente', resultado:null};
+  if (hoy < vence || !H || !H.inicio) return out;
+  const s = (H.estados||{})[preg] || '';
+  for (let atras = 0; atras <= R.tolerancia; atras++){
+    const i = difDias(H.inicio, sumarDias(vence, -atras));
+    if (i >= 0 && i < s.length && s[i] !== '-') return {...out, estado:'resuelta', resultado: LETRAS_J[s[i]]};
+  }
+  if (difDias(vence, hoy) >= R.anular_tras) out.estado = 'anulada';
+  return out;
+}
+function brierJ(p, esc, res){ return p.reduce((t, x, i)=>t + (x - (esc[i] === res ? 1 : 0)) ** 2, 0); }
+function desdeBase(p){
+  // fracciones → porcentajes enteros que suman 100 (restos mayores)
+  const raw = p.map(x=>x*100), ent = raw.map(Math.floor);
+  let falta = 100 - ent.reduce((a,b)=>a+b, 0);
+  raw.map((x,i)=>[x - ent[i], i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{ if (falta > 0) { ent[i]++; falta--; } });
+  return ent;
+}
+function validarFichaJ(f){
+  const err = [];
+  if (!Array.isArray(f.p) || f.p.length !== 3 || f.p.some(x=>!Number.isInteger(x) || x < 0 || x > 100)) err.push('Cada escenario necesita un porcentaje entero de 0 a 100.');
+  else if (f.p.reduce((a,b)=>a+b, 0) !== 100) err.push(`Sus probabilidades suman ${f.p.reduce((a,b)=>a+b, 0)} %: deben sumar 100 %.`);
+  if (String(f.premortem||'').trim().length < MIN_PREMORTEM) err.push('Escriba el pre-mortem: al menos una frase.');
+  return err;
+}
+function avisosFichaJ(f){
+  // no bloquean: invitan a pensar
+  const a = [];
+  if (Array.isArray(f.p) && f.p.some(x=>x === 0 || x === 100)) a.push('Puso 0 % o 100 %: ¿está seguro de que es imposible o seguro?');
+  if (Array.isArray(f.p) && Array.isArray(f.base) && f.p.every((x,i)=>Math.abs(x/100 - f.base[i]) < 0.005)) a.push('Es igual a la tasa base: está bien si nada de lo que sabe la cambia.');
+  return a;
+}
+function resumenJuicios(lista, H, hoy, R, esc){
+  // esc: {pregunta: [ids de escenarios]}
+  const vivas = lista.filter(j=>!j.anulada), out = {total: vivas.length, pendientes:0, resueltas:0, anuladas: lista.length - vivas.length,
+    brier_mio:null, brier_base:null, gana:0, primera:null};
+  let bm = 0, bb = 0;
+  vivas.forEach(j=>{
+    const r = resolverJ(j.fecha, j.pregunta, H, hoy, R);
+    if (r.estado === 'pendiente') { out.pendientes++; if (!out.primera || r.vence < out.primera) out.primera = r.vence; }
+    else if (r.estado === 'anulada') out.anuladas++;
+    else {
+      const e = esc[j.pregunta], m = brierJ(j.p.map(x=>x/100), e, r.resultado), b = brierJ(j.base, e, r.resultado);
+      out.resueltas++; bm += m; bb += b; if (m < b) out.gana++;
+    }
+  });
+  if (out.resueltas) { out.brier_mio = bm / out.resueltas; out.brier_base = bb / out.resueltas; }
+  return out;
+}
+function fichaPublicable(j){
+  return {pregunta: j.pregunta, fecha: j.fecha, hoy: j.hoy, p: j.p.slice(), premortem: j.premortem,
+          control: j.control.slice(), base: j.base.map(x=>Math.round(x*1e4)/1e4)};
+}
+function mezclarJuicios(a, b){
+  // importar: solo fichas con la forma esperada; una ficha que ya está no se toca (lo guardado no se edita)
+  let n = 0; if (!b || typeof b !== 'object' || Array.isArray(b)) return 0;
+  for (const [k, j] of Object.entries(b)) {
+    if (typeof k !== 'string' || k.length > 80 || a[k] || !j || typeof j !== 'object' || !/^\d{4}-\d{2}-\d{2}$/.test(j.fecha||'')
+        || typeof j.pregunta !== 'string' || !/^[a-z0-9_]{1,40}$/.test(j.pregunta) || validarFichaJ(j).length
+        || !Array.isArray(j.base) || j.base.length !== 3 || j.base.some(x=>typeof x !== 'number')
+        || !Array.isArray(j.control) || Object.keys(a).length >= 500) continue;
+    a[k] = {id:k, fecha:j.fecha, pregunta:j.pregunta, hoy: typeof j.hoy === 'string' ? j.hoy.slice(0, 20) : null, p:j.p.slice(),
+            base:j.base.slice(), control:j.control.slice(0, CONTROL_J.length).map(Boolean), premortem:String(j.premortem).slice(0, 2000),
+            anulada: j.anulada === true};
+    n++;
+  }
+  return n;
+}
+// </juicio-logica>
+const LS_JUICIOS = 'eb.v1.juicios';
+let JUI = null, borradorJ = {};
+const juicioJSON = () => JUI ||= fetch('juicio.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .catch(e=>{ JUI = null; throw e; });
+const COLOR_ESC = {verde:'var(--good)', amarillo:'var(--warning)', rojo:'var(--critical)', calma:'var(--good)', vigilancia:'var(--warning)', alerta:'var(--critical)'};
+const pct = x => nf(100*x, 0) + ' %';
+function barraEsc(escs, p, etiqueta){
+  // barra apilada de tres escenarios; los nombres y porcentajes van debajo, en texto (no solo color)
+  return `<div class="barra-esc" role="img" aria-label="${esc(etiqueta)}: ${escs.map((e,i)=>`${e.nombre} ${pct(p[i])}`).join(', ')}">
+    ${escs.map((e,i)=>`<span style="width:${(100*p[i]).toFixed(2)}%;background:${COLOR_ESC[e.id]||'var(--series-1)'}"></span>`).join('')}</div>
+    <div class="leyenda-esc">${escs.map((e,i)=>`<span><i style="background:${COLOR_ESC[e.id]||'var(--series-1)'}"></i>${esc(e.nombre)}: <b>${pct(p[i])}</b></span>`).join('')}</div>`;
+}
+
+async function mostrarJuicio(pid){
+  const el = document.getElementById('vista-juicio');
+  if (!el.innerHTML) el.innerHTML = '<div class="sub">Cargando…</div>';
+  let J;
+  try { J = await juicioJSON(); } catch(e) { el.innerHTML = `<h2 class="titulo-vista">Ficha de juicio</h2><div class="pronto">No se pudieron cargar los datos (${esc(e.message)}).</div>`; return; }
+  const R = J.reglas, P = J.preguntas.find(p=>p.id===pid) || J.preguntas[0];
+  const ESC = Object.fromEntries(J.preguntas.map(p=>[p.id, p.escenarios.map(e=>e.id)]));
+  const ids = ESC[P.id], B = P.base, T = P.prueba, hoy = hoyISO(), vence = sumarDias(hoy, R.horizonte);
+  const nombreEsc = id => ((J.preguntas.flatMap(p=>p.escenarios)).find(e=>e.id===id)||{}).nombre || id || 'sin dato';
+  const dr = borradorJ[P.id] ||= {p: desdeBase(B.p), control: CONTROL_J.map(()=>false), premortem: ''};
+  const lista = Object.values(leerLS(LS_JUICIOS)).sort((a,b)=>b.fecha.localeCompare(a.fecha) || b.id.localeCompare(a.id));
+  const Rs = resumenJuicios(lista, J.historial, hoy, R, ESC);
+  const reg = J.registro || [], regRes = reg.filter(x=>x.estado==='resuelta'), regPend = reg.filter(x=>x.estado==='pendiente');
+  const cmp = T.brier_base==null ? '' : (T.brier_base < T.brier_tercios - 0.02 ? 'mejor que' : T.brier_base > T.brier_tercios + 0.02 ? 'peor que' : 'casi igual que');
+  el.innerHTML = `<h2 class="titulo-vista">Ficha de juicio</h2>
+    <p class="sub">Ponga <b>sus</b> probabilidades para dentro de 12 meses, con método: primero la tasa base, luego la lista de control, sus tres escenarios y un pre-mortem.
+      El ${esc(vence)} el robot verá qué pasó y calculará su puntaje. La ficha queda en este navegador; si quiere, la publica.
+      <a href="metodologia.html#juicio">Reglas</a></p>
+    <div class="chips" role="group" aria-label="Pregunta">${J.preguntas.map(p=>`<a class="chip" href="#/juicio/${p.id}" ${p.id===P.id?'aria-current="true"':''}>${esc(p.titulo)}</a>`).join('')}</div>
+    <h3 class="sub-titulo">${esc(P.pregunta)}</h3>
+
+    <div class="card paso-j"><b>1. Empiece por la tasa base.</b> Hoy: <b>${esc(nombreEsc(B.hoy))}</b> <span class="sub">(memoria del índice, ${esc(J.fecha_datos||'')})</span>
+      ${barraEsc(P.escenarios, B.p, 'Tasa base')}
+      <p class="sub">${B.condicionada
+        ? `En la prueba con la historia (${R.anual_desde}-${R.anual_hasta}), de los ${B.n} años que empezaron en ${esc(nombreEsc(B.hoy).toLowerCase())}, el año siguiente quedó: ${P.escenarios.map((e,i)=>`${e.nombre.toLowerCase()} ${B.cuenta[i]}`).join(', ')}.`
+        : `Hay solo ${B.casos_hoy} años que empezaron como hoy: se usa lo que pasó en los ${B.n} años con dato, empiecen como empiecen.`}
+        Se suma 1 a cada escenario para que ninguno quede en 0 %.</p>
+      ${T.n ? `<p class="sub">¿Sirve? Probada año por año desde ${R.desde_prueba} con los años anteriores, su puntaje fue ${nf(T.brier_base,3)}, ${cmp} repartir un tercio a cada escenario (${nf(T.brier_tercios,3)}). La historia ayuda poco: es un punto de partida, no una respuesta.</p>` : ''}</div>
+
+    <div class="card paso-j"><b>2. Lista de control.</b>
+      ${CONTROL_J.map((t,i)=>`<label class="control-j"><input type="checkbox" data-control="${i}" ${dr.control[i]?'checked':''}> ${esc(t)}</label>`).join('')}
+      <p class="sub"><a href="#/hoy">Ver los indicadores de hoy</a></p></div>
+
+    <div class="card paso-j"><b>3. Sus tres escenarios.</b> <button type="button" class="boton chico sutil" id="j-base">Partir de la tasa base</button>
+      <div class="esc-j">${P.escenarios.map((e,i)=>`<label><span><i style="background:${COLOR_ESC[e.id]}"></i>${esc(e.nombre)}</span>
+        <input type="number" min="0" max="100" step="1" inputmode="numeric" data-esc="${i}" value="${dr.p[i]}"> %</label>`).join('')}</div>
+      <div id="j-vista"></div></div>
+
+    <div class="card paso-j"><b>4. Pre-mortem.</b> Imagine que es el ${esc(vence)} y su escenario más probable <b>no</b> ocurrió. ¿Qué pasó?
+      <textarea id="j-premortem" rows="3" maxlength="2000" placeholder="Por ejemplo: llegó un crédito externo grande que nadie esperaba…">${esc(dr.premortem)}</textarea></div>
+
+    <div class="acciones"><button type="button" class="boton principal" id="j-guardar">Guardar mi juicio</button>
+      <span class="sub">Lo guardado no se edita: así el registro es honesto. Se puede anular, y queda anotado.</span></div>
+    <ul class="errores-j" id="j-errores" aria-live="polite"></ul>
+
+    <h3 class="sub-titulo" id="mis-juicios">Mis juicios</h3>
+    <div class="card">${lista.length ? `<p>${Rs.resueltas
+        ? `Resueltos: ${Rs.resueltas}. Su puntaje medio: <b>${nf(Rs.brier_mio,3)}</b>; el de la tasa base en esas mismas fichas: <b>${nf(Rs.brier_base,3)}</b> (menor es mejor). Le ganó en ${Rs.gana} de ${Rs.resueltas}.`
+        : `Todavía ninguno resuelto: el primero vence el ${esc(Rs.primera||'—')}.`} Pendientes: ${Rs.pendientes}. Anulados: ${Rs.anuladas}.</p>
+      <table class="tabla-j"><thead><tr><th>Fecha</th><th>Pregunta</th><th>Mis probabilidades</th><th>Tasa base</th><th>Vence</th><th>Resultado</th><th>Puntaje (yo / base)</th><th></th></tr></thead>
+      <tbody>${lista.map(j=>{
+        const q = J.preguntas.find(p=>p.id===j.pregunta), e = ESC[j.pregunta] || [], r = resolverJ(j.fecha, j.pregunta, J.historial, hoy, R);
+        const nom = q ? q.escenarios.map(x=>x.nombre) : ['1','2','3'];
+        const res = j.anulada ? 'anulada por usted' : r.estado==='resuelta' ? esc(nombreEsc(r.resultado)) : r.estado==='anulada' ? 'sin dato: no cuenta' : 'pendiente';
+        const pts = !j.anulada && r.estado==='resuelta' ? `${nf(brierJ(j.p.map(x=>x/100), e, r.resultado),3)} / ${nf(brierJ(j.base, e, r.resultado),3)}` : '—';
+        return `<tr class="${j.anulada?'anulada':''}"><td>${esc(j.fecha)}</td><td>${esc(q ? q.titulo : j.pregunta)}</td>
+          <td>${j.p.map((x,i)=>`${esc(nom[i])} ${x} %`).join(' · ')}</td><td class="sub">${j.base.map(x=>pct(x)).join(' · ')}</td>
+          <td>${esc(r.vence)}</td><td>${res}</td><td class="n">${pts}</td>
+          <td>${j.anulada ? '' : `<button class="boton chico sutil" data-publicar="${esc(j.id)}">Copiar para publicar</button> <button class="boton chico sutil" data-anular="${esc(j.id)}">Anular</button>`}</td></tr>
+          <tr class="premortem-j"><td></td><td colspan="7" class="sub">Pre-mortem: ${esc(j.premortem)} · lista de control: ${j.control.filter(Boolean).length} de ${CONTROL_J.length}</td></tr>`;
+      }).join('')}</tbody></table>
+      <p class="sub">Sus fichas entran en "Exportar mi avance" (en <a href="#/ajustes">Ajustes</a>). Para publicar una: "Copiar para publicar" y guarde el texto en
+        <code>data/juicios/fichas/</code> del repositorio; el robot la verifica y la puntúa en público.</p>`
+      : '<p class="sub">Todavía no guardó ningún juicio.</p>'}</div>
+
+    <h3 class="sub-titulo">Registro público</h3>
+    <div class="card"><p>El robot anota cada mes la tasa base de cada pregunta: es el rival a superar. Anotados: ${reg.length}
+      (${regRes.length} resueltos, ${regPend.length} pendientes${regPend.length ? `; el primero vence el ${esc(regPend.map(x=>x.vence).sort()[0])}` : ''}).
+      ${regRes.length ? `Puntaje medio de la tasa base: ${nf(regRes.reduce((t,x)=>t+x.brier,0)/regRes.length,3)}.` : ''}
+      Fichas publicadas por el usuario: ${(J.fichas||[]).length}.</p>
+      ${(J.fichas||[]).length ? `<table><thead><tr><th>Fecha</th><th>Pregunta</th><th>Probabilidades</th><th>Vence</th><th>Resultado</th><th>Puntaje</th></tr></thead><tbody>
+        ${J.fichas.map(f=>`<tr><td>${esc(f.fecha)}</td><td>${esc((J.preguntas.find(p=>p.id===f.pregunta)||{}).titulo||f.pregunta)}</td><td>${f.p.map(pct).join(' · ')}</td>
+          <td>${esc(f.vence)}</td><td>${f.estado==='resuelta' ? esc(nombreEsc(f.resultado)) : esc(f.estado)}</td><td class="n">${f.brier==null ? '—' : nf(f.brier,3)}</td></tr>`).join('')}</tbody></table>` : ''}</div>
+
+    <details class="card" style="margin-top:14px"><summary><b>¿Qué es el puntaje de Brier?</b></summary>
+      <p>Mide qué tan cerca estuvieron sus probabilidades de lo que pasó: se suma, en los tres escenarios, (su probabilidad − lo que pasó)², donde "lo que pasó" vale 1 en el escenario que ocurrió y 0 en los otros.
+        Va de 0 (puso 100 % en lo que pasó) a 2 (puso 100 % en algo que no pasó). Repartir un tercio a cada uno da siempre 0,667.</p>
+      <p>Ejemplo: puso 60 % rojo, 30 % amarillo y 10 % verde, y quedó rojo: (0,6−1)² + 0,3² + 0,1² = 0,26. Si hubiera quedado verde: 0,6² + 0,3² + (0,1−1)² = 1,26.
+        Así se premia decir lo que uno de verdad cree: exagerar la seguridad castiga cuando falla. La idea viene de los torneos de pronóstico de Tetlock.</p></details>`;
+
+  const vista = document.getElementById('j-vista'), errs = document.getElementById('j-errores');
+  const ficha = () => ({p: dr.p.slice(), premortem: dr.premortem, base: B.p, control: dr.control.slice()});
+  const actualizar = () => {
+    const f = ficha(), s = f.p.reduce((a,b)=>a+(Number.isFinite(b)?b:0), 0);
+    vista.innerHTML = s === 100 ? barraEsc(P.escenarios, f.p.map(x=>x/100), 'Sus probabilidades') : `<p class="sub">Suman ${s} %: faltan ${100-s} puntos.</p>`;
+    const e = validarFichaJ(f), a = avisosFichaJ(f);
+    errs.innerHTML = e.map(x=>`<li>${esc(x)}</li>`).join('') + a.map(x=>`<li class="aviso">${esc(x)}</li>`).join('');
+    document.getElementById('j-guardar').disabled = e.length > 0;
+  };
+  el.querySelectorAll('[data-esc]').forEach(inp=>inp.addEventListener('input', ()=>{ dr.p[+inp.dataset.esc] = inp.value === '' ? NaN : Math.round(+inp.value); actualizar(); }));
+  el.querySelectorAll('[data-control]').forEach(c=>c.addEventListener('change', ()=>{ dr.control[+c.dataset.control] = c.checked; }));
+  document.getElementById('j-premortem').addEventListener('input', ev=>{ dr.premortem = ev.target.value; actualizar(); });
+  document.getElementById('j-base').onclick = ()=>{ dr.p = desdeBase(B.p); el.querySelectorAll('[data-esc]').forEach((inp,i)=>{ inp.value = dr.p[i]; }); actualizar(); };
+  document.getElementById('j-guardar').onclick = ()=>{
+    const f = ficha(); if (validarFichaJ(f).length) return;
+    const todas = leerLS(LS_JUICIOS); let n = 1; while (todas[`${hoy}:${P.id}:${n}`]) n++;
+    const id = `${hoy}:${P.id}:${n}`;
+    todas[id] = {id, fecha: hoy, pregunta: P.id, hoy: B.hoy, p: f.p, base: B.p.slice(), control: f.control, premortem: f.premortem.trim(), anulada: false};
+    guardarLS(LS_JUICIOS, todas); pedirPersistencia(false);
+    delete borradorJ[P.id];
+    avisoDeshacer('Juicio guardado. Vence el ' + vence + '.');
+    mostrarJuicio(P.id);
+    setTimeout(()=>{ const m = document.getElementById('mis-juicios'); if (m) m.scrollIntoView(); }, 0);
+  };
+  el.querySelectorAll('[data-anular]').forEach(b=>b.onclick = ()=>{
+    if (!confirm('¿Anular este juicio? Queda en la lista como anulado y no cuenta para el puntaje.')) return;
+    const t = leerLS(LS_JUICIOS); if (t[b.dataset.anular]) { t[b.dataset.anular].anulada = true; guardarLS(LS_JUICIOS, t); }
+    mostrarJuicio(P.id);
+  });
+  el.querySelectorAll('[data-publicar]').forEach(b=>b.onclick = async ()=>{
+    const j = leerLS(LS_JUICIOS)[b.dataset.publicar]; if (!j) return;
+    const texto = JSON.stringify(fichaPublicable(j), null, 1);
+    try { await navigator.clipboard.writeText(texto); avisoDeshacer(`Copiado. Guárdelo como data/juicios/fichas/${j.id.replace(/:/g,'_')}.json`); }
+    catch(_) { prompt('Copie este texto:', texto); }
+  });
+  actualizar();
+}
+
 // Secciones que llegan en las próximas sesiones: dicen qué traerán y cuándo
 const PROXIMAS = {};
 // ---------- Lo que arrastramos (sesión 22): hilos que cruzan la historia ----------
@@ -1857,7 +2092,7 @@ async function mostrarNovedades(){
 
 function exportarAvance(){
   const datos = {app:'economista-boliviano', v:1, exportado:hoyISO(), novedades:(estadoNov()||{vistos:{}}).vistos, episodios:vistos(),
-                 repaso:estadoRep(), modos:leerLS(LS_MODOS), silenciados:leerLS(LS_SIL), video:leerLS(LS_VIDEO), progreso:leerLS(LS_PROG)};
+                 repaso:estadoRep(), modos:leerLS(LS_MODOS), silenciados:leerLS(LS_SIL), video:leerLS(LS_VIDEO), progreso:leerLS(LS_PROG), juicios:leerLS(LS_JUICIOS)};
   const uso = leerLS(LS_USO); uso.exportado = hoyISO(); guardarLS(LS_USO, uso);
   const av = document.getElementById('aviso-exportar'); if (av) av.hidden = true;
   const url = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 1)], {type:'application/json'}));
@@ -1886,7 +2121,8 @@ async function importarAvance(archivo){
     const si = leerLS(LS_SIL); mezclarSilenciados(si, d.silenciados); guardarLS(LS_SIL, si);
     const vi = leerLS(LS_VIDEO), nv = mezclarVideo(vi, d.video); guardarLS(LS_VIDEO, vi);
     const pg = leerLS(LS_PROG); mezclarProgreso(pg, d.progreso); guardarLS(LS_PROG, pg);
-    avisoDeshacer(`Avance importado: ${Object.keys(n).length} novedades, ${Object.keys(e).length} episodios vistos, ${r} preguntas de repaso y ${nv} guardados para video.`);
+    const ju = leerLS(LS_JUICIOS), nj = mezclarJuicios(ju, d.juicios); guardarLS(LS_JUICIOS, ju);
+    avisoDeshacer(`Avance importado: ${Object.keys(n).length} novedades, ${Object.keys(e).length} episodios vistos, ${r} preguntas de repaso, ${nv} guardados para video y ${nj} juicios.`);
     catalogo().then(C=>{ contador(C); sincronizarRepaso(C); }).catch(()=>{});
     contadorVideo();
     mostrarNovedades();
@@ -2052,8 +2288,8 @@ function mostrarVideo(){
 novedadesJSON().then(N=>{ estadoInicial(N); contadorHoy(N); }).catch(()=>{});
 
 // Enrutador: #/hoy, #/episodios, #/episodio/1985, #/repaso, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
-const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo','video','ajustes'];
-const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo', video:'Para video', ajustes:'Ajustes'};
+const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo','juicio','video','ajustes'];
+const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo', juicio:'Ficha de juicio', video:'Para video', ajustes:'Ajustes'};
 function ruta(){ const [v,id] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id}; }
 let primeraVez = true;
 function navegar(){
@@ -2069,6 +2305,7 @@ function navegar(){
   if (r.v==='hilos') mostrarHilos(r.id);
   if (r.v==='linea') mostrarLinea(r.id);
   if (r.v==='mundo') mostrarMundo();
+  if (r.v==='juicio') mostrarJuicio(r.id);
   if (r.v==='video') mostrarVideo();
   if (r.v==='ajustes') mostrarAjustes();
   if (PROXIMAS[r.v]) mostrarProxima(r.v);

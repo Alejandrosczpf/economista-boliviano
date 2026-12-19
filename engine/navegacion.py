@@ -18,6 +18,7 @@ ICONOS = {
     "video": '<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/><path d="M8 9.5v5l4-2.5z"/>',
     "ajustes": '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
     "mundo": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    "juicio": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     "metodologia": '<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 8h6M9 12h6"/>',
     "fuentes": '<path d="M4 5h5v15H4zM10 5h4v15h-4z"/><path d="M15.5 6.2l3.8-1 3.2 13.6-3.8 1z"/>',
     "archivo": '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
@@ -34,6 +35,7 @@ PRINCIPALES = [
     ("hilos", "Lo que arrastramos", "#/hilos", None),
     ("video", "Para video", "#/video", None),
     ("mundo", "Bolivia y el mundo", "#/mundo", None),
+    ("juicio", "Ficha de juicio", "#/juicio", None),
 ]
 SECUNDARIAS = [
     ("metodologia", "Cómo se calcula", "metodologia.html"),

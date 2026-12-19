@@ -125,6 +125,11 @@ def _mundo_html() -> str:
     return mundo.html_metodologia() if mundo.leer() else ""
 
 
+def _juicio_html() -> str:
+    from engine import juicio
+    return juicio.html_metodologia()
+
+
 def _modelos_html(modelos: dict | None) -> str:
     if not modelos:
         return ""
@@ -213,6 +218,7 @@ oficiales (BCB, INE, FMI, Banco Mundial) o, para el riesgo país y las proyeccio
 La licencia de cada serie y el origen de cada cifra están en la <a href="fuentes.html">Biblioteca de fuentes</a>.</p>
 {_largo_plazo_html(largo)}
 {_mundo_html()}
+{_juicio_html()}
 
 <h2>Controles de calidad</h2>
 <ul>

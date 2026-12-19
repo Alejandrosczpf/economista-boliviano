@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, largo_plazo, memoria, mundo, novedades, paginas
+from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, juicio, largo_plazo, memoria, mundo, novedades, paginas
 from engine import pulso as P
 from pipeline import avisos, store, validate
 
@@ -93,6 +93,8 @@ def main(argv=None) -> dict:
         fh.write(historia.informe(anual))
     pul["historia_anual"] = [{k: r[k] for k in ("anio", "indice", "estado", "votan", "de", "episodio", "valores", "senales", "fuentes")}
                            for r in anual]  # valores y señales: para la ficha de cada episodio (sesión 17)
+    # Ficha de juicio (sesión 31): tasa base de hoy, registro mensual de la tasa base y aciertos (site/juicio.json)
+    juicio.guardar(anual, a.hoy, filas=filas)
     # Candidatos a nuevos indicadores (sesión 15): evaluación con la historia y contexto que no vota
     with open(os.path.join(store.RAIZ, "reports", "candidatos.md"), "w", encoding="utf-8") as fh:
         fh.write(candidatos.informe(series))
