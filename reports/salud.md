@@ -4,7 +4,7 @@
 - Datos nuevos o corregidos: 0
 - En cuarentena esta corrida: 0
 - Fuentes con error: 0
-- Series con dato viejo o sin datos: 1 de 37
+- Series con dato viejo o sin datos: 1 de 39
 - Indicadores que no votaron por falta de dato fresco: ninguno
 - Avisos vigentes: 0
 
@@ -49,3 +49,5 @@
 | Saldo primario del gobierno general (FMI WEO) | 2025-12-31 | 353 | 800 | fresco |
 | PIB a precios corrientes (FMI WEO) | 2025-12-31 | 353 | 800 | fresco |
 | Deflactor del PIB (FMI WEO) | 2025-12-31 | 353 | 800 | fresco |
+| Empleo vulnerable: cuenta propia y familiares sin pago (OIT, Banco Mundial) | 2025-12-31 | 353 | 800 | fresco |
+| Desigualdad del ingreso: índice de Gini (Banco Mundial) | 2024-12-31 | 718 | 1100 | fresco |

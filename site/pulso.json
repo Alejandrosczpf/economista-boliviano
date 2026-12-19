@@ -5952,6 +5952,22 @@
     "edad_dias": 353,
     "limite_dias": 800,
     "estado": "fresco"
+   },
+   {
+    "serie": "wb_empleo_vulnerable",
+    "nombre": "Empleo vulnerable: cuenta propia y familiares sin pago (OIT, Banco Mundial)",
+    "ultimo": "2025-12-31",
+    "edad_dias": 353,
+    "limite_dias": 800,
+    "estado": "fresco"
+   },
+   {
+    "serie": "wb_gini",
+    "nombre": "Desigualdad del ingreso: índice de Gini (Banco Mundial)",
+    "ultimo": "2024-12-31",
+    "edad_dias": 718,
+    "limite_dias": 1100,
+    "estado": "fresco"
    }
   ]
  },
