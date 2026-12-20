@@ -582,9 +582,10 @@
    "fuente": "FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M",
    "min": 0,
    "max": 200,
-   "max_salto_pts": 15,
+   "max_salto_pts": 30,
    "frescura_dias": 240,
-   "rezago_dias": 120
+   "rezago_dias": 120,
+   "nota_salto": "Hasta ~2003 el crédito en bolivianos era una parte mínima del total (casi todo se prestaba en dólares) y su tasa saltaba entre 24 % y 60 % de un mes a otro: 11 meses reales superaban 15 puntos. 30 puntos los deja pasar y sigue atajando un error de escala (p. ej. 0,12 en vez de 12). Decisión del 20-dic-2026."
   },
   {
    "id": "fmi_tasa_pasiva",
@@ -606,10 +607,11 @@
    "fuente": "FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q",
    "min": -40,
    "max": 40,
-   "max_salto_pts": 20,
+   "max_salto_pts": 50,
    "frescura_dias": 620,
    "rezago_dias": 200,
-   "nota_frescura": "El INE publica el PIB trimestral con más de un año de rezago y el FMI lo recoge después: el 20-dic-2026 el último trimestre disponible era el segundo de 2025. 620 días evita marcarlo vencido por diseño."
+   "nota_frescura": "El INE publica el PIB trimestral con más de un año de rezago y el FMI lo recoge después: el 20-dic-2026 el último trimestre disponible era el segundo de 2025. 620 días evita marcarlo vencido por diseño.",
+   "nota_salto": "La pandemia hizo caer el PIB del segundo trimestre de 2020 un 29,8 % a 12 meses y el mismo trimestre de 2021 subió 38,5 % por la base baja: saltos de 30 y 43 puntos, reales. Decisión del 20-dic-2026."
   }
  ]
 }
