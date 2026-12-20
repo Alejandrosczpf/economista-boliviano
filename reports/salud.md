@@ -1,10 +1,10 @@
 # Informe de salud del sistema — 2026-12-20
 
 - Índice de riesgo: **43.5** (vigilancia), régimen flotante
-- Datos nuevos o corregidos: 0
+- Datos nuevos o corregidos: 1
 - En cuarentena esta corrida: 0
 - Fuentes con error: 0
-- Series con dato viejo o sin datos: 1 de 49
+- Series con dato viejo o sin datos: 0 de 49
 - Indicadores que no votaron por falta de dato fresco: ninguno
 - Avisos vigentes: 0
 
@@ -24,7 +24,7 @@
 | Proyección PIB del año (BCB) | 2026-10-08 | 73 | 120 | fresco |
 | Proyección PIB del año (Banco Mundial) | 2026-10-07 | 74 | 200 | fresco |
 | Déficit fiscal | 2025-12-31 | 354 | 400 | fresco |
-| Variación acumulada de la base monetaria en el año | 2026-10-31 | 50 | 45 | viejo |
+| Variación acumulada de la base monetaria en el año | 2026-11-30 | 20 | 45 | fresco |
 | Inflación anual (Banco Mundial) | 2025-12-31 | 354 | 800 | fresco |
 | Crecimiento PIB real (Banco Mundial) | 2025-12-31 | 354 | 800 | fresco |
 | Reservas totales con oro (Banco Mundial; en 2025 no incluye el oro) | 2025-12-31 | 354 | 800 | fresco |

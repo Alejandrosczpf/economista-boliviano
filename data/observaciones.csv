@@ -1,5 +1,6 @@
 serie,fecha,valor,fuente,url,nota,capturado
 base_monetaria_var_acum,2026-10-31,-5792.0,BCB Programa Monetario oct-2026,https://www.bcb.gob.bo/webdocs/programamonetario/Programa_Monetario_Octubre_2026.pdf,enero-octubre,2026-11-25T12:59Z
+base_monetaria_var_acum,2026-11-30,-6152.0,BCB Programa Monetario nov-2026,https://www.bcb.gob.bo/webdocs/programamonetario/Programa_Monetario_Noviembre_2026.pdf,enero-noviembre; texto del informe (saldo de Bs126.112 millones al 30-nov),2026-12-20T17:17Z
 deficit_fiscal,2025-12-31,11.0,MEFP/FMI,,cifra registrada en el documento base,2026-11-25T12:59Z
 embi,2017-03-09,38.0,JP Morgan (EMBI) vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/riesgo-pais-mejora-en-bolivia-pero-sigue-entre-los-mas-altos-de-latinoamerica-asi-esta-el-podio-regional/,mínimo histórico de la serie; nota del 19-ago-2026,2026-12-20T16:37Z
 embi,2019-04-29,249.0,JP Morgan (EMBI) vía La Nación (Argentina),https://www.lanacion.com.ar/economia/el-riesgo-pais-era-macri-que-esta-nid2199891/,comparación regional del día de la nota; fecha inferida de la publicación,2026-12-20T16:37Z

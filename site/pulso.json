@@ -5814,7 +5814,7 @@
  },
  "salud": {
   "fecha": "2026-12-20",
-  "datos_nuevos": 0,
+  "datos_nuevos": 1,
   "en_cuarentena": [],
   "fuentes_con_error": {},
   "frescura": [
@@ -5917,10 +5917,10 @@
    {
     "serie": "base_monetaria_var_acum",
     "nombre": "Variación acumulada de la base monetaria en el año",
-    "ultimo": "2026-10-31",
-    "edad_dias": 50,
+    "ultimo": "2026-11-30",
+    "edad_dias": 20,
     "limite_dias": 45,
-    "estado": "viejo"
+    "estado": "fresco"
    },
    {
     "serie": "wb_inflacion",
