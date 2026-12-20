@@ -1,44 +1,12 @@
 # Informe de salud del sistema — 2026-12-20
 
 - Índice de riesgo: **43.5** (vigilancia), régimen flotante
-- Datos nuevos o corregidos: 1653
-- En cuarentena esta corrida: 12
+- Datos nuevos o corregidos: 12
+- En cuarentena esta corrida: 0
 - Fuentes con error: 0
 - Series con dato viejo o sin datos: 1 de 49
 - Indicadores que no votaron por falta de dato fresco: ninguno
-- Avisos vigentes: 12
-
-## Avisos
-
-- **Dato en cuarentena: fmi_pib_trim_crec del 30-jun-2020**
-- **Dato en cuarentena: fmi_pib_trim_crec del 30-jun-2021**
-- **Dato en cuarentena: fmi_tasa_activa del 30-nov-1993**
-- **Dato en cuarentena: fmi_tasa_activa del 30-jun-1994**
-- **Dato en cuarentena: fmi_tasa_activa del 31-ago-1997**
-- **Dato en cuarentena: fmi_tasa_activa del 30-abr-1998**
-- **Dato en cuarentena: fmi_tasa_activa del 31-ago-1998**
-- **Dato en cuarentena: fmi_tasa_activa del 30-abr-1999**
-- **Dato en cuarentena: fmi_tasa_activa del 31-jul-1999**
-- **Dato en cuarentena: fmi_tasa_activa del 30-nov-1999**
-- **Dato en cuarentena: fmi_tasa_activa del 31-ene-2000**
-- **Dato en cuarentena: fmi_tasa_activa del 30-jun-2003**
-
-## Cuarentena
-
-| Serie | Fecha | Valor | Motivo |
-|---|---|---|---|
-| fmi_pib_trim_crec | 2020-06-30 | -29.78 | salto de 30.15 puntos en 91 días frente a 0.37 (2020-03-31); máximo creíble 20.00 |
-| fmi_pib_trim_crec | 2021-06-30 | 38.54 | salto de 43.24 puntos en 91 días frente a -4.7 (2021-03-31); máximo creíble 20.00 |
-| fmi_tasa_activa | 1993-11-30 | 60.56 | salto de 16.08 puntos en 30 días frente a 44.48 (1993-10-31); máximo creíble 15.00 |
-| fmi_tasa_activa | 1994-06-30 | 42.58 | salto de 18.54 puntos en 30 días frente a 61.12 (1994-05-31); máximo creíble 15.00 |
-| fmi_tasa_activa | 1997-08-31 | 40.0 | salto de 16.20 puntos en 31 días frente a 56.2 (1997-07-31); máximo creíble 15.25 |
-| fmi_tasa_activa | 1998-04-30 | 24.66 | salto de 17.81 puntos en 30 días frente a 42.47 (1998-03-31); máximo creíble 15.00 |
-| fmi_tasa_activa | 1998-08-31 | 50.48 | salto de 17.10 puntos en 31 días frente a 33.38 (1998-07-31); máximo creíble 15.25 |
-| fmi_tasa_activa | 1999-04-30 | 26.19 | salto de 18.23 puntos en 30 días frente a 44.42 (1999-03-31); máximo creíble 15.00 |
-| fmi_tasa_activa | 1999-07-31 | 47.6 | salto de 16.73 puntos en 31 días frente a 30.87 (1999-06-30); máximo creíble 15.25 |
-| fmi_tasa_activa | 1999-11-30 | 52.4 | salto de 27.94 puntos en 30 días frente a 24.46 (1999-10-31); máximo creíble 15.00 |
-| fmi_tasa_activa | 2000-01-31 | 44.57 | salto de 19.62 puntos en 31 días frente a 24.95 (1999-12-31); máximo creíble 15.25 |
-| fmi_tasa_activa | 2003-06-30 | 14.69 | salto de 16.79 puntos en 30 días frente a 31.4787 (2003-05-31); máximo creíble 15.00 |
+- Avisos vigentes: 0
 
 ## Frescura de cada serie
 

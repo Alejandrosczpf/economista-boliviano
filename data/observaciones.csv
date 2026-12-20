@@ -45,9 +45,11 @@ fmi_pib_trim_crec,2019-06-30,1.37,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf
 fmi_pib_trim_crec,2019-09-30,4.67,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
 fmi_pib_trim_crec,2019-12-31,-1.69,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
 fmi_pib_trim_crec,2020-03-31,0.37,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
+fmi_pib_trim_crec,2020-06-30,-29.78,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:41Z
 fmi_pib_trim_crec,2020-09-30,-17.56,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
 fmi_pib_trim_crec,2020-12-31,-2.73,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
 fmi_pib_trim_crec,2021-03-31,-4.7,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
+fmi_pib_trim_crec,2021-06-30,38.54,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:41Z
 fmi_pib_trim_crec,2021-09-30,12.98,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
 fmi_pib_trim_crec,2021-12-31,0.85,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
 fmi_pib_trim_crec,2022-03-31,6.29,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,https://data.imf.org/,variación a 12 meses del PIB real trimestral (dato del INE),2026-12-20T16:37Z
@@ -146,12 +148,14 @@ fmi_tasa_activa,1993-07-31,53.94,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data
 fmi_tasa_activa,1993-08-31,60.02,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1993-09-30,56.95,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1993-10-31,44.48,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1993-11-30,60.56,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1993-12-31,59.62,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1994-01-31,60.35,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1994-02-28,63.63,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1994-03-31,57.29,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1994-04-30,56.97,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1994-05-31,61.12,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1994-06-30,42.58,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1994-07-31,55.89,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1994-08-31,53.36,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1994-09-30,53.43,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
@@ -189,6 +193,7 @@ fmi_tasa_activa,1997-04-30,57.34,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data
 fmi_tasa_activa,1997-05-31,59.7,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1997-06-30,56.4,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1997-07-31,56.2,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1997-08-31,40.0,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1997-09-30,49.06,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1997-10-31,37.39,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1997-11-30,33.73,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
@@ -196,9 +201,11 @@ fmi_tasa_activa,1997-12-31,35.9,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.
 fmi_tasa_activa,1998-01-31,49.59,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1998-02-28,43.64,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1998-03-31,42.47,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1998-04-30,24.66,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1998-05-31,41.44,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1998-06-30,47.56,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1998-07-31,33.38,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1998-08-31,50.48,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1998-09-30,41.32,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1998-10-31,35.09,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1998-11-30,33.37,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
@@ -206,12 +213,16 @@ fmi_tasa_activa,1998-12-31,29.94,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data
 fmi_tasa_activa,1999-01-31,31.76,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1999-02-28,40.23,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1999-03-31,44.42,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1999-04-30,26.19,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1999-05-31,40.56,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1999-06-30,30.87,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1999-07-31,47.6,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1999-08-31,33.55,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1999-09-30,27.44,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,1999-10-31,24.46,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,1999-11-30,52.4,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,1999-12-31,24.95,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,2000-01-31,44.57,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,2000-02-29,29.25,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2000-03-31,35.85,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2000-04-30,38.16,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
@@ -252,6 +263,7 @@ fmi_tasa_activa,2003-02-28,17.7290778360124,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,h
 fmi_tasa_activa,2003-03-31,21.18,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2003-04-30,27.6738,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2003-05-31,31.4787,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,2003-06-30,14.69,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:41Z
 fmi_tasa_activa,2003-07-31,15.71,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2003-08-31,13.68,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2003-09-30,12.47,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
