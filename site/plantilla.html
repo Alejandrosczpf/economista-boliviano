@@ -1458,12 +1458,28 @@ function ventanaSuceso(puntos, anio, antes, despues){
 }
 const serieSuceso = (M, sid) => ((M||{}).precios||{})[sid] || ((M||{}).historicas||{})[sid] || null;
 const puntosDe = obj => Object.keys(obj||{}).map(a=>[+a, obj[a]]).filter(p=>Number.isFinite(p[0]) && p[1]!=null).sort((a,b)=>a[0]-b[0]);
+function etiquetaCabe(texto, px, medir){
+  // nombre de una fila de gráfico en un margen de px: si no cabe (en celular, "Emiratos Árabes Unidos"), se corta con "…";
+  // el nombre completo sigue en la ventanita y en la tabla. medir(t) = ancho en px (en el navegador, con la fuente real)
+  const m = medir || (t => t.length * 6.5);
+  let t = String(texto ?? '');
+  if (m(t) <= px) return t;
+  while (t.length > 3 && m(t + '…') > px) t = t.slice(0, -1);
+  return t.trimEnd() + '…';
+}
 // </mundo-logica>
 let MUN = null, precioMundo = 'precio_petroleo', socioMundo = null;
 const mundoJSON = () => MUN ||= fetch('mundo.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
   .catch(e=>{ MUN = null; throw e; });
 const r2 = v => v==null ? '—' : nf(v, 2);
 
+let LIENZO_MEDIR = null;
+function medir13(t){
+  // ancho real del texto a 13 px con la fuente de la página (para recortar nombres solo cuando de verdad no caben)
+  const c = (LIENZO_MEDIR ||= document.createElement('canvas').getContext('2d'));
+  c.font = '13px ' + getComputedStyle(document.body).fontFamily;
+  return c.measureText(t).width;
+}
 function graficoPeso(el, socios, umbral){
   // barras horizontales: participación promedio en el comercio de Bolivia; línea punteada en el umbral
   const W = anchoUtil(el), fila = 26, ml = Math.min(150, W*0.32), mr = 56, mt = 22, H = mt + socios.length*fila + 8;
@@ -1471,7 +1487,7 @@ function graficoPeso(el, socios, umbral){
   const filas = socios.map((s,i)=>{
     const y = mt + i*fila, w = Math.max(2, X(s.peso||0)-ml), col = s.pesa ? 'var(--series-1)' : 'var(--none)';
     return `<g class="fila-g" tabindex="0" data-i="${i}"><title>${esc(s.nombre)}: ${nf(s.peso,1)} % del comercio</title>
-      <text x="${ml-8}" y="${y+fila/2+4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(s.nombre)}</text>
+      <text x="${ml-8}" y="${y+fila/2+4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(etiquetaCabe(s.nombre, ml-12, medir13))}</text>
       <rect x="${ml}" y="${y+6}" width="${w.toFixed(1)}" height="${fila-12}" rx="3" fill="${col}"/>
       <text x="${(ml+w+6).toFixed(1)}" y="${y+fila/2+4}" style="font-size:12px;fill:var(--text-secondary)">${nf(s.peso,1)} %</text>
       <rect class="hit-fila" x="0" y="${y}" width="${W}" height="${fila}" fill="transparent"/></g>`;
@@ -1498,7 +1514,7 @@ function graficoIC(el, filas, etiqueta){
     const ic = f.lo==null ? '' : `<line x1="${X(f.lo).toFixed(1)}" x2="${X(f.hi).toFixed(1)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`;
     const pt = f.r==null ? '' : `<circle cx="${X(f.r).toFixed(1)}" cy="${y}" r="5" fill="${f.mueve ? col : 'var(--surface-1)'}" stroke="${f.mueve ? 'var(--surface-1)' : 'var(--text-muted)'}" stroke-width="${f.mueve ? 2 : 1.6}"/>`;
     return `<g class="fila-g" tabindex="0" data-i="${i}"><title>${esc(f.nombre)}: r ${r2(f.r)}, intervalo ${r2(f.lo)} a ${r2(f.hi)}${f.mueve ? ', se mueve con Bolivia' : ''}</title>
-      <text x="${ml-8}" y="${y+4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(f.nombre.replace(/ \(.*\)$/,''))}</text>
+      <text x="${ml-8}" y="${y+4}" text-anchor="end" style="font-size:13px;fill:var(--text-primary)">${esc(etiquetaCabe(f.nombre.replace(/ \(.*\)$/,''), ml-12, medir13))}</text>
       ${ic}${pt}<rect class="hit-fila" x="0" y="${y-fila/2}" width="${W}" height="${fila}" fill="transparent"/></g>`;
   }).join('');
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(etiqueta)}">

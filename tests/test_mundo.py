@@ -152,11 +152,14 @@ r.filas = filasIC([{id:'a', nombre:'A', relacion:{r:0.1, ic:[-0.2,0.4]}}, {id:'b
 r.ventana = [ventanaSuceso([[1960,1],[2025,2]], 1973), ventanaSuceso([[1960,1],[2025,2]], 2022), ventanaSuceso([[1960,1],[1970,2]], 1990), ventanaSuceso([], 2000)];
 r.serie = serieSuceso({precios:{p:1}, historicas:{h:2}}, 'h');
 r.puntos = puntosDe({'2001': 2, '1999': 1, 'x': 5, '2000': null});
+r.etiq = [etiquetaCabe('Emiratos Árabes Unidos', 98), etiquetaCabe('Emiratos Árabes Unidos', 160), etiquetaCabe('Perú', 30), etiquetaCabe(null, 50), etiquetaCabe('Estados Unidos', 80, t => t.length * 5)];
 console.log(JSON.stringify(r));"""))
     assert r["razon"] == ["pesa en el comercio y se mueve con Bolivia", "pesa en el comercio", "se mueve con Bolivia", "no entra"]
     assert r["filas"] == [["c", True, 0.2], ["a", False, -0.2], ["b", False, None]]
     assert r["ventana"] == [[1963, 1983], [2012, 2025], None, None]
     assert r["serie"] == 2 and r["puntos"] == [[1999, 1], [2001, 2]]
+    # en celular el nombre largo se corta con "…" en vez de salirse del gráfico por la izquierda
+    assert r["etiq"] == ["Emiratos Árabe…", "Emiratos Árabes Unidos", "Perú", "", "Estados Unidos"]
 
 
 def test_la_vista_ya_no_es_proxima():
