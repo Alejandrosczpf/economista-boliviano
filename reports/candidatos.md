@@ -5,19 +5,19 @@ Reglas fijadas **antes** de ver los resultados (sesión 15). Detalle en `engine/
 - **Crisis y año previo:** 1981, 1982, 1983, 1984, 1985, 2001, 2002, 2003, 2022, 2023, 2024, 2025
 - **Neutros (no cuentan):** 1980, 1986, 2015, 2016, 2019, 2020, 2021
 - **Calma:** el resto de 1980-2025.
-- **Índice actual (sin candidatos):** separación crisis − calma = 46.7 puntos; 10 de 12 años de crisis fuera de 'calma'; falsas alarmas: ninguna.
+- **Índice actual (sin candidatos):** separación crisis − calma = 48.8 puntos; 10 de 12 años de crisis fuera de 'calma'; falsas alarmas: ninguna.
 
 | Candidato | Umbrales (amarillo / rojo) | Ruido/señal | Separación con él | Falsas alarmas | Pruebas | ¿Entra? |
 |---|---|---|---|---|---|---|
-| Cuenta corriente (% del PIB) | ≤ -3 / ≤ -5 | 1.33 (rojo en 2/12 de crisis y 6/27 de calma) | 39.1 | ninguna | fallan: 1981-1985 en alerta; 2022 con aviso (más de 50); 2019 más de 30 puntos sobre 2014 | **no** |
-| Dinero (M2) sobre reservas (veces) | ≥ 5 / ≥ 10 | 0.0 (rojo en 3/12 de crisis y 0/27 de calma) | 44.6 | ninguna | fallan: 1981-1985 en alerta | **no** |
-| Exportaciones: cambio anual (%) | ≤ 0 / ≤ -10 | 0.41 (rojo en 2/11 de crisis y 2/27 de calma) | 43.1 | ninguna | fallan: 1981-1985 en alerta; 2022 con aviso (más de 50) | **no** |
-| Crédito privado: cambio en un año (puntos del PIB) | ≥ 3 / ≥ 5 | 1.78 (rojo en 1/12 de crisis y 4/27 de calma) | 38.5 | ninguna | fallan: 1981-1985 en alerta; 2022 con aviso (más de 50); 2019 más de 30 puntos sobre 2014 | **no** |
+| Cuenta corriente (% del PIB) | ≤ -3 / ≤ -5 | 1.33 (rojo en 2/12 de crisis y 6/27 de calma) | 41.4 | ninguna | fallan: 2022 con aviso (más de 50); 2019 más de 30 puntos sobre 2014 | **no** |
+| Dinero (M2) sobre reservas (veces) | ≥ 5 / ≥ 10 | 0.0 (rojo en 3/12 de crisis y 0/27 de calma) | 47.1 | ninguna | pasan | **no** |
+| Exportaciones: cambio anual (%) | ≤ 0 / ≤ -10 | 0.41 (rojo en 2/11 de crisis y 2/27 de calma) | 45.2 | ninguna | fallan: 2022 con aviso (más de 50) | **no** |
+| Crédito privado: cambio en un año (puntos del PIB) | ≥ 3 / ≥ 5 | 1.78 (rojo en 1/12 de crisis y 4/27 de calma) | 40.6 | ninguna | fallan: 2022 con aviso (más de 50); 2019 más de 30 puntos sobre 2014 | **no** |
 
 Condiciones de cada candidato:
 
 - **Cuenta corriente:** 1. ruido/señal < 1 ❌; 2. separa mejor crisis de calma ❌; 3. sin falsas alarmas nuevas ✅; 4. pruebas históricas pasan ❌
-- **Dinero (M2) sobre reservas:** 1. ruido/señal < 1 ✅; 2. separa mejor crisis de calma ❌; 3. sin falsas alarmas nuevas ✅; 4. pruebas históricas pasan ❌
+- **Dinero (M2) sobre reservas:** 1. ruido/señal < 1 ✅; 2. separa mejor crisis de calma ❌; 3. sin falsas alarmas nuevas ✅; 4. pruebas históricas pasan ✅
 - **Exportaciones: cambio anual:** 1. ruido/señal < 1 ✅; 2. separa mejor crisis de calma ❌; 3. sin falsas alarmas nuevas ✅; 4. pruebas históricas pasan ❌
 - **Crédito privado: cambio en un año:** 1. ruido/señal < 1 ❌; 2. separa mejor crisis de calma ❌; 3. sin falsas alarmas nuevas ✅; 4. pruebas históricas pasan ❌
 

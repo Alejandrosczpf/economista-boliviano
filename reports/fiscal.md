@@ -53,9 +53,9 @@ Años sin medir el crédito al gobierno: 2005, la encuesta monetaria amplía su 
 |---|---|---|---|---|---|---|
 | 1980 | — | — | verde | verde | — | — (faltan datos) |
 | 1981 | — | — | verde | rojo | amarillo | — (faltan datos) |
-| 1982 | — | — | verde | verde | rojo | — (faltan datos) |
-| 1983 | — | — | verde | amarillo | rojo | — (faltan datos) |
-| 1984 | — | — | verde | verde | rojo | — (faltan datos) |
+| 1982 | rojo | — | verde | verde | rojo | no |
+| 1983 | rojo | — | verde | amarillo | rojo | no |
+| 1984 | rojo | — | verde | verde | rojo | no |
 | 1985 | rojo | rojo | verde | amarillo | verde | no |
 | 1986 | — | verde | verde | verde | verde | sí |
 | 1987 | — | verde | verde | verde | verde | sí |
@@ -98,4 +98,4 @@ Años sin medir el crédito al gobierno: 2005, la encuesta monetaria amplía su 
 | 2024 | rojo | verde | rojo | verde | rojo | no |
 | 2025 | rojo | amarillo | rojo | verde | rojo | no |
 
-**Zona de seguridad** (todas las señales con dato en verde, al menos 4 de 5; se puede evaluar desde 1985): 18 años (1986, 1987, 1989, 1992, 1994, 1995, 1996, 1997, 1999, 2003, 2004, 2006, 2007, 2008, 2010, 2011, 2012, 2013). Seguidos de un inicio de crisis en los dos años siguientes: ninguno. Seguidos de una devaluación de más de 10 %: 1986, 1987, 1989 (devaluaciones: 1980, 1982, 1983, 1984, 1985, 1986, 1988, 1989, 1990, 1991; las de 1986-1991 fueron minidevaluaciones graduales en el bolsín). Años en la zona que ya estaban en crisis: 2003; con inflación de más de 50 %: 1986 (276 %) (la lista mira el tipo de cambio fijo; no ve la inflación ni la deuda).
+**Zona de seguridad** (todas las señales con dato en verde, al menos 4 de 5; se puede evaluar desde 1982): 18 años (1986, 1987, 1989, 1992, 1994, 1995, 1996, 1997, 1999, 2003, 2004, 2006, 2007, 2008, 2010, 2011, 2012, 2013). Seguidos de un inicio de crisis en los dos años siguientes: ninguno. Seguidos de una devaluación de más de 10 %: 1986, 1987, 1989 (devaluaciones: 1980, 1982, 1983, 1984, 1985, 1986, 1988, 1989, 1990, 1991; las de 1986-1991 fueron minidevaluaciones graduales en el bolsín). Años en la zona que ya estaban en crisis: 2003; con inflación de más de 50 %: 1986 (276 %) (la lista mira el tipo de cambio fijo; no ve la inflación ni la deuda).

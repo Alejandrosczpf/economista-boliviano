@@ -45,7 +45,7 @@ Crisis cambiarias de 1970 a 2017 (a un año o menos): recuperamos 70 de sus 82 f
 - Inflación de 20 % o más: 1973-1974, 1980-1986 y 1991.
 - Presión cambiaria extrema (reservas que caen con el tipo fijo): 1982, 1984, 1985 y 2023.
 - Laeven y Valencia (citadas): bancarias 1986 y 1994; impago de deuda 1980; reestructuración 1992.
-- 2026, PROVISIONAL: el tipo oficial pasó de 6,91 (2025-12-31 (FMI)) a 11,74 (2026-12-19), 69,9 % en el año: cumple la regla de crisis cambiaria si el año cierra así.
+- 2026, PROVISIONAL: el tipo oficial pasó de 6,91 (2025-12-31 (FMI)) a 11,74 (2026-12-20), 69,9 % en el año: cumple la regla de crisis cambiaria si el año cierra así.
 
 ## Panel: inflación de 20 % o más y presión cambiaria extrema
 

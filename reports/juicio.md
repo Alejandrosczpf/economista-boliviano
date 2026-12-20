@@ -1,6 +1,6 @@
 # Ficha de juicio y registro de aciertos
 
-Generado con los datos del 2026-12-19. Reglas en `engine/juicio.py` (fijadas el 19-dic-2026).
+Generado con los datos del 2026-12-20. Reglas en `engine/juicio.py` (fijadas el 19-dic-2026).
 
 ## Tasa base de hoy (la vista de afuera)
 
@@ -17,7 +17,7 @@ Brier medio (0 perfecto, 2 peor; menor es mejor).
 
 | Pregunta | Años | Tasa base condicionada | Sin condicionar | Un tercio a cada uno | Acertó el más probable |
 |---|---|---|---|---|---|
-| Estado del índice | 18 | 0,641 | 0,641 | 0,667 | 10 de 18 |
+| Estado del índice | 21 | 0,547 | 0,621 | 0,667 | 13 de 21 |
 | Inflación a 12 meses | 36 | 0,664 | 0,762 | 0,667 | 17 de 36 |
 | Reservas: cambio en un año | 36 | 0,587 | 0,559 | 0,667 | 21 de 36 |
 | Déficit fiscal | 36 | 0,568 | 0,679 | 0,667 | 21 de 36 |
