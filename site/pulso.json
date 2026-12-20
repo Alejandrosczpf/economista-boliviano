@@ -5671,8 +5671,92 @@
   ],
   "embi": [
    {
+    "fecha": "2017-03-09",
+    "valor": 38.0
+   },
+   {
+    "fecha": "2019-04-29",
+    "valor": 249.0
+   },
+   {
+    "fecha": "2020-02-19",
+    "valor": 275.0
+   },
+   {
+    "fecha": "2021-12-31",
+    "valor": 412.0
+   },
+   {
+    "fecha": "2022-12-30",
+    "valor": 563.0
+   },
+   {
+    "fecha": "2023-01-03",
+    "valor": 564.0
+   },
+   {
+    "fecha": "2023-03-15",
+    "valor": 1033.0
+   },
+   {
+    "fecha": "2023-11-29",
+    "valor": 2046.0
+   },
+   {
+    "fecha": "2023-12-01",
+    "valor": 2092.0
+   },
+   {
+    "fecha": "2023-12-29",
+    "valor": 2233.0
+   },
+   {
+    "fecha": "2024-01-02",
+    "valor": 2121.0
+   },
+   {
+    "fecha": "2024-03-05",
+    "valor": 1701.0
+   },
+   {
+    "fecha": "2024-06-27",
+    "valor": 2082.0
+   },
+   {
+    "fecha": "2024-07-01",
+    "valor": 2056.0
+   },
+   {
+    "fecha": "2024-07-10",
+    "valor": 2059.0
+   },
+   {
+    "fecha": "2024-07-11",
+    "valor": 2097.0
+   },
+   {
+    "fecha": "2024-07-17",
+    "valor": 2096.0
+   },
+   {
     "fecha": "2024-09-04",
     "valor": 2328.0
+   },
+   {
+    "fecha": "2024-09-10",
+    "valor": 2318.0
+   },
+   {
+    "fecha": "2024-12-31",
+    "valor": 2087.0
+   },
+   {
+    "fecha": "2025-02-17",
+    "valor": 2024.0
+   },
+   {
+    "fecha": "2025-02-19",
+    "valor": 2021.0
    },
    {
     "fecha": "2025-11-07",
@@ -5683,8 +5767,20 @@
     "valor": 704.0
    },
    {
+    "fecha": "2026-01-23",
+    "valor": 572.0
+   },
+   {
     "fecha": "2026-02-18",
     "valor": 466.0
+   },
+   {
+    "fecha": "2026-02-27",
+    "valor": 688.0
+   },
+   {
+    "fecha": "2026-05-01",
+    "valor": 408.0
    },
    {
     "fecha": "2026-05-22",
@@ -5695,8 +5791,20 @@
     "valor": 639.0
    },
    {
+    "fecha": "2026-05-29",
+    "valor": 576.0
+   },
+   {
+    "fecha": "2026-07-21",
+    "valor": 325.0
+   },
+   {
     "fecha": "2026-08-13",
     "valor": 407.0
+   },
+   {
+    "fecha": "2026-08-17",
+    "valor": 415.0
    },
    {
     "fecha": "2026-11-02",
@@ -5706,8 +5814,81 @@
  },
  "salud": {
   "fecha": "2026-12-20",
-  "datos_nuevos": 2265,
-  "en_cuarentena": [],
+  "datos_nuevos": 1653,
+  "en_cuarentena": [
+   {
+    "serie": "fmi_pib_trim_crec",
+    "fecha": "2020-06-30",
+    "valor": -29.78,
+    "motivo": "salto de 30.15 puntos en 91 días frente a 0.37 (2020-03-31); máximo creíble 20.00"
+   },
+   {
+    "serie": "fmi_pib_trim_crec",
+    "fecha": "2021-06-30",
+    "valor": 38.54,
+    "motivo": "salto de 43.24 puntos en 91 días frente a -4.7 (2021-03-31); máximo creíble 20.00"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1993-11-30",
+    "valor": 60.56,
+    "motivo": "salto de 16.08 puntos en 30 días frente a 44.48 (1993-10-31); máximo creíble 15.00"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1994-06-30",
+    "valor": 42.58,
+    "motivo": "salto de 18.54 puntos en 30 días frente a 61.12 (1994-05-31); máximo creíble 15.00"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1997-08-31",
+    "valor": 40.0,
+    "motivo": "salto de 16.20 puntos en 31 días frente a 56.2 (1997-07-31); máximo creíble 15.25"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1998-04-30",
+    "valor": 24.66,
+    "motivo": "salto de 17.81 puntos en 30 días frente a 42.47 (1998-03-31); máximo creíble 15.00"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1998-08-31",
+    "valor": 50.48,
+    "motivo": "salto de 17.10 puntos en 31 días frente a 33.38 (1998-07-31); máximo creíble 15.25"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1999-04-30",
+    "valor": 26.19,
+    "motivo": "salto de 18.23 puntos en 30 días frente a 44.42 (1999-03-31); máximo creíble 15.00"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1999-07-31",
+    "valor": 47.6,
+    "motivo": "salto de 16.73 puntos en 31 días frente a 30.87 (1999-06-30); máximo creíble 15.25"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "1999-11-30",
+    "valor": 52.4,
+    "motivo": "salto de 27.94 puntos en 30 días frente a 24.46 (1999-10-31); máximo creíble 15.00"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "2000-01-31",
+    "valor": 44.57,
+    "motivo": "salto de 19.62 puntos en 31 días frente a 24.95 (1999-12-31); máximo creíble 15.25"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "fecha": "2003-06-30",
+    "valor": 14.69,
+    "motivo": "salto de 16.79 puntos en 30 días frente a 31.4787 (2003-05-31); máximo creíble 15.00"
+   }
+  ],
   "fuentes_con_error": {},
   "frescura": [
    {
@@ -6061,6 +6242,46 @@
     "edad_dias": 203,
     "limite_dias": 240,
     "estado": "fresco"
+   },
+   {
+    "serie": "fmi_tasa_interbancaria",
+    "nombre": "Tasa interbancaria en bolivianos, mensual (FMI, dato del BCB)",
+    "ultimo": "2026-09-30",
+    "edad_dias": 81,
+    "limite_dias": 240,
+    "estado": "fresco"
+   },
+   {
+    "serie": "fmi_tasa_letras",
+    "nombre": "Rendimiento de las letras del Tesoro, mensual (FMI, dato del BCB)",
+    "ultimo": "2026-09-30",
+    "edad_dias": 81,
+    "limite_dias": 240,
+    "estado": "fresco"
+   },
+   {
+    "serie": "fmi_tasa_activa",
+    "nombre": "Tasa de interés de préstamos en bolivianos, mensual (FMI, dato del BCB)",
+    "ultimo": "2026-09-30",
+    "edad_dias": 81,
+    "limite_dias": 240,
+    "estado": "fresco"
+   },
+   {
+    "serie": "fmi_tasa_pasiva",
+    "nombre": "Tasa de interés de depósitos en bolivianos, mensual (FMI, dato del BCB)",
+    "ultimo": "2026-09-30",
+    "edad_dias": 81,
+    "limite_dias": 240,
+    "estado": "fresco"
+   },
+   {
+    "serie": "fmi_pib_trim_crec",
+    "nombre": "Crecimiento del PIB real trimestral a 12 meses (FMI, dato del INE)",
+    "ultimo": "2025-06-30",
+    "edad_dias": 538,
+    "limite_dias": 620,
+    "estado": "fresco"
    }
   ]
  },
@@ -6275,8 +6496,8 @@
    },
    {
     "fecha": "2026-07-22",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6284,8 +6505,8 @@
    },
    {
     "fecha": "2026-07-23",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6293,7 +6514,7 @@
    },
    {
     "fecha": "2026-07-24",
-    "valor": 67.4,
+    "valor": 63.0,
     "estado": "alerta",
     "votan": 9,
     "de": 9,
@@ -6302,7 +6523,7 @@
    },
    {
     "fecha": "2026-07-25",
-    "valor": 67.4,
+    "valor": 63.0,
     "estado": "alerta",
     "votan": 9,
     "de": 9,
@@ -6311,8 +6532,8 @@
    },
    {
     "fecha": "2026-07-26",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6320,8 +6541,8 @@
    },
    {
     "fecha": "2026-07-27",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6329,8 +6550,8 @@
    },
    {
     "fecha": "2026-07-28",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6338,8 +6559,8 @@
    },
    {
     "fecha": "2026-07-29",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6347,8 +6568,8 @@
    },
    {
     "fecha": "2026-07-30",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6356,8 +6577,8 @@
    },
    {
     "fecha": "2026-07-31",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6365,8 +6586,8 @@
    },
    {
     "fecha": "2026-08-01",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6374,8 +6595,8 @@
    },
    {
     "fecha": "2026-08-02",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6383,8 +6604,8 @@
    },
    {
     "fecha": "2026-08-03",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6392,8 +6613,8 @@
    },
    {
     "fecha": "2026-08-04",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6401,8 +6622,8 @@
    },
    {
     "fecha": "2026-08-05",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6410,8 +6631,8 @@
    },
    {
     "fecha": "2026-08-06",
-    "valor": 60.9,
-    "estado": "alerta",
+    "valor": 56.5,
+    "estado": "vigilancia",
     "votan": 9,
     "de": 9,
     "origen": "reconstruido",
@@ -6419,7 +6640,7 @@
    },
    {
     "fecha": "2026-08-07",
-    "valor": 47.8,
+    "valor": 43.5,
     "estado": "vigilancia",
     "votan": 9,
     "de": 9,
@@ -6428,7 +6649,7 @@
    },
    {
     "fecha": "2026-08-08",
-    "valor": 47.8,
+    "valor": 43.5,
     "estado": "vigilancia",
     "votan": 9,
     "de": 9,
@@ -6437,7 +6658,7 @@
    },
    {
     "fecha": "2026-08-09",
-    "valor": 47.8,
+    "valor": 43.5,
     "estado": "vigilancia",
     "votan": 9,
     "de": 9,
@@ -6446,7 +6667,7 @@
    },
    {
     "fecha": "2026-08-10",
-    "valor": 47.8,
+    "valor": 43.5,
     "estado": "vigilancia",
     "votan": 9,
     "de": 9,
@@ -6455,7 +6676,7 @@
    },
    {
     "fecha": "2026-08-11",
-    "valor": 47.8,
+    "valor": 43.5,
     "estado": "vigilancia",
     "votan": 9,
     "de": 9,
@@ -6464,7 +6685,7 @@
    },
    {
     "fecha": "2026-08-12",
-    "valor": 47.8,
+    "valor": 43.5,
     "estado": "vigilancia",
     "votan": 9,
     "de": 9,
@@ -6473,7 +6694,7 @@
    },
    {
     "fecha": "2026-08-13",
-    "valor": 47.8,
+    "valor": 43.5,
     "estado": "vigilancia",
     "votan": 9,
     "de": 9,
@@ -7650,16 +7871,16 @@
     "indice": 55.0
    },
    {
-    "fecha": "2026-07-22",
+    "fecha": "2026-07-24",
     "de": "vigilancia",
     "a": "alerta",
-    "indice": 60.9
+    "indice": 63.0
    },
    {
-    "fecha": "2026-08-07",
+    "fecha": "2026-07-26",
     "de": "alerta",
     "a": "vigilancia",
-    "indice": 47.8
+    "indice": 56.5
    }
   ],
   "robot_desde": "2026-11-25"

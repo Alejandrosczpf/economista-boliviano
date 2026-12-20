@@ -1,2 +1,14 @@
 capturado,serie,fecha,valor,fuente,motivo
 2026-12-15T03:36Z,tco,2026-12-15,11.87,BCB,fecha futura 2026-12-15
+2026-12-20T16:37Z,fmi_pib_trim_crec,2020-06-30,-29.78,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,salto de 30.15 puntos en 91 días frente a 0.37 (2020-03-31); máximo creíble 20.00
+2026-12-20T16:37Z,fmi_pib_trim_crec,2021-06-30,38.54,FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q,salto de 43.24 puntos en 91 días frente a -4.7 (2021-03-31); máximo creíble 20.00
+2026-12-20T16:37Z,fmi_tasa_activa,1993-11-30,60.56,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 16.08 puntos en 30 días frente a 44.48 (1993-10-31); máximo creíble 15.00
+2026-12-20T16:37Z,fmi_tasa_activa,1994-06-30,42.58,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 18.54 puntos en 30 días frente a 61.12 (1994-05-31); máximo creíble 15.00
+2026-12-20T16:37Z,fmi_tasa_activa,1997-08-31,40.0,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 16.20 puntos en 31 días frente a 56.2 (1997-07-31); máximo creíble 15.25
+2026-12-20T16:37Z,fmi_tasa_activa,1998-04-30,24.66,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 17.81 puntos en 30 días frente a 42.47 (1998-03-31); máximo creíble 15.00
+2026-12-20T16:37Z,fmi_tasa_activa,1998-08-31,50.48,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 17.10 puntos en 31 días frente a 33.38 (1998-07-31); máximo creíble 15.25
+2026-12-20T16:37Z,fmi_tasa_activa,1999-04-30,26.19,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 18.23 puntos en 30 días frente a 44.42 (1999-03-31); máximo creíble 15.00
+2026-12-20T16:37Z,fmi_tasa_activa,1999-07-31,47.6,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 16.73 puntos en 31 días frente a 30.87 (1999-06-30); máximo creíble 15.25
+2026-12-20T16:37Z,fmi_tasa_activa,1999-11-30,52.4,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 27.94 puntos en 30 días frente a 24.46 (1999-10-31); máximo creíble 15.00
+2026-12-20T16:37Z,fmi_tasa_activa,2000-01-31,44.57,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 19.62 puntos en 31 días frente a 24.95 (1999-12-31); máximo creíble 15.25
+2026-12-20T16:37Z,fmi_tasa_activa,2003-06-30,14.69,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,salto de 16.79 puntos en 30 días frente a 31.4787 (2003-05-31); máximo creíble 15.00
