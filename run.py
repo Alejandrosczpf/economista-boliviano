@@ -15,6 +15,7 @@ from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
 from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, juicio, laboratorio, largo_plazo, memoria, mundo, novedades, paginas
 from engine import pulso as P
+from engine import revision as revision_umbrales
 from pipeline import avisos, store, validate
 
 BOLIVIA = timezone(timedelta(hours=-4))
@@ -163,6 +164,10 @@ def main(argv=None) -> dict:
     avisos.guardar_estado(estado)
     notas = {t["id"]: t.get("nota") for t in pul["tarjetas"]}
     lista = avisos.calcular(estado, fresc, pul["no_votan"], notas, salud["en_cuarentena"])
+    # sesión 16, preinscrita: la revisión de umbrales corre sola desde el 31-jul-2027 (reports/revision_umbrales.md)
+    rev = revision_umbrales.guardar(series, contratos, filas, a.hoy)
+    if (av := revision_umbrales.aviso(rev, a.hoy)):
+        lista.append(av)
     avisos.guardar_avisos(lista, a.hoy)
 
     escribir_informe_salud(salud, pul, lista)

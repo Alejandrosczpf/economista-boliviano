@@ -30,7 +30,7 @@ La fase 1 dejó el sistema funcionando solo. La fase 2 cierra los huecos que que
 | 13 | Compartir y accesibilidad | El Pulso se lee y se comparte desde el celular (WhatsApp); los gráficos no tienen tabla | ✅ hecha (25-nov-2026) |
 | 14 | "A un paso de cambiar" | Decir qué indicadores están cerca de cambiar de color, sin predecir | ✅ hecha (25-nov-2026) |
 | 15 | Nuevos indicadores con prueba histórica | Comercio exterior, depósitos y bolivianización; solo entran si pasan la prueba desde 1980 | ✅ hecha (25-nov-2026): ninguno entra; dos como contexto |
-| 16 | Revisión de umbrales del régimen flotante | Programada para **junio de 2027**, al cumplirse 12 meses de flotación | programada |
+| 16 | Revisión de umbrales del régimen flotante | Programada para **junio de 2027**, al cumplirse 12 meses de flotación | **preinscrita** (20-dic-2026): reglas fijadas en `engine/revision.py`; corre sola desde el 31-jul-2027 |
 
 ---
 
@@ -187,6 +187,17 @@ La fase 1 dejó el sistema funcionando solo. La fase 2 cierra los huecos que que
 
 ## 16. Revisión de umbrales del régimen flotante (jun-2027)
 
+**Preinscrita el 20-dic-2026** (`engine/revision.py`, `tests/test_revision.py`). Como la decisión debe tomarse con datos
+que todavía no existen, las reglas se fijaron antes de verlos y el robot hace la revisión solo:
+- Ventana: 21-dic-2026 a 30-jun-2027. Corre desde el 31-jul-2027 → `reports/revision_umbrales.md` y un aviso (issue)
+  durante 30 días. Antes, el informe dice cuántos días faltan.
+- Revisa depreciación a 30 días, brecha y variación de reservas. Sin evidencia si votó menos del 80 % de los días.
+  Si un umbral deja 95 % o más de los días en un color, propone un candidato KLR (percentiles 80/90, o 20/10 si
+  "menos es peor") que deje entre 5 y 25 % de días en rojo.
+- Un cambio vale solo para el régimen flotante y se aplica a mano, con la prueba histórica en verde.
+- Sesión 15 (M2/reservas y exportaciones): se decide solo si hubo un episodio de tensión (30 días seguidos en alerta);
+  si no, se posterga otro año.
+
 - Con 12 meses de flotación, revisar si los umbrales de depreciación, brecha y reservas siguen siendo razonables, usando la memoria del índice (`data/indice.csv`).
 - Cada cambio se documenta y debe seguir pasando las pruebas históricas.
 - **Propuesta pendiente de la sesión 15:** M2/reservas y exportaciones avisan bien por sí solos, pero diluyen el índice en crisis de otro tipo. Se puede probar un **peso según su calidad** (proporcional a 1 / ruido-señal, como en Kaminsky-Lizondo-Reinhart), o que voten solo en el régimen flotante. Para no acomodar las reglas a los datos, la decisión debe tomarse con los **datos nuevos de dic-2026 a jun-2027**, que no se usaron para diseñar la propuesta.
@@ -198,7 +209,7 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 - **Rutinas:** comentaron todos los lunes en la bitácora.
 - **Revisión de propuestas:** los informes #9 y #10 pasaron la verificación. El aviso de "propuesta sin revisar" (#11) se abrió solo, como estaba diseñado.
 - **Problema encontrado y corregido:** GitHub atrasó las corridas programadas **hasta 17 horas**. El robot fechaba en UTC, así que los datos del lunes quedaban como martes y la rutina del informe del lunes no encontraba la ficha del día. Ahora el robot fecha con la **hora de Bolivia** y hace **tres intentos diarios** (07:17, 09:17 y 11:17); la primera corrida trabaja y las demás se saltan.
-- **Detalle menor:** la base monetaria vence, porque el BCB todavía no publicó el Programa Monetario de noviembre y la dirección de sus PDF cambió. No vota en el índice.
+- **Detalle menor:** la base monetaria vence, porque el BCB todavía no publicó el Programa Monetario de noviembre y la dirección de sus PDF cambió. No vota en el índice. *(20-dic-2026: cargado el de noviembre, −6.152 millones de Bs en el año.)*
 
 ### Fase 3: entender la economía boliviana en el tiempo y en el mundo
 
@@ -360,7 +371,8 @@ exportaciones), cada uno revisado por un verificador escéptico que volvió a ab
 - **INE ("Series históricas: 80 años", 2016), UDAPE (Dossier) y BCB:** trae inflación desde 1938, comercio desde 1929, PIB desde 1950, tipo de cambio desde 1956, reservas desde 1966 y deuda desde 1970.
   - Ninguna de las tres instituciones da una licencia abierta. La Ley 1405, art. 23.I, dice que el acceso "no supone cesión o licencia de derechos".
   - Se usan como **referencia y control**, no se transcriben.
-  - **Pendiente del usuario:** pedir autorización escrita al INE (ceninf@ine.gob.bo) y a UDAPE.
+  - ~~Pendiente del usuario: pedir autorización escrita al INE y a UDAPE.~~ **Decidido el 20-dic-2026:** el usuario
+    eligió copiar las cifras para análisis y educación, citando cada cuadro (ver "Auditoría de datos reales").
 - **Composición de exportaciones 1900-1961** (plata → estaño → goma): no hay base con licencia abierta.
   - Peres-Cajías y Carreras-Marín, y Muriel (2017), tienen derechos reservados.
   - UN Comtrade/WITS prohíbe redistribuir.
@@ -523,7 +535,7 @@ se actualizan cada pocos años. El robot diario solo vuelve a empalmar con el Ba
 
 **Corrección:** el "desborde a la derecha en el celular" anotado en la sesión 3 **no existía**. Edge en modo headless no achica la ventana por debajo de unos 500 px, así que la captura se dibujaba a ~500 px y se recortaba a 390. Medido en un marco de 360 px, la página no se desborda. El problema real era el tamaño de las letras de los gráficos, que sí se corrigió.
 
-**Pendiente menor:** los gráficos de dólar, reservas, inflación y EMBI no tienen tabla de datos para quien no puede usar el mouse ni el tacto; sus notas dicen los valores clave.
+~~Pendiente menor: los gráficos de dólar, reservas, inflación y EMBI no tienen tabla de datos.~~ Resuelto en la sesión 13: cada gráfico de Hoy trae «Ver los datos» (`tablaDatos`), y su línea se recorre con el teclado.
 
 ## 8. Carga semanal asistida por IA ✅
 

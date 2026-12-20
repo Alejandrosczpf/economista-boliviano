@@ -629,7 +629,7 @@ def bcb_rin() -> list[Obs]:
 
 # Series que llegan solas. Las demás se cargan a mano (y avisan antes de vencerse).
 SERIES_AUTOMATICAS = ({"tco", "paralelo", "inflacion_12m", "inflacion_mensual", "rin", "rin_brutas", "rin_divisas"}
-                      | set(BM) | set(FMI) | set(FMI_IFS))
+                      | set(BM) | set(IDS) | set(GEM) | set(FMI) | set(FMI_IFS))
 
 RECOLECTORES = {"manual": manual, "bcb_tco": bcb_tco, "paralelo": paralelo, "ine_ipc": ine_ipc,
                 "bcb_rin": bcb_rin, "banco_mundial": banco_mundial, "fmi": fmi}
