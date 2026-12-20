@@ -139,3 +139,19 @@ console.log(JSON.stringify(r));"""))
 def test_conectado():
     assert any(k == "laboratorio" for k, *_ in navegacion.PRINCIPALES)
     assert "mostrarLaboratorio(r.id)" in PLANTILLA
+
+
+def test_inflacion_mensual_desde_el_indice_y_completada_con_el_ine():
+    from collectors import fuentes
+    cuerpo = json.dumps([{"page": 1}, [{"date": "2025M02", "value": 100.0}, {"date": "2026M02", "value": 110.0},
+                                        {"date": "2025M01", "value": 99.0}, {"date": "2026M01", "value": 108.9},
+                                        {"date": "2026", "value": 5.0}, {"date": "2026M03", "value": None}]])
+    obs = fuentes.parsear_gem("gem_ipc", cuerpo)
+    assert [o.fecha for o in obs] == ["2025-01-31", "2025-02-28", "2026-01-31", "2026-02-28"], "solo meses; fin de mes"
+    obj = next(o for o in L.OBJETIVOS if o["id"] == "inflacion_12m")
+    ine = [O(fecha="2026-02-28", valor=99.0), O(fecha="2026-03-31", valor=12.5)]
+    fs, ys = L.preparar(obs, obj, ine)
+    assert fs == ["2026-01", "2026-02", "2026-03"]
+    v = [round(L.destransformar(y, "log_tasa"), 6) for y in ys]
+    assert v == [10.0, 10.0, 12.5], "el índice manda donde existe; el INE solo completa los meses que faltan al final"
+    assert set(fuentes.GEM) <= {s["id"] for s in json.load(open(os.path.join(L.RAIZ, "config", "series.json"), encoding="utf-8"))["series"]}

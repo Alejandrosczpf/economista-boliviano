@@ -37,6 +37,14 @@ varianza de Newey-West con h-1 rezagos y corrección de Harvey, Leybourne y Newb
 Banda: del 80 %, con los cuantiles 10 y 90 de los errores fuera de muestra de ese modelo y horizonte.
 Registro: el robot anota una vez por mes el próximo pronóstico de cada modelo (data/laboratorio/registro.csv, nunca
 se reescribe) y, cuando llega el dato, su error.
+
+Agregado el 20-dic-2026, ANTES de calcularlo (no cambia nada de lo anterior): la inflación a 12 meses MENSUAL desde
+1988, calculada con el índice de precios del INE que publica el Banco Mundial (Global Economic Monitor, CC BY 4.0;
+coincide con la cifra del INE en todos los meses que se pueden comparar). Como 100 × ln(1 + inflación/100);
+horizontes 1, 3 y 12 meses; AR hasta 6 rezagos sobre la tasa (no sobre su cambio); primer origen ene-2000;
+parámetros cada 6 orígenes. El 19-dic solo había 11 meses de esa serie; ahora hay casi 40 años de datos reales.
+Los meses que el GEM todavía no publica se completan con la inflación a 12 meses del INE que lee el robot
+(inflacion_12m): es la misma cifra (comprobado mes a mes donde se superponen).
 """
 from __future__ import annotations
 
@@ -45,6 +53,7 @@ import json
 import math
 import os
 from datetime import date, timedelta
+from types import SimpleNamespace
 
 from engine.evaluacion import _resolver
 from pipeline.store import RAIZ
@@ -69,6 +78,10 @@ OBJETIVOS = [
     {"id": "paralelo", "serie": "paralelo", "nombre": "Dólar paralelo", "unidad": "Bs por dólar",
      "frecuencia": "diaria", "transformacion": "log", "diferencias": True, "horizontes": [1, 30], "max_p": 7,
      "desde": 366, "cada": 30, "fuente": "paralelo.bo"},
+    {"id": "inflacion_12m", "serie": "gem_ipc", "derivar": "tasa_12m", "nombre": "Inflación a 12 meses (mensual)",
+     "unidad": "%", "frecuencia": "mensual", "transformacion": "log_tasa", "diferencias": False,
+     "horizontes": [1, 3, 12], "max_p": 6, "desde": "2000-01", "cada": 6, "completar": "inflacion_12m",
+     "fuente": "INE, vía Banco Mundial GEM CPTOTNSXN (y el INE para los últimos meses)"},
 ]
 MODELOS = {"ingenuo": "Ingenuo (el último valor)", "ses": "Suavizado exponencial", "ar": "AR(p)", "var": "VAR(1)",
            "promedio": "Promedio de modelos"}
@@ -92,9 +105,20 @@ def destransformar(y: float, t: str) -> float:
     return math.exp(y / 100)
 
 
-def preparar(obs: list, obj: dict) -> tuple[list[str], list[float]]:
-    """Fechas y valores transformados, en orden; las anuales se rotulan con el año."""
+def preparar(obs: list, obj: dict, extra: list | None = None) -> tuple[list[str], list[float]]:
+    """Fechas y valores transformados, en orden; las anuales se rotulan con el año.
+    extra: la serie con que se completan los meses que faltan al final (obj['completar'])."""
     fs, ys = [], []
+    if obj.get("derivar") == "tasa_12m":   # de un índice mensual a la variación de 12 meses
+        idx = {o.fecha[:7]: o.valor for o in obs or []}
+        tasas = {f: 100 * (v / idx[f"{int(f[:4]) - 1}{f[4:]}"] - 1)
+                 for f, v in sorted(idx.items()) if idx.get(f"{int(f[:4]) - 1}{f[4:]}")}
+        if tasas:
+            ultimo = max(tasas)
+            for o in extra or []:
+                if o.fecha[:7] > ultimo:
+                    tasas[o.fecha[:7]] = o.valor
+        obs = [SimpleNamespace(fecha=f + "-28", valor=v) for f, v in sorted(tasas.items())]
     for o in sorted(obs or [], key=lambda o: o.fecha):
         y = transformar(o.valor, obj["transformacion"])
         if y is None:
@@ -413,7 +437,7 @@ def resolver_registro(reg: list[dict], datos: dict[str, dict[str, float]]) -> li
 # ---------- todo junto ----------
 
 def calcular(series: dict) -> dict:
-    prep = {o["id"]: preparar(series.get(o["serie"]), o) for o in OBJETIVOS}
+    prep = {o["id"]: preparar(series.get(o["serie"]), o, series.get(o.get("completar", ""))) for o in OBJETIVOS}
     res = {}
     for o in OBJETIVOS:
         fs, ys = prep[o["id"]]

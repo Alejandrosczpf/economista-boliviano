@@ -489,6 +489,66 @@
    "max_salto_pct": null,
    "frescura_dias": 1100,
    "rezago_dias": 365
+  },
+  {
+   "id": "gem_ipc",
+   "nombre": "Índice de precios al consumidor, mensual (Banco Mundial GEM, dato del INE)",
+   "unidad": "índice",
+   "frecuencia": "mensual",
+   "fuente": "Banco Mundial GEM CPTOTNSXN",
+   "min": 0,
+   "max": 100000,
+   "max_salto_pct": 30,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "gem_tc_oficial",
+   "nombre": "Tipo de cambio oficial, promedio del mes (Banco Mundial GEM)",
+   "unidad": "Bs por USD",
+   "frecuencia": "mensual",
+   "fuente": "Banco Mundial GEM DPANUSLCU",
+   "min": 0,
+   "max": 1000,
+   "max_salto_pct": 80,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "gem_reservas",
+   "nombre": "Reservas totales, mensual (Banco Mundial GEM)",
+   "unidad": "USD millones",
+   "frecuencia": "mensual",
+   "fuente": "Banco Mundial GEM TOTRESV",
+   "min": 0,
+   "max": 100000,
+   "max_salto_pct": null,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "gem_exportaciones",
+   "nombre": "Exportaciones de mercancías, mensual (Banco Mundial GEM)",
+   "unidad": "USD millones",
+   "frecuencia": "mensual",
+   "fuente": "Banco Mundial GEM DXGSRMRCHNSCD",
+   "min": 0,
+   "max": 100000,
+   "max_salto_pct": null,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "gem_importaciones",
+   "nombre": "Importaciones de mercancías, mensual (Banco Mundial GEM)",
+   "unidad": "USD millones",
+   "frecuencia": "mensual",
+   "fuente": "Banco Mundial GEM DMGSRMRCHNSCD",
+   "min": 0,
+   "max": 100000,
+   "max_salto_pct": null,
+   "frescura_dias": 240,
+   "rezago_dias": 120
   }
  ]
 }

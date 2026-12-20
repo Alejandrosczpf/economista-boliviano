@@ -263,6 +263,28 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 
 **Orden recomendado por la investigación del 14-dic-2026:** 26 → 26b → 28 → 29 → 27 → 22 → 32 → 33 → 23 → 31 → 30 → 24, y la 16 en junio de 2027.
 
+### Auditoría de datos reales (20-dic-2026)
+
+Pedido del usuario: la aplicación trabaja solo con datos reales; buscar fuentes reales y actuar sobre ellas.
+- **Lo que se comprobó:** ninguna cifra publicada es inventada. El azar del código solo vuelve a muestrear datos reales
+  para medir la incertidumbre (bootstrap). Los datos sintéticos están solo en 4 archivos de `tests/`, para comprobar
+  que los métodos funcionan; nunca llegan a la página. Los textos de episodios, hilos y sucesos son borradores de IA
+  con fuentes, marcados como tales.
+- **Fuente real nueva:** Global Economic Monitor del Banco Mundial (CC BY 4.0, "Public"; dataset 0037798): IPC
+  mensual desde 1987, tipo de cambio oficial mensual desde 1987, reservas, exportaciones e importaciones mensuales desde
+  1990 (`gem_*` en el robot). Controles cruzados: el IPC coincide con la inflación del INE en todos los meses
+  comparables y las reservas con las RIN brutas del BCB desde 2002. Salvedad anotada: sus metadatos dicen "World Bank
+  staff calculations based on Datastream data".
+- **Aproximación reemplazada por dato publicado:** la brecha cambiaria de 1985 era una aproximación (200 %); ahora
+  1982-1985 usan los promedios del Cuadro 1 de Morales (1986, IISEC-UCB, datos del BCB y UDAPE): 110, 162, 197 y 59 %.
+  La decisión de la sesión 25 no cambia (BSS del índice 0,60).
+- **Laboratorio:** nuevo objetivo con datos reales largos, la inflación a 12 meses mensual desde 1988: el AR le gana al
+  ingenuo a 1 mes (p < 0,001); a 3 y 12 meses, nadie.
+- **Sigue sin fuente pública:** EMBI (JP Morgan, propietario: solo cifras citadas por la prensa), paralelo antes de
+  2024 (solo citas), series completas del INE/BCB/UDAPE (Ley 1405 y "derechos reservados": pedir permiso escrito es
+  decisión del usuario), IFS del FMI (descarga automatizada masiva solo con permiso). Sustituto que queda, documentado:
+  en la prueba con la historia, el crecimiento observado reemplaza a la proyección del PIB.
+
 ### Sesión 25: ¿hay un modelo matemático mejor? ✅ (14-dic-2026)
 
 **Por qué:** el usuario preguntó cuántos modelos matemáticos hay para "tomar un valor acertado". La investigación

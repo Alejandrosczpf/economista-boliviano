@@ -8,7 +8,10 @@ Con qué se calcula cada indicador en un año Y (régimen fijo, el de Bolivia ha
 - deficit_fiscal: menos el balance del gobierno general, FMI WEO (GGXCNL_NGDP). OJO: el MEFP publica el déficit
                   del sector público no financiero, que en Bolivia suele ser algo mayor.
 - brecha:         paralelo (paralelo.bo, desde ago-2024) frente al oficial de venta Bs 6,96 a fin de año.
-                  Para 1985 se usa una aproximación documentada (BRECHA_APROX); otros años no votan.
+                  Para 1982-1985, la brecha de los promedios anuales publicados por Morales (1986) con datos del
+                  BCB y UDAPE (BRECHA_DOCUMENTADA); otros años no votan. Corrección del 20-dic-2026: antes 1985
+                  usaba una aproximación de 200 % ("varias veces el oficial"); el dato publicado es 59 %, y 1982-84
+                  no votaban por falta de cifra.
 - pib_proy:       crecimiento REAL observado del año (FMI WEO), como sustituto de la proyección.
 - inflacion_mensual y embi: no hay serie anual comparable; no votan.
 
@@ -20,11 +23,17 @@ from datetime import date
 
 from engine.motor import PESOS, evaluar
 
-# Aproximaciones documentadas (no hay serie oficial del paralelo para esos años).
-BRECHA_APROX = {
-    1985: (200.0, "aprox.: en 1985, antes de la estabilización de agosto, el dólar paralelo valía varias veces "
-                  "el oficial (Sachs 1987, 'The Bolivian Hyperinflation and Stabilization'); cualquier valor "
-                  "mayor a 10 % ya es rojo"),
+# Brecha documentada antes de que existiera paralelo.bo: Morales, J. A. (1986), "Crisis y política económica en
+# Bolivia de 1982 a 1985", Documento de Trabajo 08/86, IISEC-UCB, Cuadro No. 1 (datos del BCB, Ministerio de
+# Planeamiento y UDAPE). Tipos de cambio PROMEDIO del año, pesos bolivianos por dólar: (oficial, paralelo).
+CUADRO_MORALES_1986 = {1982: (68.7, 144.0), 1983: (246.7, 646.0), 1984: (2791.7, 8287.9), 1985: (451057.0, 718485.6)}
+URL_MORALES_1986 = ("https://iisec.ucb.edu.bo/assets_iisec/publicacion/"
+                    "Crisis_y_Politica_Economica_en_Bolivia_de_1982_a_1985.pdf")
+_es = lambda x: f"{x:,.1f}".replace(",", " ").replace(".", ",").replace(" ", ".")  # noqa: E731
+BRECHA_DOCUMENTADA = {
+    a: (100 * (par / of - 1), f"Morales (1986), IISEC-UCB, Cuadro 1: paralelo promedio {_es(par)} frente a oficial "
+                             f"promedio {_es(of)} pesos por dólar (promedios del año, no fin de año)")
+    for a, (of, par) in CUADRO_MORALES_1986.items()
 }
 
 OFICIAL_FIJO = 6.96  # venta, desde nov-2011 hasta jun-2026
@@ -71,8 +80,8 @@ def indicadores_anio(series: dict, anio: int) -> tuple[dict, dict]:
     if par and par[-1].fecha >= f"{anio}-12-01" and anio < 2026:
         v["brecha"] = 100 * (par[-1].valor / OFICIAL_FIJO - 1)
         f["brecha"] = f"paralelo.bo ({par[-1].fecha}) frente a Bs {OFICIAL_FIJO}"
-    elif anio in BRECHA_APROX:
-        v["brecha"], f["brecha"] = BRECHA_APROX[anio]
+    elif anio in BRECHA_DOCUMENTADA:
+        v["brecha"], f["brecha"] = BRECHA_DOCUMENTADA[anio]
 
     pib = _a_dic(series.get("fmi_weo_pib"), anio)
     if pib:

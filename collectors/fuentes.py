@@ -231,14 +231,56 @@ def parsear_ids_siguiente(serie: str, cuerpo: str, hoy: date | None = None) -> l
     return sorted(out, key=lambda o: o.fecha)
 
 
+# Global Economic Monitor (GEM, fuente 15 del Banco Mundial): series MENSUALES de Bolivia desde 1987-1990.
+# Licencia: CC BY 4.0, clasificación "Public" (catálogo del Banco Mundial, dataset 0037798, leído el 20-dic-2026).
+# Sus metadatos dicen "World Bank staff calculations based on Datastream data": el dato de origen es nacional (INE,
+# BCB, aduana) recopilado por un proveedor privado; se cita al Banco Mundial y se anota esa salvedad.
+GEM = {
+    "gem_ipc": "CPTOTNSXN",              # índice de precios al consumidor, sin desestacionalizar
+    "gem_tc_oficial": "DPANUSLCU",       # tipo de cambio oficial, promedio del mes (Bs por USD)
+    "gem_reservas": "TOTRESV",           # reservas totales, millones de USD
+    "gem_exportaciones": "DXGSRMRCHNSCD",  # exportaciones de mercancías (aduana), millones de USD
+    "gem_importaciones": "DMGSRMRCHNSCD",  # importaciones de mercancías (aduana), millones de USD
+}
+LICENCIA_GEM = {"licencia": "CC BY 4.0", "licencia_url": "https://datacatalog.worldbank.org/public-licenses?fragment=cc",
+                "comprobado": "2026-12-20",
+                "fuente_original": "World Bank staff calculations based on Datastream data (metadatos del GEM)",
+                "catalogo": "https://datacatalog.worldbank.org/search/dataset/0037798"}
+
+
+def url_gem(codigo: str, hasta: int | None = None) -> str:
+    hasta = hasta or date.today().year
+    return (f"https://api.worldbank.org/v2/country/BOL/indicator/{codigo}?source=15&format=json&per_page=1000"
+            f"&date=1987M01:{hasta}M12")
+
+
+def parsear_gem(serie: str, cuerpo: str) -> list[Obs]:
+    """Fechas 'AAAAMmm' → último día del mes."""
+    datos = json.loads(cuerpo)
+    if not isinstance(datos, list) or len(datos) < 2 or datos[1] is None:
+        return []
+    out = []
+    for r in datos[1]:
+        d = str(r.get("date", ""))
+        if r.get("value") is None or len(d) != 7 or d[4] != "M":
+            continue
+        fecha = _ultimo_dia(int(d[:4]), int(d[5:])).isoformat()
+        out.append(Obs(serie, fecha, float(r["value"]), "Banco Mundial (Global Economic Monitor)",
+                       "https://datacatalog.worldbank.org/search/dataset/0037798"))
+    return sorted(out, key=lambda o: o.fecha)
+
+
 def banco_mundial() -> list[Obs]:
     def tarea(serie, codigo):
         url = f"https://api.worldbank.org/v2/country/BOL/indicator/{codigo}?format=json&per_page=200"
         return lambda: parsear_bm(serie, _get(url))
     def tarea_ids(serie, codigo):
         return lambda: parsear_ids_siguiente(serie, _get(url_ids(codigo)))
+    def tarea_gem(serie, codigo):
+        return lambda: parsear_gem(serie, _get(url_gem(codigo)))
     return _por_indicador({**{s: tarea(s, c) for s, c in BM.items()},
-                           **{s: tarea_ids(s, c) for s, c in IDS.items()}})
+                           **{s: tarea_ids(s, c) for s, c in IDS.items()},
+                           **{s: tarea_gem(s, c) for s, c in GEM.items()}})
 
 
 # ---------- FMI: Perspectivas de la Economía Mundial (WEO; incluye proyecciones) ----------

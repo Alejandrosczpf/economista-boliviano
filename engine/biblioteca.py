@@ -191,7 +191,11 @@ def series_diarias(contratos: dict, licencias_bm: dict, codigos_bm: dict) -> lis
         inst = institucion_de(c["fuente"])
         lic = dict(INSTITUCIONES[inst]) if inst else {}
         cod = codigos_bm.get(sid)
-        if cod:
+        from collectors import fuentes as _f
+        if sid in _f.GEM:   # Global Economic Monitor: licencia del dataset (catálogo), no de cada indicador
+            lic = dict(lic, **{k: _f.LICENCIA_GEM[k] for k in ("licencia", "licencia_url", "fuente_original", "comprobado")},
+                       codigo=_f.GEM[sid])
+        elif cod:
             l = licencias_bm.get(cod, {})
             lic = dict(lic, licencia=l.get("licencia", "").replace("CC BY-4.0", "CC BY 4.0") or "sin comprobar",
                        licencia_url=l.get("licencia_url", ""), fuente_original=l.get("fuente_original", ""),
