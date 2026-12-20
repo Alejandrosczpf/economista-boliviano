@@ -37,4 +37,4 @@ Guía de diseño de la fase 3 (línea de tiempo, episodios, Bolivia y el mundo).
 
   Filtros arriba (década, tema) y una fila de "hilos" como las listas de reproducción de YouTube.
 - **Al hacer clic:** el episodio en pasos (ver arriba), con un tablero de 3 o 4 gráficos alrededor del suceso (±10 años) y "episodios relacionados" a la derecha, como la columna de "siguientes" de YouTube.
-- **Modo vertical 9:16** (opcional, al final): la misma presentación en formato vertical, para que usted la grabe con su pantalla. No se generan videos.
+- **Modo vertical 9:16** (opcional, al final): la misma presentación en formato vertical, para que usted la grabe con su pantalla. No se generan videos. Hecho en la sesión 24 (20-dic-2026): `#/vertical/episodio/<id>`, con la tecla H para ocultar la ayuda antes de grabar.

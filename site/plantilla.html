@@ -297,6 +297,31 @@ details.repaso-q p{margin:6px 0 0}
 a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .pronto ul{margin:8px 0 0;padding-left:20px}
 .migas{font-size:13px;margin-bottom:6px}
+/* Modo vertical 9:16 (sesión 24): escenario fijo de 540 x 960 escalado a la ventana */
+.vt-fondo{position:fixed;inset:0;z-index:1000;background:#151513;overflow:hidden}
+.vt-escenario{position:absolute;left:50%;top:50%;width:540px;height:960px;transform:translate(-50%,-50%) scale(var(--vt-escala,1));
+  background:var(--surface-1);color:var(--text-primary);display:flex;flex-direction:column;overflow:hidden;cursor:pointer}
+.vt-barra{display:flex;gap:4px;padding:18px 28px 0}.vt-barra span{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.vt-barra span.hecha{background:var(--series-1)}
+.vt-cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 40px;gap:18px;min-height:0}
+.vt-rotulo{font-size:19px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.vt-titulo{font-size:42px;line-height:1.15;font-weight:750;margin:0;text-transform:none;letter-spacing:normal;color:var(--text-primary)}
+.vt-ante{font-size:26px;font-weight:600;color:var(--series-1)}
+.vt-texto{font-size:29px;line-height:1.38;margin:0}
+.vt-lista{font-size:26px;line-height:1.32;margin:0;padding-left:30px}.vt-lista li{margin:0 0 14px}
+.vt-cifra{font-size:76px;font-weight:800;line-height:1;color:var(--series-1)}.vt-cifra small{font-size:26px;font-weight:600;color:var(--text-muted)}
+.vt-respuesta{font-size:27px;line-height:1.35;border-left:5px solid var(--series-1);padding-left:16px;margin:0}
+.vt-cuerpo .chart{border:0;box-shadow:none;padding:0;margin:0;background:transparent;width:317px}
+.vt-graf-caja{width:317px;transform:scale(1.45);transform-origin:top left}
+.vt-cuerpo .chart h3{font-size:20px;line-height:1.2;margin:0 0 4px}.vt-cuerpo .chart .sub{font-size:12px}
+.vt-cuerpo .chart .axis text{font-size:11px}.vt-cuerpo .chart details{display:none}
+.vt-fondo:not(.limpio) .vt-escenario{top:calc(50% - 18px)}
+.vt-fuentes{font-size:18px;line-height:1.35;margin:0;padding-left:22px;color:var(--text-muted)}.vt-fuentes li{margin:0 0 8px}
+.vt-pie{display:flex;justify-content:space-between;padding:0 28px 22px;font-size:16px;color:var(--text-muted)}
+.vt-ayuda{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:13px;color:#cfcac0;z-index:1001;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+html.en-vertical,html.en-vertical body{overflow:hidden}
+.vt-ayuda kbd{border:1px solid #6b665d;border-radius:4px;padding:0 5px;font:inherit}
+.vt-fondo.limpio .vt-ayuda,.vt-fondo.limpio .vt-pie .vt-num{display:none}
 </style>
 </head>
 <body>
@@ -382,6 +407,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   <section class="vista" data-vista="laboratorio" aria-label="Laboratorio de pronósticos" hidden><div id="vista-laboratorio"></div></section>
   <section class="vista" data-vista="video" aria-label="Para video" hidden><div id="vista-video"></div></section>
   <section class="vista" data-vista="ajustes" aria-label="Ajustes" hidden><div id="vista-ajustes"></div></section>
+  <section class="vista" data-vista="vertical" aria-label="Modo vertical" hidden><div id="vista-vertical"></div></section>
 
   <footer id="pie"></footer>
 </div>
@@ -979,6 +1005,78 @@ function mezclarProgreso(a, b){
   return n;
 }
 // </pulido-logica>
+// <vertical-logica>
+// Modo vertical 9:16 (sesión 24): la misma presentación de un episodio o un hilo, en diapositivas de letra grande,
+// para que el usuario la grabe con su pantalla. Aquí solo la lógica pura (se prueba con node): qué diapositivas hay
+// y qué hace cada tecla. No se generan videos.
+const VT_MAX_TEXTO = 230;   // caracteres por diapositiva de texto (a 28 px en 540 px de ancho entran ~9 líneas)
+function partirTexto(t, max){
+  max = max || VT_MAX_TEXTO;
+  const out = [];
+  String(t||'').split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean).forEach(par=>{
+    if (par.length <= max) { out.push(par); return; }
+    // corta solo en punto + espacio ("5.200" no se parte); una frase muy larga, también en ";" o ":"
+    const frases = par.split(/(?<=[.!?]["»”)]?)\s+/).flatMap(f=>f.length > max ? f.split(/(?<=[;:])\s+/) : [f]);
+    let actual = '';
+    frases.forEach(f=>{
+      f = f.trim();
+      if (actual && (actual + ' ' + f).length > max) { out.push(actual); actual = f; }
+      else actual = actual ? actual + ' ' + f : f;
+    });
+    if (actual) out.push(actual);
+  });
+  return out;
+}
+function aniosVt(e){ return e.anio_inicio===e.anio_fin ? String(e.anio_inicio) : `${e.anio_inicio}–${e.anio_fin}`; }
+function trozos(lista, n){ const out = []; for (let i = 0; i < lista.length; i += n) out.push(lista.slice(i, i+n)); return out; }
+function cierreVt(x){
+  const fuentes = (x.fuentes||[]).map(f=>f.cita);
+  return {tipo:'cierre', fuentes: fuentes.slice(0, 4), mas: Math.max(0, fuentes.length - 4), borrador: x.estado==='borrador'};
+}
+// e: episodio del catálogo; series: ids de serie que existen en el catálogo (en el orden del episodio)
+function diapositivasEpisodio(e, series){
+  const d = [{tipo:'portada', antetitulo: aniosVt(e), titulo: e.titulo, borrador: e.estado==='borrador'}];
+  partirTexto(e.en_1_minuto).forEach(t=>d.push({tipo:'texto', rotulo:'En 1 minuto', texto:t}));
+  const graf = (series||[]).map(sid=>({tipo:'grafico', serie: sid, a0: e.anio_inicio-15, a1: e.anio_fin+15, b0: e.anio_inicio, b1: e.anio_fin}));
+  if (e.pregunta && graf.length) d.push({tipo:'pregunta', rotulo:'Prediga antes de ver', texto: e.pregunta});
+  graf.forEach(g=>d.push(g));
+  if (e.pregunta && !graf.length) d.push({tipo:'pregunta', rotulo:'Pregunta del episodio', texto: e.pregunta});
+  partirTexto(e.que_paso).forEach(t=>d.push({tipo:'texto', rotulo:'Qué pasó', texto:t}));
+  if ((e.causas||[]).length) d.push({tipo:'lista', rotulo:'Causas', items: e.causas});
+  if ((e.consecuencias||[]).length) d.push({tipo:'lista', rotulo:'Consecuencias', items: e.consecuencias});
+  (e.cifras||[]).slice(0, 4).forEach(c=>d.push({tipo:'cifra', valor: c.valor, unidad: c.unidad, texto: c.texto, anio: c.anio, origen: c.origen}));
+  (e.repaso||[]).slice(0, 3).forEach(q=>{
+    d.push({tipo:'pregunta', rotulo:'Para recordar', texto: q.pregunta});
+    d.push({tipo:'pregunta', rotulo:'Para recordar', texto: q.pregunta, respuesta: q.respuesta});
+  });
+  d.push(cierreVt(e));
+  return d;
+}
+// h: hilo; eps: sus episodios (objetos del catálogo, en orden); series: ids que existen en hilos.json
+function diapositivasHilo(h, eps, series){
+  const d = [{tipo:'portada', antetitulo: h.nombre, titulo: h.titulo, borrador: h.estado==='borrador'}];
+  partirTexto(h.en_1_minuto).forEach(t=>d.push({tipo:'texto', rotulo:'En 1 minuto', texto:t}));
+  trozos((eps||[]).map(e=>`${aniosVt(e)} · ${e.titulo}`), 4).forEach((items, k)=>d.push({tipo:'lista', rotulo:'La historia, episodio por episodio', items, ordenada: true, inicio: k*4 + 1}));
+  (series||[]).forEach(sid=>d.push({tipo:'grafico', serie: sid}));
+  if ((h.empeora||[]).length) d.push({tipo:'lista', rotulo:'Lo empeoraría', items: h.empeora.map(c=>c.texto)});
+  if ((h.mejora||[]).length) d.push({tipo:'lista', rotulo:'Lo mejoraría', items: h.mejora.map(c=>c.texto)});
+  d.push(cierreVt(h));
+  return d;
+}
+// Qué hace cada tecla: {i} = ir a esa diapositiva; {accion} = salir, pantalla completa o modo limpio; null = nada
+function teclaVertical(tecla, i, n){
+  if (['ArrowRight','ArrowDown',' ','PageDown','j','Enter'].includes(tecla)) return {i: Math.min(n-1, i+1)};
+  if (['ArrowLeft','ArrowUp','PageUp','k','Backspace'].includes(tecla)) return {i: Math.max(0, i-1)};
+  if (tecla === 'Home') return {i: 0};
+  if (tecla === 'End') return {i: Math.max(0, n-1)};
+  if (tecla === 'Escape') return {accion:'salir'};
+  if (tecla === 'f' || tecla === 'F') return {accion:'pantalla'};
+  if (tecla === 'h' || tecla === 'H') return {accion:'limpio'};
+  return null;
+}
+// Escala del escenario fijo de 540 x 960 para que entre entero en la ventana (letterbox)
+function escalaVertical(ancho, alto){ return Math.max(0.1, Math.min(ancho/540, alto/960)); }
+// </vertical-logica>
 const LS_MODOS = 'eb.v1.modos', LS_SIL = 'eb.v1.silenciados', LS_VIDEO = 'eb.v1.video', LS_PROG = 'eb.v1.progreso', LS_USO = 'eb.v1.uso';
 function leerLS(k){ try { const s = JSON.parse(localStorage.getItem(k)||'{}'); return s && typeof s==='object' && !Array.isArray(s) ? s : {}; } catch(e){ return {}; } }
 function guardarLS(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -1238,7 +1336,7 @@ function mostrarEpisodio(id){
         ? ' · <span class="borrador" title="Redactado por IA con fuentes y revisado por un verificador automático; todavía sin revisión humana">borrador</span>' : ''}</div>
       <div class="acciones"><button type="button" class="boton" id="btn-visto" aria-pressed="${visto}">${visto ? '✓ Visto' : 'Marcar como visto'}</button>
         ${siguiente ? `<a class="boton principal" href="#/episodio/${siguiente.id}" id="btn-siguiente">Siguiente sin ver →</a>` : ''}
-        ${botonVideo('episodio', e.id)} <span class="leido" id="leido" aria-live="polite"></span></div>
+        ${botonVideo('episodio', e.id)} ${botonVertical('episodio', e.id)} <span class="leido" id="leido" aria-live="polite"></span></div>
       <div class="card" data-paso="minuto" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(e.en_1_minuto)}</div>
       ${pide ? `<div class="card prediga" id="prediga" data-paso="pregunta" style="margin-top:14px"><b>Prediga antes de ver.</b> ${esc(e.pregunta)}
         <div class="sub" style="margin:6px 0 10px">Piense su respuesta unos segundos: comparar lo que uno espera con lo que pasó ayuda a recordarlo.</div>
@@ -1892,7 +1990,7 @@ function mostrarHilos(id){
     el.innerHTML = `<div class="migas"><a href="#/hilos">← Lo que arrastramos</a></div>
       <h2 class="titulo-vista">${esc(h.titulo)}</h2>
       <div class="sub">${esc(h.nombre)} · ${eps.length} episodios${vistosN ? ` (vio ${vistosN})` : ''}${borr(h)}</div>
-      <div class="acciones">${botonVideo('hilo', h.id)}</div>
+      <div class="acciones">${botonVideo('hilo', h.id)} ${botonVertical('hilo', h.id)}</div>
       <div class="card" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(h.en_1_minuto)}</div>
       ${eps.length ? `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">La historia, episodio por episodio</h3>
         <ol class="hilo-historia">${eps.filter(e=>!(v[e.id] && modoVisto('hilos')==='oculto')).map(e=>`<li class="${v[e.id] && modoVisto('hilos')==='atenuado' ? 'visto-atenuado' : ''}"><span class="anios">${anios(e)}</span><span><a href="#/episodio/${e.id}">${esc(e.titulo)}</a>${v[e.id] ? ' <span class="sub">· ✓ visto</span>' : ''}</span></li>`).join('')}</ol>
@@ -2361,6 +2459,7 @@ function mostrarVideo(){
       <div class="sub">Lo que guardó con «☆ Guardar para video» en un episodio o un hilo. Se guarda en este navegador y entra en «Exportar mi avance».</div>
       ${lista.length ? `<div class="card" style="margin-top:14px"><ol class="video-lista">${lista.map(x=>`<li>
           <span class="tit"><a href="${x.enlace}">${esc(x.titulo)}</a><br><span class="sub">${esc(x.sub)} · guardado el ${fechaCorta(x.v.fecha)}</span></span>
+          <a class="boton chico" href="#/vertical/${x.v.tipo}/${esc(x.v.id)}" title="Presentación vertical 9:16 para grabar con su pantalla">Vertical 9:16</a>
           <button class="boton chico sutil" data-quitar-video="${esc(x.k)}">Quitar</button></li>`).join('')}</ol></div>
         <div class="acciones"><button class="boton" data-copiar-video="1" title="Copia títulos y enlaces, para el guion o la descripción del video">Copiar la lista con enlaces</button></div>`
       : `<div class="pronto" style="margin-top:14px"><b>Todavía no guardó nada.</b> En cada episodio y cada hilo hay un botón «☆ Guardar para video».</div>`}`;
@@ -2397,9 +2496,102 @@ function mostrarVideo(){
 novedadesJSON().then(N=>{ estadoInicial(N); contadorHoy(N); }).catch(()=>{});
 
 // Enrutador: #/hoy, #/episodios, #/episodio/1985, #/repaso, #/linea, #/hilos, #/mundo (direcciones que se pueden compartir)
-const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo','juicio','laboratorio','video','ajustes'];
-const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo', juicio:'Ficha de juicio', laboratorio:'Laboratorio de pronósticos', video:'Para video', ajustes:'Ajustes'};
-function ruta(){ const [v,id] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id}; }
+const VISTAS = ['hoy','episodios','episodio','repaso','linea','hilos','mundo','juicio','laboratorio','video','ajustes','vertical'];
+const NOMBRES = {hoy:'Hoy', episodios:'Episodios', episodio:'Episodio', repaso:'Repasar', linea:'Línea de tiempo', hilos:'Lo que arrastramos', mundo:'Bolivia y el mundo', juicio:'Ficha de juicio', laboratorio:'Laboratorio de pronósticos', video:'Para video', ajustes:'Ajustes', vertical:'Modo vertical'};
+// ---------- Modo vertical 9:16 (sesión 24): render; la lógica pura está entre <vertical-logica> ----------
+function botonVertical(tipo, id){
+  return `<a class="boton" href="#/vertical/${tipo}/${esc(id)}" title="La misma presentación en vertical 9:16, con letra grande y avance con el teclado, para grabarla con su pantalla">Modo vertical 9:16</a>`;
+}
+let VT = null;
+function cerrarVertical(){
+  if (!VT) return;
+  VT = null;
+  document.documentElement.classList.remove('en-vertical');
+  const el = document.getElementById('vista-vertical'); if (el) el.innerHTML = '';
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+}
+function salirVertical(){ location.hash = VT && VT.tipo==='hilo' ? `#/hilos/${VT.id}` : VT ? `#/episodio/${VT.id}` : '#/episodios'; }
+function mostrarVertical(tipo, id, num){
+  const el = document.getElementById('vista-vertical');
+  if (VT && VT.tipo===tipo && VT.id===id) return irVertical((+num || VT.i+1) - 1);
+  el.innerHTML = '<div class="sub">Cargando…</div>';
+  const pedir = tipo==='hilo' ? Promise.all([hilosJSON(), catalogo()]) : catalogo().then(C=>[null, C]);
+  pedir.then(([H, C])=>{
+    let diapos, series, volver;
+    if (tipo==='hilo') {
+      const h = H.hilos.find(x=>x.id===id);
+      if (!h) throw new Error('no existe ese hilo');
+      const eps = h.episodios.map(i=>C.episodios.find(e=>e.id===i)).filter(Boolean);
+      diapos = diapositivasHilo(h, eps, (h.series||[]).filter(s=>H.series[s])); series = H.series; volver = `#/hilos/${id}`;
+    } else {
+      const e = C.episodios.find(x=>x.id===id);
+      if (!e) throw new Error('no existe ese episodio');
+      diapos = diapositivasEpisodio(e, (e.series||[]).filter(s=>C.series[s])); series = C.series; volver = `#/episodio/${id}`;
+    }
+    document.documentElement.classList.add('en-vertical');
+    VT = {tipo, id, diapos, series, i: Math.max(0, Math.min(diapos.length-1, (+num || 1) - 1)), limpio: false, volver};
+    el.innerHTML = `<div class="vt-fondo" id="vt-fondo">
+      <div class="vt-escenario" id="vt-escenario" role="region" aria-roledescription="presentación" aria-label="Modo vertical" aria-live="polite"></div>
+      <div class="vt-ayuda"><kbd>→</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>F</kbd> pantalla completa · <kbd>H</kbd> ocultar ayuda · <kbd>Esc</kbd> salir</div></div>`;
+    const esc_ = document.getElementById('vt-escenario');
+    esc_.addEventListener('click', ev=>{
+      if (ev.target.closest('a')) return;
+      const r = esc_.getBoundingClientRect(), izq = ev.clientX < r.left + r.width/3;
+      irVertical(izq ? VT.i-1 : VT.i+1);
+    });
+    pintarVertical();
+  }).catch(err=>{ el.innerHTML = `<div class="migas"><a href="#/episodios">← Episodios</a></div><div class="pronto">No se pudo armar la presentación (${esc(err.message)}).</div>`; });
+}
+function escalarVertical(){ const f = document.getElementById('vt-escenario'); if (f) f.style.setProperty('--vt-escala', escalaVertical(innerWidth, innerHeight - (VT && VT.limpio ? 0 : 36))); }
+function irVertical(i){
+  if (!VT) return;
+  VT.i = Math.max(0, Math.min(VT.diapos.length-1, i));
+  // el número va en la dirección (sin crear historial): al recargar, se vuelve a la misma diapositiva
+  history.replaceState(null, '', `#/vertical/${VT.tipo}/${VT.id}/${VT.i+1}`);
+  pintarVertical();
+}
+function pintarVertical(){
+  const f = document.getElementById('vt-escenario'); if (!VT || !f) return;
+  escalarVertical();
+  document.getElementById('vt-fondo').classList.toggle('limpio', VT.limpio);
+  const d = VT.diapos[VT.i], n = VT.diapos.length;
+  let cuerpo = '';
+  if (d.tipo==='portada') cuerpo = `<div class="vt-ante">${esc(d.antetitulo)}</div><h2 class="vt-titulo">${esc(d.titulo)}</h2>
+      ${d.borrador ? '<div class="vt-rotulo" style="text-transform:none">Borrador redactado por IA con fuentes; falta revisión humana</div>' : ''}`;
+  else if (d.tipo==='texto') cuerpo = `<div class="vt-rotulo">${esc(d.rotulo)}</div><p class="vt-texto">${esc(d.texto)}</p>`;
+  else if (d.tipo==='pregunta') cuerpo = `<div class="vt-rotulo">${esc(d.rotulo)}</div><p class="vt-texto" style="font-weight:650">${esc(d.texto)}</p>
+      ${d.respuesta ? `<p class="vt-respuesta">${esc(d.respuesta)}</p>` : '<div class="vt-rotulo" style="text-transform:none;font-weight:500">Piénselo antes de pasar.</div>'}`;
+  else if (d.tipo==='lista') cuerpo = `<div class="vt-rotulo">${esc(d.rotulo)}</div><${d.ordenada?`ol start="${d.inicio||1}"`:'ul'} class="vt-lista">${d.items.map(x=>`<li>${esc(x)}</li>`).join('')}</${d.ordenada?'ol':'ul'}>`;
+  else if (d.tipo==='cifra') cuerpo = `<div class="vt-rotulo">Cifra clave</div><div class="vt-cifra">${grande(+d.valor)} <small>${esc(d.unidad)}</small></div>
+      <p class="vt-texto">${esc(d.texto)}${String(d.texto).includes(d.anio) ? '' : ` (${d.anio})`}.</p><div>${chipOrigen(d.origen)}</div>`;
+  else if (d.tipo==='grafico') cuerpo = `<div id="vt-graf-alto"><div class="vt-graf-caja"><div class="card chart" id="vt-grafico"></div></div></div>`;
+  else if (d.tipo==='cierre') cuerpo = `<div class="vt-rotulo">Fuentes</div><ul class="vt-fuentes">${d.fuentes.map(x=>`<li>${esc(x)}</li>`).join('')}${d.mas ? `<li>y ${d.mas} más en la página</li>` : ''}</ul>
+      <p class="vt-texto" style="font-size:24px">${d.borrador ? 'Borrador: lo redactó una IA a partir de estas fuentes y un verificador revisó cada cifra.' : 'Revisado por una persona.'}</p>
+      <div class="vt-ante" style="font-size:24px">Economista Boliviano</div><div class="vt-rotulo" style="text-transform:none">${esc(location.host + location.pathname)}</div>`;
+  f.innerHTML = `<div class="vt-barra" aria-hidden="true">${VT.diapos.map((_,k)=>`<span class="${k<=VT.i?'hecha':''}"></span>`).join('')}</div>
+    <div class="vt-cuerpo">${cuerpo}</div>
+    <div class="vt-pie"><span>Economista Boliviano</span><span class="vt-num">${VT.i+1} / ${n}</span></div>`;
+  if (d.tipo==='grafico') {
+    const s = VT.series[d.serie], g = document.getElementById('vt-grafico');
+    if (d.a0 == null) graficoAnual(g, s, s.puntos[0][0], s.puntos[s.puntos.length-1][0], null, null, s.nombre);
+    else graficoAnual(g, s, d.a0, d.a1, d.b0, d.b1, s.nombre);
+    // el gráfico se dibuja a 317 px y se agranda 1,45 veces: así la letra de los ejes se lee en el video
+    const alto = document.getElementById('vt-graf-alto'); if (alto && g.isConnected) alto.style.height = (g.offsetHeight * 1.45) + 'px';
+  }
+}
+addEventListener('resize', ()=>{ if (VT) escalarVertical(); });
+document.addEventListener('keydown', ev=>{
+  if (!VT || ruta().v !== 'vertical' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const r = teclaVertical(ev.key, VT.i, VT.diapos.length);
+  if (!r) return;
+  ev.preventDefault();
+  if (r.i != null) irVertical(r.i);
+  else if (r.accion==='salir') { if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else salirVertical(); }
+  else if (r.accion==='pantalla') { if (document.fullscreenElement) document.exitFullscreen().catch(()=>{}); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); }
+  else if (r.accion==='limpio') { VT.limpio = !VT.limpio; pintarVertical(); }
+});
+
+function ruta(){ const [v,id,sub,num] = location.hash.replace(/^#\/?/,'').split('/'); return {v: VISTAS.includes(v) ? v : 'hoy', id, sub, num}; }
 let primeraVez = true;
 function navegar(){
   const r = ruta();
@@ -2418,6 +2610,7 @@ function navegar(){
   if (r.v==='laboratorio') mostrarLaboratorio(r.id);
   if (r.v==='video') mostrarVideo();
   if (r.v==='ajustes') mostrarAjustes();
+  if (r.v==='vertical') mostrarVertical(r.id, r.sub, r.num); else cerrarVertical();
   if (PROXIMAS[r.v]) mostrarProxima(r.v);
   document.title = NOMBRES[r.v] + ' · Economista Boliviano';
   document.getElementById('titulo-app').textContent = NOMBRES[r.v === 'episodio' ? 'episodios' : r.v] + ' · Economista Boliviano';
