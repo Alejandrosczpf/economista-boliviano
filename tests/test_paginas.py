@@ -50,3 +50,11 @@ def test_archivo_trae_cada_dia_del_indice():
               "brecha": "0.0", "embi": "0.5"}]
     html = archivo(filas, [])
     assert '"f": "2026-11-24"' in html and '"f": "2026-11-25"' in html and '"brecha": null' in html
+
+
+def test_todas_las_paginas_traen_su_icono():
+    # sin ícono declarado, el navegador pide /favicon.ico en la raíz del dominio y registra un error 404
+    from engine.paginas import ICONO
+    from tests.test_repaso import PLANTILLA
+    assert ICONO in PLANTILLA
+    assert ICONO in metodologia(cargar_contratos())
