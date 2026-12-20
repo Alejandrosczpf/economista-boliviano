@@ -4,6 +4,8 @@
     python -m collectors.historico maddison archivo.xlsx  # usa un archivo ya descargado
     python -m collectors.historico clio                # Clio Infra (verifica la licencia de cada indicador)
     python -m collectors.historico atlas               # Atlas de Complejidad Económica (Harvard), desde 1962
+    python -m collectors.historico udape               # Dossier de UDAPE (cifras del MEFP, BCB e INE), desde 1980
+    python -m collectors.historico udape carpeta/      # usa los .ods ya descargados (<codigo>.ods)
 
 Cada serie queda en data/historico/<id>.csv con su ficha en data/historico/fuentes.json (ver engine/largo_plazo.py).
 """
@@ -329,7 +331,219 @@ def atlas(archivos: dict | None = None, raiz: str = RAIZ, hoy: date | None = Non
     return resultado
 
 
-FUENTES = {"maddison": maddison, "clio": clio, "atlas": atlas}
+# --- UDAPE: Dossier de Estadísticas Sociales y Económicas (dossier.udape.gob.bo) ---
+# El Dossier reúne las series oficiales del BCB, el MEFP y el INE. Cada cuadro se publica como .xls y .ods en
+# https://dossier.udape.gob.bo/assets/files/<codigo>.ods; el catálogo (código, título, fecha de actualización)
+# es público en https://bdossier.udape.gob.bo/api/cuadrossa. Se leen los .ods con la biblioteca estándar.
+# Licencia: el sitio no declara una licencia abierta (sin licencia = derechos reservados, Ley 1322 de Derecho de
+# Autor). Se copian las cifras para análisis y educación a pedido del usuario (20-dic-2026), citando la fuente y
+# el cuadro, como cita de datos de interés público; la ficha lo dice así y la Biblioteca lo muestra.
+URL_UDAPE_CATALOGO = "https://bdossier.udape.gob.bo/api/cuadrossa"
+URL_UDAPE_CUADRO = "https://dossier.udape.gob.bo/assets/files/{}.ods"
+LICENCIA_UDAPE = ("Sin licencia abierta declarada (derechos reservados): cifras oficiales copiadas para análisis y "
+                  "educación, citando a UDAPE y a la institución que produce el dato")
+
+
+def leer_ods(datos: bytes) -> list[list[str]]:
+    """Filas de la primera hoja de un .ods: cada celda es el valor numérico crudo (office:value) o su texto."""
+    import io
+    import xml.etree.ElementTree as ET
+    import zipfile
+    t = "urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+    o = "urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+    x = "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+    raiz = ET.fromstring(zipfile.ZipFile(io.BytesIO(datos)).read("content.xml"))
+    hoja = next(raiz.iter(f"{{{t}}}table"))
+    filas = []
+    for fila in hoja.iter(f"{{{t}}}table-row"):
+        celdas = []
+        for c in fila:
+            if c.tag not in (f"{{{t}}}table-cell", f"{{{t}}}covered-table-cell"):
+                continue
+            rep = min(int(c.get(f"{{{t}}}number-columns-repeated", "1")), 64)
+            v = c.get(f"{{{o}}}value")
+            if v is None:
+                v = " ".join("".join(p.itertext()) for p in c.iter(f"{{{x}}}p")).strip()
+            celdas += [v] * rep
+        while celdas and celdas[-1] == "":
+            celdas.pop()
+        if celdas:
+            filas.append(celdas)
+    return filas
+
+
+def _anio_encabezado(celda: str) -> int | None:
+    """'1990', '2025 (p)', '2025(p)' -> año; otra cosa -> None."""
+    m = re.fullmatch(r"\s*((?:19|20)\d\d)(?:\.0)?\s*(?:\(\w\))?\s*", celda or "")
+    return int(m.group(1)) if m else None
+
+
+def _numero(celda: str) -> float | None:
+    try:
+        return float(celda)
+    except (TypeError, ValueError):
+        return None
+
+
+def tabla_por_anio(filas: list[list[str]]) -> dict[str, dict[int, float]]:
+    """Cuadro del Dossier armado en bloques (uno por década, cada uno con su fila de años): {rótulo: {año: valor}}.
+    Cada valor se toma de la columna de su año (algunos bloques dejan columnas vacías antes de los años).
+    Si un rótulo se repite dentro de un bloque (p. ej. 'Otros'), vale el primero."""
+    out: dict[str, dict[int, float]] = {}
+    anios: dict[int, int] = {}
+    vistos: set[str] = set()
+    for f in filas:
+        cab = {i: a for i, c in enumerate(f) if i > 0 and (a := _anio_encabezado(c))}
+        if len(cab) >= 2:
+            anios, vistos = cab, set()
+            continue
+        rotulo = re.sub(r"\s+", " ", f[0]).strip()
+        if not anios or not rotulo or rotulo in vistos:
+            continue
+        vistos.add(rotulo)
+        for i, a in anios.items():
+            v = _numero(f[i]) if i < len(f) else None
+            if v is not None:
+                out.setdefault(rotulo, {})[a] = v
+    return out
+
+
+def saldos_deuda_externa(filas: list[list[str]]) -> dict[int, float]:
+    """Cuadro de deuda externa por acreedor: un bloque por año con 'ADEUDADO AL 31.12.AAAA' al inicio y al final.
+    Devuelve {año: saldo al 31 de diciembre} de la fila TOTAL (columna final; la inicial da el año anterior)."""
+    out: dict[int, float] = {}
+    fechas: list[int] = []
+    for f in filas:
+        en_fila = [int(m.group(1)) for c in f for m in [re.search(r"AL\s+31\.12\.((?:19|20)\d\d)", c)] if m]
+        if en_fila:
+            fechas = (fechas + en_fila)[-2:] if len(en_fila) == 1 else en_fila[-2:]
+        if re.match(r"TOTAL\b", f[0].strip()) and fechas:
+            nums = [v for c in f[1:] if (v := _numero(c)) is not None]
+            if len(nums) >= 2 and len(fechas) == 2:
+                out.setdefault(fechas[0], nums[0])
+                out[fechas[1]] = nums[-1]
+            fechas = []
+    return out
+
+
+def _fila(tabla: dict[str, dict[int, float]], *prefijos: str) -> dict[int, float]:
+    """Une las filas cuyo rótulo empieza con alguno de los prefijos (los bloques de distintas décadas a veces
+    rotulan distinto la misma fila: 'RESERVAS NETAS' y 'RESERVAS INTERNACIONALES NETAS'). Manda el primer prefijo."""
+    out: dict[int, float] = {}
+    for p in reversed(prefijos):
+        for rotulo, serie in tabla.items():
+            if rotulo.upper().startswith(p.upper()):
+                out.update(serie)
+    if not out:
+        raise ValueError(f"no se encontró la fila {prefijos[0]!r} en el cuadro (¿cambió el formato?)")
+    return out
+
+
+CUADROS_UDAPE = {
+    "spnf": "c01030101",          # Operaciones consolidadas del SPNF (millones de Bs), MEFP
+    "pib_1990": "c01010109",      # PIB por tipo de gasto, base 1990 (miles de Bs corrientes), INE
+    "pib_2017": "c01010116",      # PIB por el enfoque del gasto, base 2017 (millones de Bs corrientes), INE
+    "bdp_pib": "c01020502",       # Balanza de pagos en % del PIB, BCB
+    "reservas": "c01020302",      # Reservas internacionales del BCB (millones de USD), BCB
+    "deuda_externa": "c01020401",  # Deuda pública externa de mediano y largo plazo (millones de USD), BCB
+    "deuda_interna": "c01030901",  # Stock de deuda interna del TGN (millones de USD), MEFP
+}
+
+
+def series_udape(cuadros: dict[str, list[list[str]]]) -> dict[str, dict[int, float]]:
+    """De los cuadros leídos ({clave de CUADROS_UDAPE: filas}) a las series anuales que usa la página."""
+    spnf = tabla_por_anio(cuadros["spnf"])
+    pib90 = {a: v / 1000 for a, v in _fila(tabla_por_anio(cuadros["pib_1990"]), "PIB a Precios de Mercado").items()}
+    pib17 = _fila(tabla_por_anio(cuadros["pib_2017"]), "PRODUCTO INTERNO BRUTO")
+    # PIB nominal: base 1990 hasta 2016 y base 2017 desde 2017 (el INE cambió de base; el salto está en la ficha).
+    pib = {a: v for a, v in pib90.items() if a < 2017} | pib17
+    global_ = _fila(spnf, "SUP (DÉF) GLOBAL", "SUP. (DÉF.) GLOBAL", "SUPERÁVIT (DÉFICIT) GLOBAL")
+    primario = _fila(spnf, "SUP (DÉF) PRIMARIO", "SUPERÁVIT (DÉFICIT) PRIMARIO")
+    bdp = tabla_por_anio(cuadros["bdp_pib"])
+    reservas = tabla_por_anio(cuadros["reservas"])
+    interna = tabla_por_anio(cuadros["deuda_interna"])
+    return {
+        "udape_balance_spnf": {a: round(v / pib[a] * 100, 2) for a, v in global_.items() if a in pib},
+        "udape_balance_primario": {a: round(v / pib[a] * 100, 2) for a, v in primario.items() if a in pib},
+        "udape_cuenta_corriente": {a: round(v, 2) for a, v in _fila(bdp, "I. CUENTA CORRIENTE", "CUENTA CORRIENTE").items()},
+        "udape_rin": {a: round(v, 1) for a, v in _fila(reservas, "RESERVAS NETAS", "RESERVAS INTERNACIONALES NETAS").items()},
+        "udape_deuda_externa": {a: round(v, 1) for a, v in saldos_deuda_externa(cuadros["deuda_externa"]).items()},
+        "udape_deuda_interna": {a: round(v, 1) for a, v in _fila(interna, "Total").items()},
+    }
+
+
+DEFS_UDAPE = {
+    # id: (nombre, unidad, min, max, cuadros, institución que produce el dato, nota)
+    "udape_balance_spnf": ("Balance fiscal del sector público (SPNF)", "% del PIB", -40, 20, ("spnf", "pib_1990", "pib_2017"),
+                           "MEFP; PIB del INE",
+                           "Superávit (+) o déficit (-) global del sector público no financiero, dividido por el PIB "
+                           "nominal. El PIB es el de base 1990 hasta 2016 y el de base 2017 desde 2017: el INE cambió "
+                           "de base y el PIB nuevo es más grande, así que desde 2017 el mismo déficit en bolivianos "
+                           "pesa algo menos. El último año es preliminar."),
+    "udape_balance_primario": ("Balance primario del sector público (SPNF)", "% del PIB", -40, 20,
+                               ("spnf", "pib_1990", "pib_2017"), "MEFP; PIB del INE",
+                               "El balance fiscal sin contar los intereses de la deuda: muestra si el Estado gasta más "
+                               "de lo que recauda antes de pagar a sus acreedores. Mismo PIB que el balance global."),
+    "udape_cuenta_corriente": ("Cuenta corriente de la balanza de pagos", "% del PIB", -40, 40, ("bdp_pib",), "BCB",
+                               "Lo que el país gana del exterior (exportaciones, remesas, renta) menos lo que paga. "
+                               "Negativa = el país gasta en el exterior más de lo que gana."),
+    "udape_rin": ("Reservas internacionales netas del BCB (fin de año)", "millones de USD", -2000, 30000,
+                  ("reservas",), "BCB",
+                  "Saldo al 31 de diciembre: reservas brutas menos obligaciones de corto plazo con el exterior, "
+                  "según el Dossier. Ojo: para 2025 el Dossier da 3.713 millones (casi igual a las brutas), pero "
+                  "la planilla mensual del BCB que usa la pantalla Hoy da 2.972 millones de RIN a diciembre de "
+                  "2025. Ninguna de las dos fuentes explica la diferencia; se muestran ambas tal cual."),
+    "udape_deuda_externa": ("Deuda pública externa (fin de año)", "millones de USD", 0, 50000, ("deuda_externa",), "BCB",
+                            "Saldo adeudado al 31 de diciembre de la deuda pública externa de mediano y largo plazo."),
+    "udape_deuda_interna": ("Deuda interna del Tesoro (fin de año)", "millones de USD", 0, 100000, ("deuda_interna",),
+                            "MEFP",
+                            "Saldo de la deuda interna del Tesoro General de la Nación con el BCB y con el sector "
+                            "privado (AFP, bonos, letras), expresado en dólares."),
+}
+
+
+def udape(archivo: str | None = None, raiz: str = RAIZ, hoy: date | None = None,
+          leer=None, catalogo: list | None = None) -> dict:
+    """Baja los cuadros del Dossier de UDAPE y reescribe data/historico/udape_*.csv con sus fichas.
+    archivo: carpeta con <codigo>.ods ya descargados (opcional). leer/catalogo: para las pruebas."""
+    import time
+
+    def bajar(codigo: str) -> bytes:
+        if archivo:
+            with open(os.path.join(archivo, f"{codigo}.ods"), "rb") as fh:
+                return fh.read()
+        time.sleep(2)  # cortesía con el servidor
+        return _get(URL_UDAPE_CUADRO.format(codigo), binario=True)
+
+    leer = leer or (lambda codigo: leer_ods(bajar(codigo)))
+    if catalogo is None:
+        catalogo = json.loads(_get(URL_UDAPE_CATALOGO))
+    info = {c["codigocuadro"]: c for c in catalogo}
+    cuadros = {k: leer(cod) for k, cod in CUADROS_UDAPE.items()}
+    series = series_udape(cuadros)
+    descargado = (hoy or date.today()).isoformat()
+    fichas, resultado = [], {}
+    for id_, serie in series.items():
+        nombre, unidad, lo, hi, claves, quien, nota = DEFS_UDAPE[id_]
+        partes = []
+        for k in claves:
+            c = info.get(CUADROS_UDAPE[k], {})
+            partes.append(f"cuadro {CUADROS_UDAPE[k]} \"{(c.get('cuadro') or '').strip().capitalize()} "
+                          f"{(c.get('detalle') or '').strip()}\" (actualizado {str(c.get('fechaactualizacion', ''))[:10]})")
+        escribir_serie(id_, serie, raiz)
+        fichas.append({
+            "fuente": "UDAPE", "cita": f"UDAPE, Dossier de Estadísticas Sociales y Económicas: {'; '.join(partes)}. "
+                                       f"Dato original: {quien}",
+            "licencia": LICENCIA_UDAPE, "licencia_url": "https://dossier.udape.gob.bo/",
+            "url_descarga": URL_UDAPE_CUADRO.format(CUADROS_UDAPE[claves[0]]), "descargado": descargado,
+            "id": id_, "nombre": nombre, "unidad": unidad, "min": lo, "max": hi,
+            "desde": min(serie), "hasta": max(serie), "nota": nota, "empalme": {"modo": "tasa", "con": None}})
+        resultado[id_] = len(serie)
+    guardar_fichas(fichas, os.path.join(raiz, "fuentes.json"))
+    return resultado
+
+
+FUENTES = {"maddison": maddison, "clio": clio, "atlas": atlas, "udape": udape}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in FUENTES:

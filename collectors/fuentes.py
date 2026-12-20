@@ -344,8 +344,67 @@ def _fmi_uno(serie: str, codigo: str) -> list[Obs]:
             raise RuntimeError(f"API nueva: {str(e_nueva)[:120]} | DataMapper: {str(e_vieja)[:120]}")
 
 
+# ---------- FMI: Estadísticas Financieras Internacionales (las del viejo IFS, ahora en varios conjuntos) ----------
+# Consultas chicas a api.imf.org: una serie de Bolivia por pedido (~2-20 KB), como la del WEO. Agregadas el
+# 20-dic-2026 al buscar datos oficiales que el robot pudiera bajar solo. Las tasas son las que el BCB reporta al
+# FMI; el PIB trimestral es el del INE (a precios constantes, sin desestacionalizar).
+FMI_IFS = {
+    "fmi_tasa_interbancaria": ("MFS_IR", "BOL.MMRT_RT_PT_A_PT.M"),     # tasa del mercado monetario (interbancaria)
+    "fmi_tasa_letras": ("MFS_IR", "BOL.GSTBILY_RT_PT_A_PT.M"),         # rendimiento de las letras del Tesoro
+    "fmi_tasa_activa": ("MFS_IR", "BOL.MFS162_RT_PT_A_PT.M"),          # tasa de préstamos (moneda nacional)
+    "fmi_tasa_pasiva": ("MFS_IR", "BOL.MFS135_RT_PT_A_PT.M"),          # tasa de depósitos (moneda nacional)
+    "fmi_pib_trim_crec": ("QNEA", "BOL.B1GQ.Q.NSA.XDC.Q"),             # PIB real trimestral -> variación a 12 meses
+}
+URL_FMI_DATOS = "https://data.imf.org/"
+
+
+def _fecha_periodo(p: str) -> date:
+    """'2026-M09' -> 30-sep-2026; '2025-Q2' -> 30-jun-2025 (último día del período)."""
+    m = re.fullmatch(r"(\d{4})-M(\d{2})", p)
+    if m:
+        return _ultimo_dia(int(m.group(1)), int(m.group(2)))
+    m = re.fullmatch(r"(\d{4})-Q([1-4])", p)
+    if m:
+        return _ultimo_dia(int(m.group(1)), int(m.group(2)) * 3)
+    raise ValueError(f"período del FMI desconocido: {p!r}")
+
+
+def parsear_fmi_ifs(serie: str, cuerpo: str) -> list[Obs]:
+    """SDMX-JSON 3.0 de una sola serie. El PIB trimestral se guarda como variación frente al mismo trimestre del
+    año anterior (el nivel, en bolivianos constantes, no dice nada solo)."""
+    datos = json.loads(cuerpo)["data"]
+    tiempo = next(d for d in datos["structures"][0]["dimensions"]["observation"] if d["id"] == "TIME_PERIOD")
+    periodos = [v.get("value") or v.get("id") for v in tiempo["values"]]
+    valores: dict[date, float] = {}
+    for s in datos["dataSets"][0].get("series", {}).values():
+        for pos, valor in s.get("observations", {}).items():
+            v = valor[0] if isinstance(valor, list) else valor
+            if v not in (None, "", "NaN"):
+                valores[_fecha_periodo(periodos[int(pos)])] = float(v)
+    if not valores:
+        raise ValueError(f"el FMI no trajo datos para {serie}")
+    fuente = f"FMI {FMI_IFS[serie][0]} {FMI_IFS[serie][1]}"
+    if serie == "fmi_pib_trim_crec":
+        out = []
+        for d, v in sorted(valores.items()):
+            antes = valores.get(_ultimo_dia(d.year - 1, d.month))
+            if antes:
+                out.append(Obs(serie, d.isoformat(), round((v / antes - 1) * 100, 2), fuente, URL_FMI_DATOS,
+                               "variación a 12 meses del PIB real trimestral (dato del INE)"))
+        return out
+    return [Obs(serie, d.isoformat(), v, fuente, URL_FMI_DATOS) for d, v in sorted(valores.items())]
+
+
+def _fmi_ifs_uno(serie: str) -> list[Obs]:
+    conjunto, clave = FMI_IFS[serie]
+    url = (f"https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/{conjunto}/+/{clave}"
+           "?dimensionAtObservation=TIME_PERIOD")
+    return parsear_fmi_ifs(serie, _get(url))
+
+
 def fmi() -> list[Obs]:
-    return _por_indicador({s: (lambda s=s, c=c: _fmi_uno(s, c)) for s, c in FMI.items()})
+    return _por_indicador({**{s: (lambda s=s, c=c: _fmi_uno(s, c)) for s, c in FMI.items()},
+                           **{s: (lambda s=s: _fmi_ifs_uno(s)) for s in FMI_IFS}})
 
 
 # ---------- Dólar paralelo/digital: paralelo.bo (API pública, datos CC-BY 4.0) ----------
@@ -570,7 +629,7 @@ def bcb_rin() -> list[Obs]:
 
 # Series que llegan solas. Las demás se cargan a mano (y avisan antes de vencerse).
 SERIES_AUTOMATICAS = ({"tco", "paralelo", "inflacion_12m", "inflacion_mensual", "rin", "rin_brutas", "rin_divisas"}
-                      | set(BM) | set(FMI))
+                      | set(BM) | set(FMI) | set(FMI_IFS))
 
 RECOLECTORES = {"manual": manual, "bcb_tco": bcb_tco, "paralelo": paralelo, "ine_ipc": ine_ipc,
                 "bcb_rin": bcb_rin, "banco_mundial": banco_mundial, "fmi": fmi}

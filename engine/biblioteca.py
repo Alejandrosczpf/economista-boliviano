@@ -144,7 +144,10 @@ INSTITUCIONES = {
     "udape": {"nombre": "Unidad de Análisis de Políticas Sociales y Económicas (UDAPE)", "url": "https://www.udape.gob.bo",
               "licencia": "Sin licencia abierta declarada", "licencia_url": "https://www.udape.gob.bo",
               "dice": "No da una licencia abierta para su Dossier de estadísticas.",
-              "uso": "Cifras sueltas citadas en los episodios, con enlace al cuadro. No transcribimos el Dossier."},
+              "uso": "Seis series anuales copiadas de su Dossier (balance fiscal y primario, cuenta corriente, "
+                     "reservas netas, deuda externa e interna; datos originales del MEFP, el BCB y el INE), para "
+                     "análisis y educación, citando cada cuadro (decisión del 20-dic-2026). Y cifras sueltas en los "
+                     "episodios."},
     "fmi": {"nombre": "Fondo Monetario Internacional (FMI)", "url": "https://www.imf.org",
             "licencia": "Términos de uso del FMI", "licencia_url": "https://www.imf.org/en/About/copyright-and-terms",
             "dice": "«Users may download, extract, copy, create derivative works, publish, distribute, and use Data» "

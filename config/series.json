@@ -549,6 +549,67 @@
    "max_salto_pct": null,
    "frescura_dias": 240,
    "rezago_dias": 120
+  },
+  {
+   "id": "fmi_tasa_interbancaria",
+   "nombre": "Tasa interbancaria en bolivianos, mensual (FMI, dato del BCB)",
+   "unidad": "% anual",
+   "frecuencia": "mensual",
+   "fuente": "FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M",
+   "min": 0,
+   "max": 200,
+   "max_salto_pts": 15,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "fmi_tasa_letras",
+   "nombre": "Rendimiento de las letras del Tesoro, mensual (FMI, dato del BCB)",
+   "unidad": "% anual",
+   "frecuencia": "mensual",
+   "fuente": "FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M",
+   "min": 0,
+   "max": 200,
+   "max_salto_pts": 15,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "fmi_tasa_activa",
+   "nombre": "Tasa de interés de préstamos en bolivianos, mensual (FMI, dato del BCB)",
+   "unidad": "% anual",
+   "frecuencia": "mensual",
+   "fuente": "FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M",
+   "min": 0,
+   "max": 200,
+   "max_salto_pts": 15,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "fmi_tasa_pasiva",
+   "nombre": "Tasa de interés de depósitos en bolivianos, mensual (FMI, dato del BCB)",
+   "unidad": "% anual",
+   "frecuencia": "mensual",
+   "fuente": "FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M",
+   "min": 0,
+   "max": 200,
+   "max_salto_pts": 15,
+   "frescura_dias": 240,
+   "rezago_dias": 120
+  },
+  {
+   "id": "fmi_pib_trim_crec",
+   "nombre": "Crecimiento del PIB real trimestral a 12 meses (FMI, dato del INE)",
+   "unidad": "%",
+   "frecuencia": "trimestral",
+   "fuente": "FMI QNEA BOL.B1GQ.Q.NSA.XDC.Q",
+   "min": -40,
+   "max": 40,
+   "max_salto_pts": 20,
+   "frescura_dias": 620,
+   "rezago_dias": 200,
+   "nota_frescura": "El INE publica el PIB trimestral con más de un año de rezago y el FMI lo recoge después: el 20-dic-2026 el último trimestre disponible era el segundo de 2025. 620 días evita marcarlo vencido por diseño."
   }
  ]
 }

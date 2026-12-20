@@ -94,7 +94,10 @@ def test_toda_cifra_visible_tiene_etiqueta():
     for sid, s in sal["series"].items():
         assert s.get("origen"), sid
     for sid, s in largo_plazo.exportar(SERIES).items():
-        assert s["origen"]["tipo"] == "historico", sid
+        # las series del Dossier de UDAPE son cifras oficiales (MEFP, BCB, INE), no reconstrucciones
+        esperado = ("oficial", "UDAPE ✓") if sid.startswith("udape_") else ("historico", None)
+        assert s["origen"]["tipo"] == esperado[0], sid
+        assert esperado[1] in (None, s["origen"]["etiqueta"]), sid
     # guardar no toca los episodios originales (la huella de Novedades no debe cambiar)
     assert all("origen" not in c for ep in eps for c in ep.get("cifras", []))
 

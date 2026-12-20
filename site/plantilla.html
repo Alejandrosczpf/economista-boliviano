@@ -1936,6 +1936,9 @@ const SERIES_LINEA = [
   ['clio_estano','Producción de estaño'], ['atlas_part_gas','Gas en las exportaciones'], ['atlas_part_minerales','Minerales en las exportaciones'],
   ['clio_tc_usd','Tipo de cambio'], ['clio_deuda_pib','Deuda del gobierno'], ['clio_polity2','Democracia (Polity2)'],
   ['clio_esperanza_vida','Esperanza de vida'], ['maddison_poblacion','Población'],
+  ['udape_balance_spnf','Déficit fiscal (UDAPE)'], ['udape_balance_primario','Déficit primario (UDAPE)'],
+  ['udape_cuenta_corriente','Cuenta corriente (UDAPE)'], ['udape_rin','Reservas netas a fin de año (UDAPE)'],
+  ['udape_deuda_externa','Deuda pública externa (UDAPE)'], ['udape_deuda_interna','Deuda interna del Tesoro (UDAPE)'],
 ];
 let HIST = null, serieLinea = 'maddison_pib_pc';
 const historico = () => HIST ||= fetch('historico.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })

@@ -285,6 +285,29 @@ Pedido del usuario: la aplicación trabaja solo con datos reales; buscar fuentes
   decisión del usuario), IFS del FMI (descarga automatizada masiva solo con permiso). Sustituto que queda, documentado:
   en la prueba con la historia, el crecimiento observado reemplaza a la proyección del PIB.
 
+**Segunda parte (20-dic-2026), pedido del usuario:** juntar el EMBI real desde muchas fuentes (aunque no sean
+oficiales: el número es real y el uso es análisis y educación) y copiar las series del INE, el BCB y UDAPE.
+- **EMBI:** 27 cifras nuevas con fecha, fuente y enlace en `data/manual/entradas.csv` (35 en total, de 2017 a 2026):
+  mínimo histórico 38 (9-mar-2017), 249 (abr-2019), 275 (feb-2020), cierres de 2021 (412), 2022 (563), 2023 (2.233) y
+  2024 (2.087), el cruce de 1.000 (15-mar-2023), el tramo de 2024 (1.701 a 2.318) y 2026 (688 máximo, 325 mínimo, 415 al
+  17-ago). Leídas en Bloomberg Línea, El Deber, Visión 360, Datápolis, Economy, La Razón y La Nación; cada fila dice
+  "JP Morgan (EMBI) vía <medio>". Discrepancias anotadas en la fila (cierre 2022: 563 vs 463; máximo 2024: 2.328 el
+  4-sep vs 2.318 el 10-sep). Una aprobación en `aprobados.csv` (249 tras el mínimo de 38) evita la cuarentena en cadena.
+  Quedan sin fecha exacta y por eso fuera: 284 (2012), 461 (2020), 2.242 (abr-2025), 673 (cierre 2025, página caída).
+- **UDAPE (con datos del MEFP, BCB e INE):** el Dossier tiene una API pública de catálogo
+  (`bdossier.udape.gob.bo/api/cuadrossa`, 705 cuadros) y cada cuadro en .ods. `python -m collectors.historico udape`
+  copia 6 series anuales a `data/historico/udape_*.csv`: balance fiscal y primario del SPNF (% del PIB, 1990-2025),
+  cuenta corriente (% del PIB, 1980-2025), RIN a fin de año (1980-2025), deuda pública externa (1995-2025) e interna del
+  TGN (1993-2025). Están en la línea de tiempo y en la Biblioteca con la etiqueta "UDAPE ✓" y su licencia ("sin
+  licencia abierta, derechos reservados; copiadas para análisis y educación"). Control: el balance fiscal coincide con
+  el FMI WEO al decimal en 2019-2024. Diferencia anotada: RIN 2025 3.713 (Dossier) vs 2.972 (planilla mensual del BCB).
+  El INE ya publicó el PIB con base 2017 (2017-2025): desde 2017 el déficit se divide por el PIB nuevo.
+- **FMI IFS (sí se pudo, con consultas chicas):** api.imf.org responde una serie por pedido. El robot baja ahora 4 tasas
+  mensuales (interbancaria, letras del Tesoro, préstamos y depósitos en bolivianos, desde 1987-1995 hasta sep-2026) y el
+  crecimiento del PIB real trimestral a 12 meses (2018-2025 T2, dato del INE): `fmi_tasa_*` y `fmi_pib_trim_crec`.
+- **Efecto en el índice:** el de hoy no cambia (43,5). La reconstrucción de fines de jul a mediados de ago-2026 baja de
+  "alerta" a "vigilancia" porque ahora se conoce el mínimo de 325 del 21-jul (antes la última cifra era 639 de mayo).
+
 ### Sesión 25: ¿hay un modelo matemático mejor? ✅ (14-dic-2026)
 
 **Por qué:** el usuario preguntó cuántos modelos matemáticos hay para "tomar un valor acertado". La investigación

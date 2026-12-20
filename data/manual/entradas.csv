@@ -17,3 +17,30 @@ pib_proy_bm,2026-06-11,-3.2,Banco Mundial vía eju.tv (La Razón),https://eju.tv
 pib_proy_bm,2026-10-07,-2.8,Banco Mundial vía Correo del Sur,https://correodelsur.com/economia/20261007/bm-bolivia-decrecera-2-8.html,"Panorama económico de América Latina y el Caribe, octubre; fecha de la nota"
 deficit_fiscal,2025-12-31,11.0,MEFP/FMI,,cifra registrada en el documento base
 base_monetaria_var_acum,2026-10-31,-5792,BCB Programa Monetario oct-2026,https://www.bcb.gob.bo/webdocs/programamonetario/Programa_Monetario_Octubre_2026.pdf,enero-octubre
+embi,2017-03-09,38,JP Morgan (EMBI) vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/riesgo-pais-mejora-en-bolivia-pero-sigue-entre-los-mas-altos-de-latinoamerica-asi-esta-el-podio-regional/,mínimo histórico de la serie; nota del 19-ago-2026
+embi,2019-04-29,249,JP Morgan (EMBI) vía La Nación (Argentina),https://www.lanacion.com.ar/economia/el-riesgo-pais-era-macri-que-esta-nid2199891/,comparación regional del día de la nota; fecha inferida de la publicación
+embi,2020-02-19,275,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,economy.com.bo fecha la misma cifra el 10-feb-2020
+embi,2021-12-31,412,JP Morgan (EMBI) vía Visión 360,https://www.vision360.bo/noticias/2024/07/19/8468-el-indice-de-riesgo-pais-de-bolivia-escala-a-2096-puntos-basicos,cierre de 2021
+embi,2022-12-30,563,JP Morgan (EMBI) vía El Deber,https://eldeber.com.bo/edicion-impresa/caida-de-los-bonos-soberanos-de-bolivia-hace-subir-el-riesgo-pais_349411,"cierre de 2022; Visión 360 dice 463, pero el 564 del primer día hábil de 2023 respalda 563"
+embi,2023-01-03,564,JP Morgan (EMBI) vía Bloomberg Línea,https://www.bloomberglinea.com/2023/03/15/riesgo-pais-de-bolivia-supera-1000-puntos-y-agudiza-la-tension-por-las-reservas/,primera jornada hábil de 2023
+embi,2023-03-15,1033,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,primera vez sobre 1.000 puntos (rebaja de Fitch del 14-mar)
+embi,2023-11-29,2046,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,
+embi,2023-12-01,2092,JP Morgan (EMBI) vía El Deber,https://eldeber.com.bo/edicion-impresa/caida-de-los-bonos-soberanos-de-bolivia-hace-subir-el-riesgo-pais_349411,año inferido de la fecha de la nota (5-dic-2023)
+embi,2023-12-29,2233,JP Morgan (EMBI) vía Visión 360,https://www.vision360.bo/noticias/2024/07/19/8468-el-indice-de-riesgo-pais-de-bolivia-escala-a-2096-puntos-basicos,cierre de 2023
+embi,2024-01-02,2121,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,inicio de 2024 (primer día hábil)
+embi,2024-03-05,1701,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,mínimo de 2024
+embi,2024-06-27,2082,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,día siguiente a la toma militar del 26-jun
+embi,2024-07-01,2056,JP Morgan (EMBI) vía Visión 360,https://www.vision360.bo/noticias/2024/07/19/8468-el-indice-de-riesgo-pais-de-bolivia-escala-a-2096-puntos-basicos,
+embi,2024-07-10,2059,JP Morgan (EMBI) vía Visión 360,https://www.vision360.bo/noticias/2024/07/19/8468-el-indice-de-riesgo-pais-de-bolivia-escala-a-2096-puntos-basicos,
+embi,2024-07-11,2097,JP Morgan (EMBI) vía Visión 360,https://www.vision360.bo/noticias/2024/07/19/8468-el-indice-de-riesgo-pais-de-bolivia-escala-a-2096-puntos-basicos,
+embi,2024-07-17,2096,JP Morgan (EMBI) vía Visión 360,https://www.vision360.bo/noticias/2024/07/19/8468-el-indice-de-riesgo-pais-de-bolivia-escala-a-2096-puntos-basicos,
+embi,2024-09-10,2318,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,Datápolis lo da como máximo de 2024; Bloomberg Línea da 2.328 el 4-sep
+embi,2024-12-31,2087,JP Morgan (EMBI) vía Datápolis (L. F. Romero),https://www.datapolis.bo/opinion/riesgo-pais-de-bolivia-crecio-635-en-cinco-anos,cierre de 2024
+embi,2025-02-17,2024,JP Morgan (EMBI) vía El Deber,https://eldeber.com.bo/economia/riesgo-pais-para-invertir-en-bolivia-crecio-un-635-en-solo-cinco-anos_504417,
+embi,2025-02-19,2021,JP Morgan (EMBI) vía Economy,https://www.economy.com.bo/articulo/economia/riesgo-pais-bolivia-desafio-inversion-estabilidad-afirman-expertos/20250221085725017176.html,
+embi,2026-01-23,572,JP Morgan (EMBI) vía El Deber,https://eldeber.com.bo/economia/significa-caida-riesgo-pais-bolivia-2-242-572-puntos-nueve-meses_1769706291,primera vez bajo 600
+embi,2026-02-27,688,JP Morgan (EMBI) vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/riesgo-pais-mejora-en-bolivia-pero-sigue-entre-los-mas-altos-de-latinoamerica-asi-esta-el-podio-regional/,máximo de 2026 hasta el 17-ago
+embi,2026-05-01,408,JP Morgan (EMBI) vía La Razón,https://larazon.bo/economia-y-empresa/2026/06/14/bolivia-registra-el-segundo-mayor-riesgo-soberano-de-la-region/,inicio de mayo (primer día del mes)
+embi,2026-05-29,576,JP Morgan (EMBI) vía La Razón,https://larazon.bo/economia-y-empresa/2026/06/14/bolivia-registra-el-segundo-mayor-riesgo-soberano-de-la-region/,cierre de mayo
+embi,2026-07-21,325,JP Morgan (EMBI) vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/riesgo-pais-mejora-en-bolivia-pero-sigue-entre-los-mas-altos-de-latinoamerica-asi-esta-el-podio-regional/,mínimo de 2026 hasta el 17-ago
+embi,2026-08-17,415,JP Morgan (EMBI) vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/riesgo-pais-mejora-en-bolivia-pero-sigue-entre-los-mas-altos-de-latinoamerica-asi-esta-el-podio-regional/,nivel actual de la nota (serie analizada hasta el 17-ago)

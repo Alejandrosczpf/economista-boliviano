@@ -413,6 +413,126 @@
    },
    "desde": 1900,
    "hasta": 2022
+  },
+  {
+   "fuente": "UDAPE",
+   "cita": "UDAPE, Dossier de Estadísticas Sociales y Económicas: cuadro c01030101 \"Operaciones consolidadas del sector público no financiero (En millones de bolivianos) (1990 - 2025)\" (actualizado 2026-10-23); cuadro c01010109 \"Producto interno bruto por tipo de gasto (En miles de bolivianos) (1980 - 2024)\" (actualizado 2026-10-18); cuadro c01010116 \"Producto interno bruto por el enfoque del gasto (Base Ref. 2017) (En millones de bolivianos corrientes) (2017-2025)\" (actualizado 2026-10-23). Dato original: MEFP; PIB del INE",
+   "licencia": "Sin licencia abierta declarada (derechos reservados): cifras oficiales copiadas para análisis y educación, citando a UDAPE y a la institución que produce el dato",
+   "licencia_url": "https://dossier.udape.gob.bo/",
+   "url_descarga": "https://dossier.udape.gob.bo/assets/files/c01030101.ods",
+   "descargado": "2026-12-20",
+   "id": "udape_balance_primario",
+   "nombre": "Balance primario del sector público (SPNF)",
+   "unidad": "% del PIB",
+   "min": -40,
+   "max": 20,
+   "desde": 1990,
+   "hasta": 2025,
+   "nota": "El balance fiscal sin contar los intereses de la deuda: muestra si el Estado gasta más de lo que recauda antes de pagar a sus acreedores. Mismo PIB que el balance global.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "UDAPE",
+   "cita": "UDAPE, Dossier de Estadísticas Sociales y Económicas: cuadro c01030101 \"Operaciones consolidadas del sector público no financiero (En millones de bolivianos) (1990 - 2025)\" (actualizado 2026-10-23); cuadro c01010109 \"Producto interno bruto por tipo de gasto (En miles de bolivianos) (1980 - 2024)\" (actualizado 2026-10-18); cuadro c01010116 \"Producto interno bruto por el enfoque del gasto (Base Ref. 2017) (En millones de bolivianos corrientes) (2017-2025)\" (actualizado 2026-10-23). Dato original: MEFP; PIB del INE",
+   "licencia": "Sin licencia abierta declarada (derechos reservados): cifras oficiales copiadas para análisis y educación, citando a UDAPE y a la institución que produce el dato",
+   "licencia_url": "https://dossier.udape.gob.bo/",
+   "url_descarga": "https://dossier.udape.gob.bo/assets/files/c01030101.ods",
+   "descargado": "2026-12-20",
+   "id": "udape_balance_spnf",
+   "nombre": "Balance fiscal del sector público (SPNF)",
+   "unidad": "% del PIB",
+   "min": -40,
+   "max": 20,
+   "desde": 1990,
+   "hasta": 2025,
+   "nota": "Superávit (+) o déficit (-) global del sector público no financiero, dividido por el PIB nominal. El PIB es el de base 1990 hasta 2016 y el de base 2017 desde 2017: el INE cambió de base y el PIB nuevo es más grande, así que desde 2017 el mismo déficit en bolivianos pesa algo menos. El último año es preliminar.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "UDAPE",
+   "cita": "UDAPE, Dossier de Estadísticas Sociales y Económicas: cuadro c01020502 \"Balanza de pagos (En porcentaje del PIB) (1980 - 2025)\" (actualizado 2026-09-30). Dato original: BCB",
+   "licencia": "Sin licencia abierta declarada (derechos reservados): cifras oficiales copiadas para análisis y educación, citando a UDAPE y a la institución que produce el dato",
+   "licencia_url": "https://dossier.udape.gob.bo/",
+   "url_descarga": "https://dossier.udape.gob.bo/assets/files/c01020502.ods",
+   "descargado": "2026-12-20",
+   "id": "udape_cuenta_corriente",
+   "nombre": "Cuenta corriente de la balanza de pagos",
+   "unidad": "% del PIB",
+   "min": -40,
+   "max": 40,
+   "desde": 1980,
+   "hasta": 2025,
+   "nota": "Lo que el país gana del exterior (exportaciones, remesas, renta) menos lo que paga. Negativa = el país gasta en el exterior más de lo que gana.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "UDAPE",
+   "cita": "UDAPE, Dossier de Estadísticas Sociales y Económicas: cuadro c01020401 \"Deuda pública externa de mediano y largo plazo según acreedor (En millones de dólares) (1996 - 2025)\" (actualizado 2026-09-30). Dato original: BCB",
+   "licencia": "Sin licencia abierta declarada (derechos reservados): cifras oficiales copiadas para análisis y educación, citando a UDAPE y a la institución que produce el dato",
+   "licencia_url": "https://dossier.udape.gob.bo/",
+   "url_descarga": "https://dossier.udape.gob.bo/assets/files/c01020401.ods",
+   "descargado": "2026-12-20",
+   "id": "udape_deuda_externa",
+   "nombre": "Deuda pública externa (fin de año)",
+   "unidad": "millones de USD",
+   "min": 0,
+   "max": 50000,
+   "desde": 1995,
+   "hasta": 2025,
+   "nota": "Saldo adeudado al 31 de diciembre de la deuda pública externa de mediano y largo plazo.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "UDAPE",
+   "cita": "UDAPE, Dossier de Estadísticas Sociales y Económicas: cuadro c01030901 \"Stock de la deuda pública interna del tesoro general de la nación (En millones de dólares) (1993 - 2025)\" (actualizado 2026-10-23). Dato original: MEFP",
+   "licencia": "Sin licencia abierta declarada (derechos reservados): cifras oficiales copiadas para análisis y educación, citando a UDAPE y a la institución que produce el dato",
+   "licencia_url": "https://dossier.udape.gob.bo/",
+   "url_descarga": "https://dossier.udape.gob.bo/assets/files/c01030901.ods",
+   "descargado": "2026-12-20",
+   "id": "udape_deuda_interna",
+   "nombre": "Deuda interna del Tesoro (fin de año)",
+   "unidad": "millones de USD",
+   "min": 0,
+   "max": 100000,
+   "desde": 1993,
+   "hasta": 2025,
+   "nota": "Saldo de la deuda interna del Tesoro General de la Nación con el BCB y con el sector privado (AFP, bonos, letras), expresado en dólares.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
+  },
+  {
+   "fuente": "UDAPE",
+   "cita": "UDAPE, Dossier de Estadísticas Sociales y Económicas: cuadro c01020302 \"Reservas internacionales del banco central de bolivia (En millones de dólares) (1980 - 2025)\" (actualizado 2026-09-30). Dato original: BCB",
+   "licencia": "Sin licencia abierta declarada (derechos reservados): cifras oficiales copiadas para análisis y educación, citando a UDAPE y a la institución que produce el dato",
+   "licencia_url": "https://dossier.udape.gob.bo/",
+   "url_descarga": "https://dossier.udape.gob.bo/assets/files/c01020302.ods",
+   "descargado": "2026-12-20",
+   "id": "udape_rin",
+   "nombre": "Reservas internacionales netas del BCB (fin de año)",
+   "unidad": "millones de USD",
+   "min": -2000,
+   "max": 30000,
+   "desde": 1980,
+   "hasta": 2025,
+   "nota": "Saldo al 31 de diciembre: reservas brutas menos obligaciones de corto plazo con el exterior, según el Dossier. Ojo: para 2025 el Dossier da 3.713 millones (casi igual a las brutas), pero la planilla mensual del BCB que usa la pantalla Hoy da 2.972 millones de RIN a diciembre de 2025. Ninguna de las dos fuentes explica la diferencia; se muestran ambas tal cual.",
+   "empalme": {
+    "modo": "tasa",
+    "con": null
+   }
   }
  ]
 }
