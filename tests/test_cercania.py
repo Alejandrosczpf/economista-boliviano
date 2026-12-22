@@ -55,3 +55,16 @@ def test_la_ficha_trae_los_hechos_a_un_paso():
     ids = {h["id"] for h in construir(pul, {})["hechos"]}
     assert {"distancia_brecha_peor", "umbral_brecha_peor", "indice_si_brecha_peor"} <= ids
     assert "distancia_embi_peor" not in ids          # lo que no está cerca no entra
+
+
+def test_los_hechos_a_un_paso_llevan_su_unidad():
+    # 22-dic-2026: el informe decía "a 94,00 de pasar a verde", sin unidad
+    pul = dict(PUL, a_un_paso=calcular(PUL), semana=None)
+    txt = {h["id"]: h["texto"] for h in construir(pul, {})["hechos"]}
+    assert "puntos porcentuales de pasar a amarillo" in txt["distancia_brecha_peor"]
+    assert txt["umbral_brecha_peor"].startswith("umbral de amarillo: 3,00 %")
+    pb = [r for r in calcular(PUL) if r["unidad"] == "puntos básicos"]
+    cerca = dict(PUL, a_un_paso=[dict(r, cerca=True) for r in pb], semana=None)
+    txt = {h["id"]: h["texto"] for h in construir(cerca, {})["hechos"]}
+    d = next(v for k, v in txt.items() if k.startswith("distancia_embi"))
+    assert "puntos básicos de pasar" in d and ",00" not in d

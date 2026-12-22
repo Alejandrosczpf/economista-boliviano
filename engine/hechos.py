@@ -65,13 +65,19 @@ def construir(pul: dict, series: dict) -> dict:
         ultimo(sid, sid, f"proyección del {quien}", "%", CLAVES["pib_proy"] + [quien.lower()])
 
     # a un paso de cambiar: la distancia al umbral, el umbral y el índice si cambiara (solo los cercanos)
+    # con unidad, como en la página «Hoy» (22-dic-2026: el informe decía "a 94,00 de pasar", sin unidad):
+    # la distancia entre dos porcentajes va en puntos porcentuales; el riesgo país, en puntos básicos sin decimales
     for r in pul.get("a_un_paso") or []:
         if not r["cerca"]:
             continue
         clave = f"{r['id']}_{r['direccion']}"
+        u = r.get("unidad") or ""
+        dec = 0 if u == "puntos básicos" else 2
+        u_dist = " puntos porcentuales" if u in ("%", "% del PIB", "% del total") else (f" {u}" if u else "")
         H.append(_h(f"distancia_{clave}", r["distancia"],
-                    f"a {es(r['distancia'], 2)} de pasar a {r['pasaria_a']} ({r['titulo'].lower()})", CLAVES[r["id"]]))
-        H.append(_h(f"umbral_{clave}", r["umbral"], f"umbral de {r['pasaria_a']}: {es(r['umbral'], 2)} ({r['titulo'].lower()})",
+                    f"a {es(r['distancia'], dec)}{u_dist} de pasar a {r['pasaria_a']} ({r['titulo'].lower()})", CLAVES[r["id"]]))
+        H.append(_h(f"umbral_{clave}", r["umbral"],
+                    f"umbral de {r['pasaria_a']}: {es(r['umbral'], dec)}{' ' + u if u else ''} ({r['titulo'].lower()})",
                     CLAVES[r["id"]] + ["umbral"]))
         H.append(_h(f"indice_si_{clave}", r["indice_si_cambia"],
                     f"el índice pasaría a {es(r['indice_si_cambia'], 1)} si {r['titulo'].lower()} pasara a {r['pasaria_a']}",
