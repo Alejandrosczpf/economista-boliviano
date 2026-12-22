@@ -72,7 +72,33 @@ def leer(carpeta: str = CARPETA) -> dict | None:
     comercio = [(int(r["anio"]), r["socio"], float(r["exportaciones"]), float(r["importaciones"])) for r in filas("comercio.csv")]
     with open(os.path.join(carpeta, "fuentes.json"), encoding="utf-8") as f:
         fichas = json.load(f)
-    return {"precios": precios, "crecimiento": crec, "comercio": comercio, "fichas": fichas}
+    mensual: dict[str, dict[str, float]] = {}
+    if os.path.exists(os.path.join(carpeta, "precios_mensual.csv")):
+        for r in filas("precios_mensual.csv"):
+            mensual.setdefault(r["serie"], {})[r["mes"]] = float(r["valor"])
+    return {"precios": precios, "crecimiento": crec, "comercio": comercio, "fichas": fichas, "mensual": mensual}
+
+
+MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+            "noviembre", "diciembre"]
+
+
+def anio_parcial(mensual: dict[str, float], anual: dict[int, float]) -> dict | None:
+    """Promedio del año que todavía no tiene precio anual, con los meses ya publicados (22-dic-2026, pedido del
+    usuario). Es una OBSERVACIÓN: se muestra marcada como parcial y no entra en ningún cálculo de incidencia."""
+    if not mensual:
+        return None
+    anio = max(int(m[:4]) for m in mensual)
+    if anual and anio <= max(anual):
+        return None
+    meses = sorted(m for m in mensual if int(m[:4]) == anio)
+    hay = [int(m[5:]) for m in meses]
+    faltan = [MESES_ES[i - 1] for i in range(1, 13) if i not in hay]
+    return {"anio": anio, "valor": round(sum(mensual[m] for m in meses) / len(meses), 4), "meses": len(meses),
+            "desde": meses[0], "hasta": meses[-1], "faltan": faltan,
+            "nota": f"Promedio de {MESES_ES[hay[0] - 1]} a {MESES_ES[hay[-1] - 1]} de {anio}"
+                    + (f"; {'falta' if len(faltan) == 1 else 'faltan'} {' y '.join([', '.join(faltan[:-1]), faltan[-1]] if len(faltan) > 1 else faltan)}" if faltan else "")
+                    + ". Puede cambiar cuando se publiquen los meses que faltan."}
 
 
 # ---------- cálculos ----------
@@ -390,7 +416,8 @@ def guardar(series: dict, eps: list[dict], ruta: str = SALIDA, informe_ruta: str
         "precios": {f"precio_{k}": dict({c: fichas.get(f"precio_{k}", {}).get(c) for c in ("nombre", "unidad", "fuente", "licencia")},
                                        origen={"tipo": "internacional", "etiqueta": "Banco Mundial",
                                                "texto": "Organismo internacional: precios del Pink Sheet del Banco Mundial."},
-                                       puntos=[[a, v] for a, v in sorted(s.items())])
+                                       puntos=[[a, v] for a, v in sorted(s.items())],
+                                       parcial=anio_parcial(datos.get("mensual", {}).get(k, {}), s))
                     for k, s in datos["precios"].items()},
         "participacion_exportaciones": {"nombres": {iso: CM.SOCIOS.get(iso, iso) for iso in elegidos}, "series": serie_part},
         "sucesos": sucesos,

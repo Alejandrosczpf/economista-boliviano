@@ -1,4 +1,4 @@
-"""Bolivia y el mundo (sesión 23): datos que se bajan a mano, de vez en cuando. `python -m collectors.mundo [todo|precios|comercio|socios]`.
+"""Bolivia y el mundo (sesión 23): datos que se bajan a mano, de vez en cuando. `python -m collectors.mundo [todo|precios|mensual|comercio|socios]`.
 
 Tres fuentes, todas con licencia abierta comprobada:
 - precios: Pink Sheet del Banco Mundial (Commodity Markets, precios anuales nominales en dólares desde 1960). La página
@@ -29,6 +29,11 @@ CARPETA = os.path.join(RAIZ, "data", "mundo")
 URL_PINK = ("https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/"
             "CMO-Historical-Data-Annual.xlsx")
 PAGINA_PINK = "https://www.worldbank.org/en/research/commodity-markets"
+# Precios mensuales (22-dic-2026, pedido del usuario: ver 2026 aunque el año no termine). Se guardan aparte, en
+# precios_mensual.csv: el promedio de un año incompleto se muestra como observación parcial y NO entra en los cálculos
+# de incidencia, que usan años completos.
+URL_PINK_MENSUAL = URL_PINK.replace("CMO-Historical-Data-Annual.xlsx", "CMO-Historical-Data-Monthly.xlsx")
+MESES_GUARDADOS = 36
 # materias primas candidatas (fijadas antes de calcular): las que el plan nombra y el plomo, que Bolivia también exporta.
 # columna del Pink Sheet -> (id, nombre, unidad, grupo de exportación del Atlas para medir su peso)
 PRECIOS = {
@@ -91,6 +96,41 @@ def parsear_pink(datos: bytes) -> dict[str, dict[int, float]]:
             except ValueError:
                 pass
     return out
+
+
+def parsear_pink_mensual(datos: bytes) -> dict[str, dict[str, float]]:
+    """Hoja "Monthly Prices": filas "2026M11" → {id: {"2026-11": valor}}."""
+    filas = leer_xlsx(datos, ("Monthly Prices",))["Monthly Prices"]
+    i = next(k for k, f in enumerate(filas) if "Crude oil, average" in f.values())
+    cab = {v.strip(): c for c, v in filas[i].items()}
+    faltan = [n for n in PRECIOS if n not in cab]
+    if faltan:
+        raise ValueError(f"el Pink Sheet mensual ya no trae: {faltan}")
+    out = {id_: {} for id_, *_ in PRECIOS.values()}
+    for f in filas[i + 1:]:
+        a = f.get("A", "").strip()
+        if len(a) != 7 or a[4] != "M" or not (a[:4] + a[5:]).isdigit():
+            continue
+        mes = f"{a[:4]}-{a[5:]}"
+        for col, (id_, *_) in PRECIOS.items():
+            try:
+                out[id_][mes] = round(float(f.get(cab[col], "").strip()), 4)
+            except ValueError:
+                pass
+    return out
+
+
+def precios_mensuales(archivo: str | None = None, url: str | None = None) -> dict:
+    datos = open(archivo, "rb").read() if archivo else _get(url or URL_PINK_MENSUAL, binario=True)
+    series = parsear_pink_mensual(datos)
+    filas = [[id_, m, v] for id_, s in series.items() for m, v in sorted(s.items())[-MESES_GUARDADOS:]]
+    _escribir("precios_mensual.csv", ["serie", "mes", "valor"], filas)
+    _fichas({"precios_mensual": {"nombre": "Precios mensuales de las mismas materias primas (últimos 36 meses)",
+                                 "fuente": "Banco Mundial, Commodity Price Data (The Pink Sheet), precios mensuales nominales",
+                                 "url": PAGINA_PINK, "licencia": "CC BY 4.0",
+                                 "licencia_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+                                 "descargado": date.today().isoformat()}})
+    return {k: len(v) for k, v in series.items()}
 
 
 def precios(archivo: str | None = None, url: str | None = None) -> dict:
@@ -163,6 +203,9 @@ if __name__ == "__main__":
     if que in ("todo", "precios"):
         print("precios:", precios(arg if que == "precios" and arg and os.path.exists(arg) else None,
                                   arg if que == "precios" and arg and arg.startswith("http") else None))
+    if que in ("todo", "mensual"):
+        print("precios mensuales:", precios_mensuales(arg if que == "mensual" and arg and os.path.exists(arg) else None,
+                                                      arg if que == "mensual" and arg and arg.startswith("http") else None))
     if que in ("todo", "comercio"):
         print("comercio:", comercio(arg if que == "comercio" else None))
     if que in ("todo", "socios"):

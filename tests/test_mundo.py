@@ -166,3 +166,24 @@ def test_la_vista_ya_no_es_proxima():
     from engine import navegacion
     assert "mostrarMundo" in PLANTILLA and "mundo:" not in PLANTILLA.split("const PROXIMAS = {")[1].split("}")[0]
     assert all(s is None for k, _, _, s in navegacion.PRINCIPALES if k == "mundo")
+
+
+def test_anio_parcial_de_los_precios():
+    # 22-dic-2026: el año sin precio anual se muestra con los meses publicados, marcado como parcial
+    from engine.mundo import anio_parcial
+    mensual = {"2025-12": 60.0, "2026-01": 60.0, "2026-02": 70.0, "2026-03": 80.0}
+    p = anio_parcial(mensual, {2024: 80.0, 2025: 69.0})
+    assert p["anio"] == 2026 and p["valor"] == 70.0 and p["meses"] == 3 and p["hasta"] == "2026-03"
+    assert p["faltan"][0] == "abril" and len(p["faltan"]) == 9 and "faltan abril" in p["nota"]
+    uno = anio_parcial({f"2026-{m:02d}": 1.0 for m in range(1, 12)}, {2025: 1.0})
+    assert "falta diciembre" in uno["nota"]
+    assert anio_parcial(mensual, {2026: 70.0}) is None          # si ya hay precio anual, no hay parcial
+    assert anio_parcial({}, {2025: 1.0}) is None
+
+
+def test_el_parcial_no_entra_en_la_incidencia():
+    import json as J
+    import os
+    M = J.load(open(os.path.join(os.path.dirname(__file__), "..", "site", "mundo.json"), encoding="utf-8"))
+    p = M["precios"]["precio_petroleo"]
+    assert all(a < p["parcial"]["anio"] for a, _ in p["puntos"]) if p.get("parcial") else True

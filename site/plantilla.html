@@ -1421,10 +1421,12 @@ function mostrarEpisodios(){
 function graficoAnual(el, s, a0, a1, b0, b1, titulo, rotulo){
   const pts = s.puntos.filter(p=>p[0]>=a0 && p[0]<=a1);
   if (pts.length < 2) { el.remove(); return; }
-  const vs = pts.map(p=>p[1]), pos = vs.every(v=>v>0), lg = pos && Math.max(...vs)/Math.min(...vs) > 1000;
+  // año todavía incompleto (precios de 2026 con los meses publicados): punto hueco con línea punteada, marcado "parcial"
+  const par = s.parcial && s.parcial.anio > pts[pts.length-1][0] && s.parcial.anio <= a1 ? s.parcial : null;
+  const vs = pts.map(p=>p[1]).concat(par ? [par.valor] : []), pos = vs.every(v=>v>0), lg = pos && Math.max(...vs)/Math.min(...vs) > 1000;
   const f = v => lg ? Math.log10(v) : v;
   const W = anchoUtil(el), H = W<500 ? 200 : 230, ml = 64, mr = 14, mt = 14, mb = 26;
-  const x0 = pts[0][0], x1 = pts[pts.length-1][0];
+  const x0 = pts[0][0], x1 = par ? par.anio : pts[pts.length-1][0];
   let y0 = Math.min(...vs.map(f)), y1 = Math.max(...vs.map(f));
   if (!lg && y0>0 && y0 < (y1-y0)*0.6) y0 = 0;  // empezar en cero cuando no aplasta la forma
   const pad = (y1-y0)*0.08 || 1; y1 += pad; if (y0!==0) y0 -= pad;
@@ -1443,18 +1445,24 @@ function graficoAnual(el, s, a0, a1, b0, b1, titulo, rotulo){
     <g class="axis">${yt.map(v=>`<text x="${ml-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${grande(v)}</text>`).join('')}
       ${xt.map(a=>`<text x="${X(a).toFixed(1)}" y="${H-8}" text-anchor="middle">${a}</text>`).join('')}</g>
     <path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>
+    ${par ? (()=>{ const u = pts[pts.length-1], px = X(par.anio), py = Y(par.valor);
+      return `<line x1="${X(u[0]).toFixed(1)}" y1="${Y(u[1]).toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="var(--series-1)" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="var(--surface-1)" stroke="var(--series-1)" stroke-width="2"/>
+      <text x="${(px-7).toFixed(1)}" y="${(py-9).toFixed(1)}" text-anchor="end" style="font-size:11px;fill:var(--text-secondary)">${par.anio} parcial</text>`; })() : ''}
     ${pts.length<=45 ? pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.2"/>`).join('') : ''}
     <line class="xh" y1="${mt}" y2="${H-mb}" stroke="var(--text-muted)" stroke-dasharray="3 3" style="display:none"/>
     <rect class="hit" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
   el.innerHTML = `<h3>${esc(titulo)}</h3><div class="sub">${esc(s.unidad)} · fuente: ${esc(s.fuente)} ${chipOrigen(s.origen)}${lg?' · escala logarítmica: cada línea multiplica por 10':''}</div>${svg}
-    <details style="margin-top:8px"><summary>Ver los datos (${pts.length} años)</summary><table><thead><tr><th>Año</th><th>${esc(s.nombre)}</th></tr></thead>
-    <tbody>${pts.slice().reverse().map(p=>`<tr><td>${p[0]}</td><td class="n">${grande(p[1])}</td></tr>`).join('')}</tbody></table></details>`;
+    ${par ? `<p class="nota" style="margin:4px 0 0">○ <b>${par.anio}, observación parcial: ${grande(par.valor)} ${esc(s.unidad)}.</b> ${esc(par.nota)}</p>` : ''}
+    <details style="margin-top:8px"><summary>Ver los datos (${pts.length + (par?1:0)} años)</summary><table><thead><tr><th>Año</th><th>${esc(s.nombre)}</th></tr></thead>
+    <tbody>${par ? `<tr><td>${par.anio} (parcial, ${par.meses} meses)</td><td class="n">${grande(par.valor)}</td></tr>` : ''}${pts.slice().reverse().map(p=>`<tr><td>${p[0]}</td><td class="n">${grande(p[1])}</td></tr>`).join('')}</tbody></table></details>`;
   const sv = el.querySelector('svg'), hit = sv.querySelector('.hit'), ln = sv.querySelector('.xh');
   alPasar(hit, e=>{
     const b = sv.getBoundingClientRect(), av = x0+((e.clientX-b.left)*W/b.width-ml)/(W-ml-mr)*(x1-x0);
-    const p = pts.reduce((a,q)=>Math.abs(q[0]-av)<Math.abs(a[0]-av)?q:a);
+    const todos = par ? pts.concat([[par.anio, par.valor, true]]) : pts;
+    const p = todos.reduce((a,q)=>Math.abs(q[0]-av)<Math.abs(a[0]-av)?q:a);
     ln.setAttribute('x1',X(p[0])); ln.setAttribute('x2',X(p[0])); ln.style.display='';
-    mostrarTip(e, `<b>${p[0]}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}`);
+    mostrarTip(e, `<b>${p[0]}${p[2] ? ' (parcial)' : ''}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}${p[2] ? `<br><span style="color:var(--text-muted)">${esc(par.nota)}</span>` : ''}`);
   }, ()=>{ ocultarTip(); ln.style.display='none'; }, titulo);
 }
 
@@ -1735,10 +1743,17 @@ async function mostrarMundo(){
       <p class="sub solo-aprendiz-inline">Todas entran: las que no "se mueven" con las exportaciones (punto hueco) entran porque su grupo pesa en lo que Bolivia vende. Los cuatro metales comparten el grupo "minerales".</p>
       ${tablaIC(fM, 'Materia prima')}</div>
 
-    <h3 class="sub-titulo">Precios desde 1960</h3>
+    <h3 class="sub-titulo">Precios desde 1960 hasta hoy</h3>
     <div class="card"><label>Materia prima <select id="sel-precio">${Object.entries(M.precios).map(([k,p])=>`<option value="${k}"${k===precioMundo?' selected':''}>${esc(p.nombre)}</option>`).join('')}</select></label>
       <div id="g-precio" style="margin-top:8px"></div>
-      <div class="sub">Precios nominales (sin descontar la inflación) · licencia ${esc(fP.licencia||'CC BY 4.0')} · <a href="${esc(fP.url||'https://www.worldbank.org/en/research/commodity-markets')}" target="_blank" rel="noopener">Pink Sheet</a></div></div>
+      <div class="sub">Precios nominales (sin descontar la inflación) · licencia ${esc(fP.licencia||'CC BY 4.0')} · <a href="${esc(fP.url||'https://www.worldbank.org/en/research/commodity-markets')}" target="_blank" rel="noopener">Pink Sheet</a></div>
+      <details style="margin-top:8px"><summary>¿Y la castaña?</summary>
+        <p>Bolivia es uno de los mayores vendedores de castaña del mundo, pero <b>el Banco Mundial no publica su precio</b> en la Pink Sheet,
+        y no encontramos una serie pública y abierta de su precio internacional: se vende por contratos privados. Por eso no está en esta lista.</p>
+        <p>Cuánto pesa: según el INE, en los primeros diez meses de 2026 Bolivia vendió <b>252,5 millones de dólares</b> de castaña, frente a 185,9 millones
+        un año antes, de un total exportado de 11.699,5 millones: unos <b>2 de cada 100 dólares</b> que vende el país
+        (<a href="https://correodelsur.com/economia/20261202/las-exportaciones-bolivianas-crecen-un-52-7-en-10-meses.html" target="_blank" rel="noopener">Correo del Sur, 2-dic-2026</a>, con el boletín de comercio exterior del INE). ${chipOrigen({tipo:'prensa', etiqueta:'prensa', texto:'Cifra del INE publicada en la prensa.'})}</p>
+      </details></div>
 
     <h3 class="sub-titulo">A quién le vende Bolivia, año por año</h3>
     <div class="card"><label>Socio <select id="sel-socio">${elegidos.map(k=>`<option value="${k}"${k===socioMundo?' selected':''}>${esc(M.participacion_exportaciones.nombres[k]||k)}</option>`).join('')}</select></label>
@@ -1752,7 +1767,7 @@ async function mostrarMundo(){
   graficoIC(document.getElementById('g-ic-socios'), fS, 'Correlación del crecimiento de cada socio con el de Bolivia');
   graficoIC(document.getElementById('g-ic-materias'), fM, 'Correlación del precio de cada materia prima con las exportaciones de Bolivia');
   const p = M.precios[precioMundo];
-  graficoAnual(document.getElementById('g-precio'), p, p.puntos[0][0], p.puntos[p.puntos.length-1][0], null, null, p.nombre);
+  graficoAnual(document.getElementById('g-precio'), p, p.puntos[0][0], p.parcial ? p.parcial.anio : p.puntos[p.puntos.length-1][0], null, null, p.nombre);
   const ps = puntosDe(M.participacion_exportaciones.series[socioMundo]), nom = M.participacion_exportaciones.nombres[socioMundo]||socioMundo;
   graficoAnual(document.getElementById('g-socio'), {nombre:`Exportaciones a ${nom}`, unidad:'% de lo que exporta Bolivia', fuente: fC.fuente||'Atlas de Harvard',
     origen:{tipo:'historico', etiqueta:'Atlas de Harvard', texto:'Datos espejo del Atlas de Complejidad Económica (CC0).'}, puntos: ps},
