@@ -10,6 +10,7 @@ BASE = {
     "id": "hiperinflacion-1985", "anio_inicio": 1982, "anio_fin": 1985,
     "titulo": "La hiperinflación de 1985 borró el valor del peso boliviano",
     "en_1_minuto": "Entre 1982 y 1985 los precios se multiplicaron miles de veces.",
+    "en_simple": "Entre 1982 y 1985 los precios subieron sin parar. El dinero valía menos cada día.",
     "carriles": ["economico", "politico"], "que_paso": "Los precios subían cada día.",
     "causas": ["déficit fiscal financiado con emisión"], "consecuencias": ["Decreto 21060"],
     "hilos": ["inflacion", "fiscal"],
@@ -130,3 +131,22 @@ def test_eras_de_la_linea_arrancan_en_episodios_que_existen():
         assert abs(ids[ep]["anio_inicio"] - int(d)) <= 3, f"la era {k} no coincide con el año de {ep}"
         assert previo is None or int(d) == previo + 1, f"hay un hueco o un cruce antes de la era {k}"
         previo = int(h)
+
+
+def test_en_simple_se_lee_facil_y_no_trae_datos_nuevos():
+    """Sesión 36: la versión para quien lee con esfuerzo pasa por la medida de legibilidad y no inventa cifras."""
+    ep = copy.deepcopy(BASE)
+    ep["en_simple"] = ("La hiperinflación boliviana, consecuencia de la financiación monetaria del déficit gubernamental "
+                       "acumulado durante la administración democrática, deterioró extraordinariamente la capacidad "
+                       "adquisitiva de la población trabajadora entre 1982 y 1985.")
+    assert any("se lee con dificultad" in e and "INFLESZ" in e for e in EP.validar(ep, {"hiperinflacion-1985"}))
+    ep["en_simple"] = "En 1985 los precios subieron 24.000 %. El dinero no valía nada."
+    assert any("24000 no está en el episodio" in e for e in EP.validar(ep, {"hiperinflacion-1985"}))
+    del ep["en_simple"]
+    assert "falta 'en_simple'" in EP.validar(ep, {"hiperinflacion-1985"})
+
+
+def test_los_episodios_del_catalogo_se_leen_facil():
+    from engine import legibilidad as L
+    for ep in EP.cargar():
+        assert L.medir(ep["en_simple"])["inflesz"] >= L.MINIMO, (ep["id"], L.linea(ep["en_simple"]))

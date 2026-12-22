@@ -95,6 +95,9 @@ h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--text
 .glosa p{margin:6px 0 0}
 .glosa .glosa-t{font-weight:700;font-size:15px}
 .glosa .glosa-pie{font-size:12.5px;margin-top:8px}
+.version-tecnica{margin-top:8px;font-size:14px;color:var(--text-secondary)}
+.version-tecnica summary{cursor:pointer;color:var(--accent);font-size:13px}
+.version-tecnica p{margin:6px 0 0}
 .tip-comp{color:var(--text-secondary);font-style:italic}
 dl.glosario{margin:10px 0 0}
 .glosario .glosa-item{padding:8px 0;border-top:1px solid var(--line)}
@@ -1374,7 +1377,7 @@ function cierreVt(x){
 // e: episodio del catálogo; series: ids de serie que existen en el catálogo (en el orden del episodio)
 function diapositivasEpisodio(e, series){
   const d = [{tipo:'portada', antetitulo: aniosVt(e), titulo: e.titulo, borrador: e.estado==='borrador'}];
-  partirTexto(e.en_1_minuto).forEach(t=>d.push({tipo:'texto', rotulo:'En 1 minuto', texto:t}));
+  partirTexto(e.en_simple || e.en_1_minuto).forEach(t=>d.push({tipo:'texto', rotulo:'En 1 minuto', texto:t}));
   const graf = (series||[]).map(sid=>({tipo:'grafico', serie: sid, a0: e.anio_inicio-15, a1: e.anio_fin+15, b0: e.anio_inicio, b1: e.anio_fin}));
   if (e.pregunta && graf.length) d.push({tipo:'pregunta', rotulo:'Prediga antes de ver', texto: e.pregunta});
   graf.forEach(g=>d.push(g));
@@ -1685,7 +1688,8 @@ function mostrarEpisodio(id){
       <div class="acciones"><button type="button" class="boton" id="btn-visto" aria-pressed="${visto}">${visto ? '✓ Visto' : 'Marcar como visto'}</button>
         ${siguiente ? `<a class="boton principal" href="#/episodio/${siguiente.id}" id="btn-siguiente">Siguiente sin ver →</a>` : ''}
         ${botonVideo('episodio', e.id)} ${botonVertical('episodio', e.id)} <span class="leido" id="leido" aria-live="polite"></span></div>
-      <div class="card" data-paso="minuto" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(e.en_1_minuto)}</div>
+      <div class="card" data-paso="minuto" style="margin-top:14px"><b>En 1 minuto.</b> ${esc(e.en_simple || e.en_1_minuto)}
+        ${e.en_simple ? `<details class="version-tecnica"><summary>Versión más detallada</summary><p>${esc(e.en_1_minuto)}</p></details>` : ''}</div>
       ${pide ? `<div class="card prediga" id="prediga" data-paso="pregunta" style="margin-top:14px"><b>Prediga antes de ver.</b> ${esc(e.pregunta)}
         <div class="sub" style="margin:6px 0 10px">Piense su respuesta unos segundos: comparar lo que uno espera con lo que pasó ayuda a recordarlo.</div>
         <button type="button" class="boton principal" id="btn-revelar">Ver la respuesta</button></div>` : (e.pregunta ? `<div class="card" data-paso="pregunta" style="margin-top:14px"><b>Pregunta del episodio.</b> ${esc(e.pregunta)}</div>` : '')}
@@ -2576,7 +2580,7 @@ function textosLinea(){
     .filter(e=>!(vistos()[e.id] && modoVisto('linea')==='oculto')).map(e=>`<li class="${vistos()[e.id] && modoVisto('linea')!=='normal' ? 'visto' : ''}">
       <span class="anio">${anios(e)}</span> <a href="#/episodio/${e.id}">${esc(e.titulo)}</a>
       <span class="sub">${e.carriles.map(c=>C.carriles[c]).join(' · ')}${vistos()[e.id]?' · ✓ visto':''}</span>
-      ${cerca && e.en_1_minuto ? `<div class="linea-detalle">${esc(primeraOracion(e.en_1_minuto))}${(e.consecuencias||[]).length ? `<br><b>Lo que dejó:</b> ${esc(e.consecuencias[0])}` : ''}</div>` : ''}</li>`).join('');
+      ${cerca && (e.en_simple || e.en_1_minuto) ? `<div class="linea-detalle">${esc(primeraOracion(e.en_simple || e.en_1_minuto))}${(e.consecuencias||[]).length ? `<br><b>Lo que dejó:</b> ${esc(e.consecuencias[0])}` : ''}</div>` : ''}</li>`).join('');
   // la dirección guarda lo que se ve, para volver o compartirlo (sin crear una entrada nueva en el historial)
   if (ruta().v === 'linea') {
     const h = '#/linea' + (era ? '/' + era.k : k ? '/' + k : '');
@@ -2800,7 +2804,7 @@ function manejarZoom(el, mini){
     const b = ev.target.closest('[data-ep],[data-tip]'); if (!b) return;
     if (b.dataset.tip) { mostrarTip(ev, esc(b.dataset.tip)); return; }
     const e = LV.C.episodios.find(x=>x.id===b.dataset.ep); if (!e) return;
-    mostrarTip(ev, `<b>${anios(e)} · ${esc(e.titulo)}</b>${e.en_1_minuto ? '<br>'+esc(recortar(primeraOracion(e.en_1_minuto), 240)) : ''}
+    mostrarTip(ev, `<b>${anios(e)} · ${esc(e.titulo)}</b>${(e.en_simple || e.en_1_minuto) ? '<br>'+esc(recortar(primeraOracion(e.en_simple || e.en_1_minuto), 240)) : ''}
       ${(e.consecuencias||[]).length ? `<br><span style="opacity:.85"><b>Lo que dejó:</b> ${esc(recortar(e.consecuencias[0], 200))}</span>` : ''}<br><span style="opacity:.7">Toque para abrirlo</span>`);
   });
   el.addEventListener('pointerout', ev=>{ if (ev.target.closest('[data-ep],[data-tip]')) ocultarTip(); });

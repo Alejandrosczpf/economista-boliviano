@@ -4,6 +4,7 @@
  "anio_fin": 2021,
  "titulo": "La pandemia hizo caer el PIB más de 8 % en 2020 y el déficit fiscal llegó a 11 %",
  "en_1_minuto": "En 2020 llegó el COVID-19 y el gobierno transitorio dictó una cuarentena rígida, que pesó sobre todo entre abril y junio. Cayó la actividad y el desempleo urbano llegó a 10,8 % en el tercer trimestre. El PIB cayó 8,7 % según la cifra que informó el INE, y 12,7 % según las series que hoy publican el Banco Mundial y el FMI. El Estado pagó bonos y pidió un crédito de emergencia al FMI; su déficit llegó a 11 % del PIB. En 2021 la economía rebotó, pero las reservas siguieron bajando.",
+ "en_simple": "En 2020 llegó el COVID-19. El gobierno de transición ordenó una cuarentena rígida, más dura entre abril y junio. Cayeron el trabajo y la producción. En el tercer trimestre, el desempleo en las ciudades llegó a 10,8 %. El PIB cayó 8,7 % según el INE. Según las series que hoy publican el Banco Mundial y el FMI, cayó 12,7 %. El Estado pagó bonos y pidió un crédito de emergencia al FMI. Su déficit llegó a 11 % del PIB. En 2021 la economía volvió a crecer, pero las reservas siguieron bajando.",
  "carriles": [
   "economico",
   "social",

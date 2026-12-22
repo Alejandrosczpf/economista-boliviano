@@ -10,7 +10,10 @@ Reglas que el validador hace cumplir (las mismas en las pruebas y en el pull req
   (data/historico/ o las series anuales del robot); si no, debe traer su propia fuente con enlace;
 - los hilos ("lo que arrastramos") y los episodios relacionados deben existir;
 - 2 o 3 preguntas de repaso (sesión 27) con su respuesta; la respuesta no trae datos nuevos: cada número que
-  menciona tiene que estar en el propio episodio (texto o cifras clave).
+  menciona tiene que estar en el propio episodio (texto o cifras clave);
+- "en_simple" (sesión 36, lenguaje claro): el mismo "en 1 minuto" contado para quien lee con esfuerzo. Debe llegar
+  a INFLESZ 65 o más (engine/legibilidad.py) y no trae datos nuevos: cada número sale del propio episodio. La página
+  lo muestra primero y deja la versión original desplegable.
 """
 from __future__ import annotations
 
@@ -39,7 +42,7 @@ HILOS = {
 }
 
 ESTADOS = ("borrador", "revisado")
-OBLIGATORIOS = ("id", "anio_inicio", "anio_fin", "titulo", "en_1_minuto", "carriles", "que_paso", "causas",
+OBLIGATORIOS = ("id", "anio_inicio", "anio_fin", "titulo", "en_1_minuto", "en_simple", "carriles", "que_paso", "causas",
                 "consecuencias", "hilos", "cifras", "fuentes", "estado", "repaso")
 MAX_TITULO, MAX_MINUTO = 90, 700
 REPASO_MIN, REPASO_MAX, MAX_PREGUNTA, MAX_RESPUESTA = 2, 3, 160, 320
@@ -82,6 +85,11 @@ def numeros_del_episodio(ep: dict) -> list[float]:
     return pool + [float(ep[k]) for k in ("anio_inicio", "anio_fin") if isinstance(ep.get(k), int)]
 
 
+def _legible(texto: str) -> str:
+    from engine import legibilidad
+    return legibilidad.linea(texto)
+
+
 def validar_repaso(ep: dict) -> list[str]:
     rep = ep.get("repaso")
     if not isinstance(rep, list) or not REPASO_MIN <= len(rep) <= REPASO_MAX:
@@ -114,6 +122,14 @@ def validar(ep: dict, ids: set[str] | None = None, recientes: dict | None = None
         e.append(f"título de {len(ep['titulo'])} caracteres (máximo {MAX_TITULO})")
     if len(ep["en_1_minuto"]) > MAX_MINUTO:
         e.append(f"'en 1 minuto' de {len(ep['en_1_minuto'])} caracteres (máximo {MAX_MINUTO})")
+    if len(ep["en_simple"]) > MAX_MINUTO:
+        e.append(f"'en simple' de {len(ep['en_simple'])} caracteres (máximo {MAX_MINUTO})")
+    from engine import legibilidad
+    e += legibilidad.problemas(ep["en_simple"], que="'en simple'")
+    pool = numeros_del_episodio(ep)
+    for v, d in numeros(ep["en_simple"]):
+        if not any(abs(round(n, d) - v) < 1e-9 for n in pool):
+            e.append(f"'en simple': el número {v:g} no está en el episodio")
     if ep["estado"] not in ESTADOS:
         e.append(f"estado desconocido: {ep['estado']}")
     e += [f"carril desconocido: {c}" for c in ep["carriles"] if c not in CARRILES]
@@ -237,7 +253,9 @@ def markdown(eps: list[dict], revision: dict[str, list[str]] | None = None) -> s
         partes += ["---", f'<a id="{ep["id"]}"></a>' + "\n" + f"## {ep['anio_inicio']}–{ep['anio_fin']}: {ep['titulo']}",
                    f"`{ep['id']}` · {', '.join(CARRILES[c] for c in ep['carriles'] if c in CARRILES)} · "
                    f"arrastra: {', '.join(HILOS.get(h, h) for h in ep['hilos'])}",
-                   f"**En 1 minuto.** {ep['en_1_minuto']}", f"**Qué pasó.** {ep['que_paso']}",
+                   f"**En 1 minuto.** {ep['en_1_minuto']}",
+                   f"**En simple** (lo que muestra la página; {_legible(ep['en_simple'])}). {ep['en_simple']}",
+                   f"**Qué pasó.** {ep['que_paso']}",
                    "**Causas**" + "\n" + lista(ep["causas"]), "**Consecuencias**" + "\n" + lista(ep["consecuencias"]),
                    "**Cifras clave**" + "\n" + lista(cifras)]
         if ep.get("pregunta"):

@@ -33,8 +33,12 @@ def test_resumen_en_lenguaje_simple_con_los_datos_del_dia():
         _tarjeta("embi", "Riesgo país", 494, "puntos básicos", "amarillo", 4),
         _tarjeta("liquidez_rin", "Reservas líquidas", None, "% del total", "gris")]}
     f = resumen(pul)
-    assert f[0].startswith("El índice de riesgo está en 48 de 100, en vigilancia")
+    assert f[0].startswith("El índice de riesgo está en 48 de 100. Eso es vigilancia")
     assert "el déficit del Estado (11,0 % del PIB)" in f[1] and "el riesgo país (494 puntos)" in f[1]
+    # lenguaje claro (sesión 36): oraciones cortas, que se lean "bastante fácil"
+    from engine import legibilidad as L
+    assert L.medir("\n".join(f))["inflesz"] >= L.MINIMO, L.linea("\n".join(f))
+    assert L.medir("\n".join(f))["palabras_por_oracion"] <= 14
     assert "la diferencia entre el dólar paralelo y el oficial (1,4 %)" in f[2]
     assert "reservas líquidas" in f[-1]  # lo que no votó se dice, no se esconde
 

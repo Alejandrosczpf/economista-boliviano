@@ -143,8 +143,8 @@ def _laboratorio_html() -> str:
 
 
 def _glosario_html() -> str:
-    from engine import glosario
-    return glosario.html_metodologia()
+    from engine import glosario, legibilidad
+    return glosario.html_metodologia() + legibilidad.html_metodologia()
 
 
 def _modelos_html(modelos: dict | None) -> str:

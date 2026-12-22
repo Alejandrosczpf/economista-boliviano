@@ -85,10 +85,10 @@ def construir(series: dict, contratos: dict, salud: dict, hoy: date) -> dict:
     }
 
 
-QUE_SIGNIFICA = {
-    "calma": "la economía no muestra señales de crisis",
-    "vigilancia": "hay señales de tensión que conviene seguir de cerca, aunque no las de una crisis inminente",
-    "alerta": "las señales se parecen a las de los años previos a una crisis, como 2022 antes de la escasez de dólares",
+QUE_SIGNIFICA = {   # oraciones cortas (sesión 36: lenguaje claro, una idea por oración)
+    "calma": "no hay señales de crisis",
+    "vigilancia": "hay señales de tensión que conviene seguir. No son las de una crisis cercana",
+    "alerta": "las señales se parecen a las de los años antes de una crisis. Así estaba 2022, antes de la escasez de dólares",
 }
 
 
@@ -118,13 +118,19 @@ def resumen(pul: dict) -> list[str]:
     amarillos = sorted((x for x in t if x["semaforo"] == "amarillo"), key=lambda x: -x["puntos"])
     verdes = [x for x in t if x["semaforo"] == "verde"]
     sin = [x for x in t if x["semaforo"] == "gris"]
-    frases = [f"El índice de riesgo está en {es(pul['indice'], 0)} de 100, en {pul['estado']}: "
-              f"{QUE_SIGNIFICA[pul['estado']]}."]
+    frases = [f"El índice de riesgo está en {es(pul['indice'], 0)} de 100. "
+              f"Eso es {pul['estado']}: {QUE_SIGNIFICA[pul['estado']]}."]
+
+    def serie(primera: str, items: list[dict]) -> str:
+        # una idea por oración: "Lo que ayuda: A. También B. Y C."
+        partes = [f"{primera} {_dato(items[0])}."]
+        partes += [f"{'Y' if i == len(items) - 1 and i > 1 else 'También'} {_dato(x)}." for i, x in enumerate(items[1:], 1)]
+        return " ".join(partes)
     if rojos:
-        frases.append("Lo que más preocupa: " + "; ".join(_dato(x) for x in rojos[:3]) + "."
-                      + (f" También en amarillo: {'; '.join(_dato(x) for x in amarillos[:2])}." if amarillos else ""))
+        frases.append(serie("Lo que más preocupa es", rojos[:3])
+                      + (f" En amarillo están {' y '.join(_dato(x) for x in amarillos[:2])}." if amarillos else ""))
     if verdes:
-        frases.append("Lo que ayuda: " + "; ".join(_dato(x) for x in verdes) + ".")
+        frases.append(serie("Lo que ayuda:", verdes))
     s = pul.get("semana")
     if s:
         d = s["indice_hoy"] - s["indice_antes"]
@@ -240,6 +246,10 @@ def informe_publicable(carpeta: str = INFORMES, hoy: date | None = None, max_dia
     malos = verificar_informe(texto, ficha)
     if malos:
         print(f"  informe {nombre}: BLOQUEADO, {len(malos)} cifras sin respaldo: {', '.join(c for c, _ in malos)}")
+        return None
+    from engine import legibilidad as L
+    if fecha >= L.REGLA_DESDE and L.problemas(texto):
+        print(f"  informe {nombre}: BLOQUEADO por lenguaje difícil ({L.linea(texto)})")
         return None
     return {"fecha": fecha, "html": _md_a_html(texto), "cifras": len(numeros(texto))}
 

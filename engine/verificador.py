@@ -116,6 +116,14 @@ def main(argv: list[str]) -> int:
         else:
             print(f"✅ {ruta}: las {n} cifras coinciden con los datos del {fecha}.")
         malos_total += len(malos)
+        # lenguaje claro (sesión 36): se exige a los informes desde REGLA_DESDE; a los anteriores solo se los mide
+        from engine import legibilidad as L
+        dificil = L.problemas(texto, que="El informe") if fecha >= L.REGLA_DESDE else []
+        print(f"{'❌' if dificil else '✅'} {ruta}: legibilidad {L.linea(texto)}"
+              + ("" if fecha >= L.REGLA_DESDE else f" (la regla rige desde el {L.REGLA_DESDE})"))
+        for x in dificil:
+            print(f"   - {x}")
+        malos_total += len(dificil)
     return 1 if malos_total else 0
 
 
