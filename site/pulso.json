@@ -5830,7 +5830,7 @@
  },
  "salud": {
   "fecha": "2026-12-22",
-  "datos_nuevos": 2,
+  "datos_nuevos": 0,
   "en_cuarentena": [],
   "fuentes_con_error": {},
   "frescura": [
@@ -9464,5 +9464,641 @@
   "Lo que ayuda: las reservas netas del BCB, que cambiaron 46,9 % en un año; la diferencia entre el dólar paralelo y el oficial (0,9 %); el dólar oficial, que cambió -0,3 % en un mes.",
   "En la última semana el índice no cambió."
  ],
- "informe": null
+ "informe": null,
+ "comparar": {
+  "termometro": {
+   "hoy": 43.5,
+   "marcas": [
+    {
+     "anio": 2012,
+     "indice": 0.0,
+     "etiqueta": "bonanza"
+    },
+    {
+     "anio": 2003,
+     "indice": 23.1,
+     "etiqueta": "crisis del gas"
+    },
+    {
+     "anio": 2020,
+     "indice": 69.2,
+     "etiqueta": "pandemia"
+    },
+    {
+     "anio": 2025,
+     "indice": 76.5,
+     "etiqueta": "inflación más alta en 36 años"
+    },
+    {
+     "anio": 1985,
+     "indice": 86.7,
+     "etiqueta": "hiperinflación"
+    }
+   ]
+  },
+  "parecidos": {
+   "banda": 10.0,
+   "anios": [
+    {
+     "anio": 1980,
+     "indice": 37.5,
+     "max_siguiente": 90.9,
+     "anio_max": 1981,
+     "alerta": true
+    },
+    {
+     "anio": 1986,
+     "indice": 36.4,
+     "max_siguiente": 50.0,
+     "anio_max": 1988,
+     "alerta": false
+    },
+    {
+     "anio": 1988,
+     "indice": 50.0,
+     "max_siguiente": 36.4,
+     "anio_max": 1990,
+     "alerta": false
+    },
+    {
+     "anio": 1990,
+     "indice": 36.4,
+     "max_siguiente": 54.5,
+     "anio_max": 1991,
+     "alerta": false
+    },
+    {
+     "anio": 2016,
+     "indice": 42.3,
+     "max_siguiente": 26.9,
+     "anio_max": 2018,
+     "alerta": false
+    },
+    {
+     "anio": 2019,
+     "indice": 42.3,
+     "max_siguiente": 69.2,
+     "anio_max": 2020,
+     "alerta": true
+    },
+    {
+     "anio": 2021,
+     "indice": 46.2,
+     "max_siguiente": 69.2,
+     "anio_max": 2023,
+     "alerta": true
+    }
+   ],
+   "n": 7,
+   "alerta": 3
+  },
+  "nota": "El índice de cada año se calcula con las reglas del tipo de cambio fijo, y el de hoy con las del dólar flotante: se parecen, pero no son idénticos. Los años parecidos muestran lo que pasó, no lo que va a pasar.",
+  "paises": {
+   "preguntas": [
+    {
+     "id": "meses",
+     "pregunta": "¿Para cuántos meses de compras al exterior alcanzan los dólares del Banco Central?",
+     "corta": "Meses de compras que cubren los dólares",
+     "unidad": "meses",
+     "dec": 1,
+     "explica": "Bolivia compra afuera combustible, máquinas y remedios, y paga en dólares. Esta cifra dice para cuántos meses de esas compras alcanzan los dólares guardados en el Banco Central (sin contar el oro). Más es mejor. Por mucho tiempo, el FMI usó 3 meses como lo mínimo prudente.",
+     "referencia": {
+      "valor": 3.0,
+      "texto": "3 meses: lo mínimo prudente"
+     },
+     "mejor": "alto"
+    },
+    {
+     "id": "inflacion",
+     "pregunta": "¿Cuánto subieron los precios en el año?",
+     "corta": "Subida de precios en el año",
+     "unidad": "%",
+     "dec": 1,
+     "explica": "Es la inflación: cuánto más caro está, en promedio, lo que compra una familia frente a un año antes. Un 10 % quiere decir que lo que costaba 100 bolivianos ahora cuesta 110. Menos es mejor.",
+     "referencia": null,
+     "mejor": "bajo"
+    },
+    {
+     "id": "crecimiento",
+     "pregunta": "¿Creció la economía?",
+     "corta": "Crecimiento de la economía",
+     "unidad": "%",
+     "dec": 1,
+     "explica": "Cuánto más (o menos) produjo el país que el año anterior: más trabajo, más ventas. Un número negativo quiere decir que la economía se achicó.",
+     "referencia": {
+      "valor": 0.0,
+      "texto": "0: ni crece ni se achica"
+     },
+     "mejor": "alto"
+    },
+    {
+     "id": "cuenta",
+     "pregunta": "¿Le sobran o le faltan dólares en su trato con el mundo?",
+     "corta": "Dólares que sobran o faltan con el mundo",
+     "unidad": "% del PIB",
+     "dec": 1,
+     "explica": "Es la cuenta corriente: lo que el país gana del mundo (ventas, remesas) menos lo que le paga. Negativo quiere decir que gasta más dólares de los que gana y tiene que cubrir la diferencia con reservas o con deuda. Se mide como parte de todo lo que produce el país (el PIB).",
+     "referencia": {
+      "valor": 0.0,
+      "texto": "0: gana lo mismo que gasta"
+     },
+     "mejor": "alto"
+    }
+   ],
+   "principales": [
+    {
+     "id": "hoy",
+     "nombre": "Bolivia hoy",
+     "corto": "Bolivia hoy",
+     "grupo": "bolivia",
+     "valores": {
+      "meses": {
+       "v": 0.66,
+       "fecha": "2026-11-30",
+       "aviso": "divisas del BCB a 2026-11; importaciones de 2024"
+      },
+      "inflacion": {
+       "v": 7.83,
+       "fecha": "2026-11-30",
+       "aviso": "inflación a 12 meses (INE)"
+      },
+      "crecimiento": {
+       "v": -3.06,
+       "fecha": "2026-10-13",
+       "aviso": "proyección para este año"
+      },
+      "cuenta": {
+       "v": -0.71,
+       "anio": 2025
+      }
+     }
+    },
+    {
+     "id": "bolivia",
+     "nombre": "Bolivia en 2025",
+     "corto": "Bolivia 2025",
+     "grupo": "historia",
+     "valores": {
+      "meses": {
+       "v": 0.5,
+       "anio": 2025,
+       "aviso": "importaciones de 2024"
+      },
+      "inflacion": {
+       "v": 19.52,
+       "anio": 2025
+      },
+      "crecimiento": {
+       "v": -1.58,
+       "anio": 2025
+      },
+      "cuenta": {
+       "v": -0.71,
+       "anio": 2025
+      }
+     }
+    },
+    {
+     "id": "bonanza",
+     "nombre": "Bolivia en la bonanza (2012)",
+     "corto": "Bolivia 2012 (bonanza)",
+     "grupo": "historia",
+     "valores": {
+      "meses": {
+       "v": 13.67,
+       "anio": 2012
+      },
+      "inflacion": {
+       "v": 4.52,
+       "anio": 2012
+      },
+      "crecimiento": {
+       "v": 5.12,
+       "anio": 2012
+      },
+      "cuenta": {
+       "v": 7.27,
+       "anio": 2012
+      }
+     }
+    },
+    {
+     "id": "crisis",
+     "nombre": "Países un año antes de su crisis",
+     "corto": "Antes de una crisis",
+     "grupo": "crisis",
+     "valores": {
+      "meses": {
+       "v": 5.12,
+       "n": 20
+      },
+      "inflacion": {
+       "v": 8.98,
+       "n": 21
+      },
+      "crecimiento": {
+       "v": 3.29,
+       "n": 25
+      },
+      "cuenta": {
+       "v": -2.38,
+       "n": 25
+      }
+     },
+     "casos": 25,
+     "desde": 2000
+    },
+    {
+     "id": "sanos",
+     "nombre": "Vecinos sin crisis",
+     "corto": "Vecinos sin crisis",
+     "grupo": "sanos",
+     "valores": {
+      "meses": {
+       "v": 8.06,
+       "n": 4
+      },
+      "inflacion": {
+       "v": 4.12,
+       "n": 4
+      },
+      "crecimiento": {
+       "v": 2.95,
+       "n": 4
+      },
+      "cuenta": {
+       "v": -2.0,
+       "n": 4
+      }
+     },
+     "paises": [
+      "Perú",
+      "Chile",
+      "Paraguay",
+      "Brasil"
+     ]
+    }
+   ],
+   "detalle": [
+    {
+     "id": "ARG-2018",
+     "nombre": "Argentina 2017",
+     "grupo": "crisis",
+     "nota": "un año antes de su crisis de 2018",
+     "valores": {
+      "meses": {
+       "v": 7.08,
+       "anio": 2017
+      },
+      "crecimiento": {
+       "v": 2.82,
+       "anio": 2017
+      },
+      "cuenta": {
+       "v": -4.84,
+       "anio": 2017
+      }
+     }
+    },
+    {
+     "id": "ZMB-2020",
+     "nombre": "Zambia 2019",
+     "grupo": "crisis",
+     "nota": "un año antes de su crisis de 2020",
+     "valores": {
+      "meses": {
+       "v": 2.18,
+       "anio": 2019
+      },
+      "inflacion": {
+       "v": 9.15,
+       "anio": 2019
+      },
+      "crecimiento": {
+       "v": 1.44,
+       "anio": 2019
+      },
+      "cuenta": {
+       "v": 0.6,
+       "anio": 2019
+      }
+     }
+    },
+    {
+     "id": "EGY-2022",
+     "nombre": "Egipto 2021",
+     "grupo": "crisis",
+     "nota": "un año antes de su crisis de 2022",
+     "valores": {
+      "meses": {
+       "v": 5.14,
+       "anio": 2021
+      },
+      "inflacion": {
+       "v": 5.21,
+       "anio": 2021
+      },
+      "crecimiento": {
+       "v": 3.29,
+       "anio": 2021
+      },
+      "cuenta": {
+       "v": -4.38,
+       "anio": 2021
+      }
+     }
+    },
+    {
+     "id": "GHA-2022",
+     "nombre": "Ghana 2021",
+     "grupo": "crisis",
+     "nota": "un año antes de su crisis de 2022",
+     "valores": {
+      "meses": {
+       "v": 4.35,
+       "anio": 2021
+      },
+      "inflacion": {
+       "v": 9.97,
+       "anio": 2021
+      },
+      "crecimiento": {
+       "v": 5.08,
+       "anio": 2021
+      },
+      "cuenta": {
+       "v": -2.82,
+       "anio": 2021
+      }
+     }
+    },
+    {
+     "id": "AGO-2023",
+     "nombre": "Angola 2022",
+     "grupo": "crisis",
+     "nota": "un año antes de su crisis de 2023",
+     "valores": {
+      "meses": {
+       "v": 6.23,
+       "anio": 2022
+      },
+      "inflacion": {
+       "v": 21.36,
+       "anio": 2022
+      },
+      "crecimiento": {
+       "v": 3.56,
+       "anio": 2022
+      },
+      "cuenta": {
+       "v": 9.17,
+       "anio": 2022
+      }
+     }
+    },
+    {
+     "id": "ARG-2023",
+     "nombre": "Argentina 2022",
+     "grupo": "crisis",
+     "nota": "un año antes de su crisis de 2023",
+     "valores": {
+      "meses": {
+       "v": 5.1,
+       "anio": 2022
+      },
+      "inflacion": {
+       "v": 72.43,
+       "anio": 2022
+      },
+      "crecimiento": {
+       "v": 6.02,
+       "anio": 2022
+      },
+      "cuenta": {
+       "v": -0.63,
+       "anio": 2022
+      }
+     }
+    },
+    {
+     "id": "NGA-2023",
+     "nombre": "Nigeria 2022",
+     "grupo": "crisis",
+     "nota": "un año antes de su crisis de 2023",
+     "valores": {
+      "inflacion": {
+       "v": 18.85,
+       "anio": 2022
+      },
+      "crecimiento": {
+       "v": 4.32,
+       "anio": 2022
+      },
+      "cuenta": {
+       "v": 0.16,
+       "anio": 2022
+      }
+     }
+    },
+    {
+     "id": "PER",
+     "nombre": "Perú",
+     "grupo": "sanos",
+     "nota": "último dato",
+     "valores": {
+      "meses": {
+       "v": 14.03,
+       "anio": 2025
+      },
+      "inflacion": {
+       "v": 1.53,
+       "anio": 2025
+      },
+      "crecimiento": {
+       "v": 3.43,
+       "anio": 2025
+      },
+      "cuenta": {
+       "v": 3.58,
+       "anio": 2025
+      }
+     }
+    },
+    {
+     "id": "CHL",
+     "nombre": "Chile",
+     "grupo": "sanos",
+     "nota": "último dato",
+     "valores": {
+      "meses": {
+       "v": 5.45,
+       "anio": 2025
+      },
+      "inflacion": {
+       "v": 4.21,
+       "anio": 2025
+      },
+      "crecimiento": {
+       "v": 2.46,
+       "anio": 2025
+      },
+      "cuenta": {
+       "v": -1.22,
+       "anio": 2025
+      }
+     }
+    },
+    {
+     "id": "PRY",
+     "nombre": "Paraguay",
+     "grupo": "sanos",
+     "nota": "último dato",
+     "valores": {
+      "meses": {
+       "v": 6.05,
+       "anio": 2024
+      },
+      "inflacion": {
+       "v": 4.04,
+       "anio": 2025
+      },
+      "crecimiento": {
+       "v": 6.64,
+       "anio": 2025
+      },
+      "cuenta": {
+       "v": -2.78,
+       "anio": 2025
+      }
+     }
+    },
+    {
+     "id": "BRA",
+     "nombre": "Brasil",
+     "grupo": "sanos",
+     "nota": "último dato",
+     "valores": {
+      "meses": {
+       "v": 10.07,
+       "anio": 2025
+      },
+      "inflacion": {
+       "v": 5.02,
+       "anio": 2025
+      },
+      "crecimiento": {
+       "v": 2.29,
+       "anio": 2025
+      },
+      "cuenta": {
+       "v": -2.96,
+       "anio": 2025
+      }
+     }
+    }
+   ],
+   "crisis_todas": [
+    {
+     "nombre": "Paraguay",
+     "crisis": 2001
+    },
+    {
+     "nombre": "Argentina",
+     "crisis": 2002
+    },
+    {
+     "nombre": "Uruguay",
+     "crisis": 2002
+    },
+    {
+     "nombre": "Venezuela",
+     "crisis": 2002
+    },
+    {
+     "nombre": "Egipto",
+     "crisis": 2003
+    },
+    {
+     "nombre": "República Dominicana",
+     "crisis": 2003
+    },
+    {
+     "nombre": "Brasil",
+     "crisis": 2008
+    },
+    {
+     "nombre": "Venezuela",
+     "crisis": 2011
+    },
+    {
+     "nombre": "Argentina",
+     "crisis": 2013
+    },
+    {
+     "nombre": "Ghana",
+     "crisis": 2014
+    },
+    {
+     "nombre": "Angola",
+     "crisis": 2015
+    },
+    {
+     "nombre": "Brasil",
+     "crisis": 2015
+    },
+    {
+     "nombre": "Kazajistán",
+     "crisis": 2015
+    },
+    {
+     "nombre": "Zambia",
+     "crisis": 2015
+    },
+    {
+     "nombre": "Egipto",
+     "crisis": 2016
+    },
+    {
+     "nombre": "Nigeria",
+     "crisis": 2016
+    },
+    {
+     "nombre": "Surinam",
+     "crisis": 2016
+    },
+    {
+     "nombre": "Venezuela",
+     "crisis": 2016
+    },
+    {
+     "nombre": "Argentina",
+     "crisis": 2018
+    },
+    {
+     "nombre": "Zambia",
+     "crisis": 2020
+    },
+    {
+     "nombre": "Egipto",
+     "crisis": 2022
+    },
+    {
+     "nombre": "Ghana",
+     "crisis": 2022
+    },
+    {
+     "nombre": "Angola",
+     "crisis": 2023
+    },
+    {
+     "nombre": "Argentina",
+     "crisis": 2023
+    },
+    {
+     "nombre": "Nigeria",
+     "crisis": 2023
+    }
+   ]
+  }
+ }
 }
