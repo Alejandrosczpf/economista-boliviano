@@ -45,7 +45,7 @@ def _pagina(titulo: str, cuerpo: str, script: str = "", activo: str = "") -> str
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titulo)} · Economista Boliviano</title>
-{ICONO}
+{ICONO}{navegacion.CABEZA_APP}
 <link rel="alternate" type="application/rss+xml" title="Informes semanales del Economista Boliviano" href="informes.xml">
 <style>{_estilos()}
 .doc{{max-width:880px}} .doc h2{{margin-top:30px}} .doc p,.doc li{{line-height:1.6}} .doc table{{margin:8px 0 4px}}

@@ -1,0 +1,25 @@
+{
+ "id": "./",
+ "name": "Economista Boliviano",
+ "short_name": "Economista",
+ "description": "Monitor del riesgo de la economía boliviana y aplicación para aprender su historia, con datos reales y sus fuentes.",
+ "lang": "es",
+ "dir": "ltr",
+ "start_url": "./index.html#/hoy",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f3ef",
+ "theme_color": "#2a78d6",
+ "categories": ["education", "finance", "news"],
+ "icons": [
+  {"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Hoy", "url": "./index.html#/hoy", "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192"}]},
+  {"name": "Línea de tiempo", "url": "./index.html#/linea", "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192"}]},
+  {"name": "Episodios", "url": "./index.html#/episodios", "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192"}]}
+ ]
+}

@@ -293,6 +293,11 @@ técnica explicada la primera vez y cifras con comparaciones ("de cada 10", "com
 | 37 ✅ | Línea de tiempo con zoom libre (hecha el 22-dic-2026: lógica de la ventana en el bloque `<linea-logica>` de `site/plantilla.html`, probada en `tests/test_linea.py`; recorrido con Edge: rueda, arrastre, doble clic, teclado, botones, miniatura, pellizco táctil y volver atrás, 21 de 21) | Rueda del ratón, pellizco del touchpad o del celular, arrastre, doble clic y botones + / −; el eje se adapta (décadas → años) y aparecen más detalles al acercarse; minimapa con la ventana; la dirección guarda lo que se está viendo |
 | 38 ✅ | Precios de 2026 y la castaña (hecha el 22-dic-2026: `python -m collectors.mundo mensual` → `data/mundo/precios_mensual.csv`; promedio parcial en `engine/mundo.py` `anio_parcial`, fuera de la incidencia; punto hueco "parcial" en el gráfico; castaña: 252,5 M USD ene-oct 2026, INE vía Correo del Sur) | Promedio parcial de 2026 (enero al último mes publicado) de la Pink Sheet mensual, marcado como parcial; explicar por qué la castaña no tiene precio internacional público y mostrar su peso en las exportaciones |
 
+**Extra de la fase 4 (pedido del usuario, 22-dic-2026): aplicación instalable.** ✅ Archivo de instalación
+(`site/manifest.webmanifest`), íconos en `site/iconos/`, modo sin internet (`site/sw.js`: primero la red; sin conexión,
+lo último guardado) y botón «Instalar app» en la barra común (`engine/navegacion.py`), más la tarjeta en Ajustes con
+las instrucciones para Android, computadora y iPhone. Edge la da por instalable y abre sin internet (prueba con CDP).
+
 ### Auditoría de datos reales (20-dic-2026)
 
 Pedido del usuario: la aplicación trabaja solo con datos reales; buscar fuentes reales y actuar sobre ellas.

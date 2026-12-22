@@ -6,6 +6,8 @@
 <title>Hoy · Economista Boliviano</title>
 <!-- ícono de la pestaña en línea: sin él, el navegador pide /favicon.ico y recibe un 404 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Cpolyline points='6,22 12,15 17,19 26,9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- aplicación instalable: la misma cabecera que engine/navegacion.py CABEZA_APP -->
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2a78d6"><link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Economista">
 <meta name="description" content="__OG_DESC__">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Economista Boliviano">
@@ -3051,6 +3053,18 @@ addEventListener('storage', ev=>{
 });
 
 // ---------- Ajustes (sesión 33): lo ya visto por sección, suscripciones, cuidado del avance y atajos ----------
+function tarjetaInstalar(){
+  // la aplicación se instala como cualquier otra: ícono en la pantalla de inicio, ventana propia y abre sin internet
+  const e = window.ebInstalar ? window.ebInstalar.estado() : 'manual';
+  if (e === 'instalada') return '<p class="nota" style="margin-top:0">Ya está usando la aplicación instalada. Se actualiza sola cada día; sin internet, abre con los últimos datos que descargó.</p>';
+  const que = '<p class="nota" style="margin-top:0">Queda con su ícono en la pantalla de inicio o en el escritorio, se abre en su propia ventana y, sin internet, muestra los últimos datos que descargó.</p>';
+  if (e === 'lista') return que + '<button type="button" class="boton principal" onclick="ebInstalar.abrir()">Instalar ahora</button>';
+  if (e === 'ios') return que + '<p>En el iPhone o iPad: abra esta página en <b>Safari</b>, toque <b>Compartir</b> (el cuadrado con la flecha) y elija <b>«Agregar a inicio»</b>.</p>';
+  return que + `<ul style="margin:0;padding-left:18px;line-height:1.6">
+    <li><b>Celular Android:</b> en Chrome o Edge, menú ⋮ › «Instalar aplicación» o «Agregar a la pantalla de inicio».</li>
+    <li><b>Computadora:</b> en Chrome o Edge, el ícono de instalar en la barra de direcciones, o menú › «Instalar Economista Boliviano».</li>
+    <li><b>iPhone o iPad:</b> en Safari, Compartir › «Agregar a inicio».</li></ul>`;
+}
 function mostrarAjustes(){
   const el = document.getElementById('vista-ajustes');
   const mo = leerLS(LS_MODOS), sil = leerLS(LS_SIL), uso = leerLS(LS_USO);
@@ -3058,6 +3072,7 @@ function mostrarAjustes(){
   const opc = s => MODOS.map(m=>`<option value="${m}"${modoDe(mo, s)===m?' selected':''}>${{normal:'Normal', atenuado:'Atenuado', oculto:'Oculto'}[m]}</option>`).join('');
   el.innerHTML = `<h2 class="titulo-vista">Ajustes</h2>
     <div class="sub">Todo se guarda solo en este navegador. Para pasarlo a otro dispositivo, use «Exportar mi avance».</div>
+    <div class="card ajustes" style="margin-top:14px" id="ajustes-instalar"><h3>Instalar la aplicación</h3>${tarjetaInstalar()}</div>
     <div class="card ajustes" style="margin-top:14px"><h3>Lo que ya vio</h3>
       <p class="nota" style="margin-top:0">Cómo se muestran los episodios que ya marcó como vistos en cada lugar.</p>
       ${Object.entries(SECCIONES_VISTO).map(([k,t])=>`<div class="fila"><span>${t}</span><select data-modo="${k}" aria-label="${t}">${opc(k)}</select></div>`).join('')}</div>
