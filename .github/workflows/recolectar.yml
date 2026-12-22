@@ -31,7 +31,7 @@ concurrency:
 jobs:
   recolectar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25          # 21-dic-2026: el Banco Mundial sin respuesta llevó la corrida a 12 min; ver MAX_FALLAS_HOST
     outputs:
       ya: ${{ steps.hoy.outputs.ya }}
     steps:

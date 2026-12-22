@@ -32,22 +32,38 @@ class FallaParcial(Exception):
         super().__init__("; ".join(f"{k}: {v}" for k, v in errores.items()))
 
 
+# Corte por servidor (22-dic-2026). El 21-dic la API del Banco Mundial dejó de responder: cada pedido gastaba
+# 3 intentos de 40 s más pausas, y la corrida tardó 12 min de un límite de 15 (si se pasa, no se publica nada,
+# tampoco lo que sí llegó del BCB). Ahora, cuando un servidor deja sin respuesta MAX_FALLAS_HOST pedidos
+# completos en una corrida, los demás pedidos a ese servidor se omiten y quedan como error de su fuente.
+# Solo cuenta "sin respuesta" (tiempo agotado, red caída, error 5xx/429): un 403/404 es una respuesta.
+MAX_FALLAS_HOST = 2
+_fallas_host: dict[str, int] = {}
+
+
 def _get(url: str, intentos: int = 3, espera: float = 3.0, binario: bool = False):
-    ultimo_error = None
+    host = urllib.parse.urlsplit(url).hostname or ""
+    if _fallas_host.get(host, 0) >= MAX_FALLAS_HOST:
+        raise RuntimeError(f"no se pudo leer {url}: se omitió porque {host} ya dejó sin respuesta "
+                           f"{MAX_FALLAS_HOST} pedidos en esta corrida")
+    ultimo_error, sin_respuesta = None, False
     for i in range(intentos):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": AGENTE, "Accept": "application/json, text/html, */*"})
             with urllib.request.urlopen(req, timeout=40) as r:
                 cuerpo = r.read()
+                _fallas_host.pop(host, None)
                 return cuerpo if binario else cuerpo.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
-            ultimo_error = e
-            if 400 <= e.code < 500 and e.code != 429:
+            ultimo_error, sin_respuesta = e, not (400 <= e.code < 500 and e.code != 429)
+            if not sin_respuesta:
                 break  # 403/404: el servidor ya respondió que no; reintentar no cambia nada
-            time.sleep(espera * (i + 1))
         except Exception as e:  # noqa: BLE001 - red caída, tiempo agotado: reintentar
-            ultimo_error = e
-            time.sleep(espera * (i + 1))
+            ultimo_error, sin_respuesta = e, True
+        if i < intentos - 1:
+            time.sleep(espera * (i + 1))  # sin pausa después del último intento
+    if sin_respuesta:
+        _fallas_host[host] = _fallas_host.get(host, 0) + 1
     raise RuntimeError(f"no se pudo leer {url}: {ultimo_error}")
 
 
