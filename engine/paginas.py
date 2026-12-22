@@ -142,6 +142,11 @@ def _laboratorio_html() -> str:
     return laboratorio.html_metodologia()
 
 
+def _glosario_html() -> str:
+    from engine import glosario
+    return glosario.html_metodologia()
+
+
 def _modelos_html(modelos: dict | None) -> str:
     if not modelos:
         return ""
@@ -186,6 +191,8 @@ def metodologia(contratos: dict, anual: list[dict] | None = None, evaluacion: di
 <p class="sub">Esta página se arma sola con el código del sistema. Si cambia un umbral o una fuente, cambia aquí también.</p>
 <div class="aviso-esrb" role="note" id="aviso"><div><b>Qué es y qué no es</b>{E(AVISO)} Ver la
 <a href="#modelos">comparación de modelos</a> y la <a href="#alerta">alerta temprana con 30 países</a>.</div></div>
+
+{_glosario_html()}
 
 <h2>Qué es el índice</h2>
 <p>Es un <b>índice de alerta temprana</b> de 0 a 100, construido con el método de señales de Kaminsky, Lizondo y

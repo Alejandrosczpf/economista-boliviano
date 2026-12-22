@@ -88,6 +88,18 @@ h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--text
 .chart > svg{width:100%;height:auto;display:block;overflow:visible}
 .chart .axis text{font-size:10px;fill:var(--text-muted)}
 .chart .grid line{stroke:var(--line);stroke-width:1}
+.termino{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:3px}
+.termino:hover,.termino[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.termino:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.glosa{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 16px));background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 10px 28px rgba(0,0,0,.18);color:var(--text-primary)}
+.glosa p{margin:6px 0 0}
+.glosa .glosa-t{font-weight:700;font-size:15px}
+.glosa .glosa-pie{font-size:12.5px;margin-top:8px}
+.tip-comp{color:var(--text-secondary);font-style:italic}
+dl.glosario{margin:10px 0 0}
+.glosario .glosa-item{padding:8px 0;border-top:1px solid var(--line)}
+.glosario dt{font-weight:700}
+.glosario dd{margin:2px 0 0}
 .ttip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);display:none;z-index:50}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
@@ -456,6 +468,7 @@ html.en-vertical,html.en-vertical body{overflow:hidden}
 </main>
 </div>
 <div class="ttip" id="ttip"></div>
+<div class="glosa" id="glosa" role="dialog" aria-label="Qué quiere decir esta palabra" hidden></div>
 
 <script id="pulso-data" type="application/json">/*PULSO*/</script>
 <script>
@@ -504,18 +517,166 @@ const chipOrigen = o => {
   const e = s => String(s ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   return `<a class="origen o-${e(o.tipo)}" href="fuentes.html#origen-${e(o.tipo)}" title="${e(o.texto)}">${e(o.etiqueta)}</a>`;
 };
+// ---------- Explicaciones al pasar el ratón (sesión 35): palabras en simple y comparaciones con la historia ----------
+// <glosario-logica>
+function frasesGlosario(G){
+  // todas las formas de cada palabra, de la más larga a la más corta (así "reservas internacionales" gana a "reservas");
+  // las siglas (PIB, BCB, FMI, EMBI) se buscan con mayúsculas exactas
+  return G.flatMap(g=>g.buscar.map(f=>({f, k: g.clave, exacta: /^[A-ZÁÉÍÓÚÑ]{2,}$/.test(f)})))
+    .sort((a, b)=>b.f.length - a.f.length);
+}
+function buscarTerminos(texto, frases, ya){
+  // primera aparición de cada palabra que todavía no se marcó (ya: Set de claves), sin superponerse y como palabra entera
+  const out = [], bajo = texto.toLowerCase(), letra = c => !!c && /[\p{L}\p{N}]/u.test(c);
+  for (const {f, k, exacta} of frases) {
+    if (ya.has(k) || out.some(o=>o.k===k)) continue;
+    const pajar = exacta ? texto : bajo, aguja = exacta ? f : f.toLowerCase();
+    for (let i = pajar.indexOf(aguja); i >= 0; i = pajar.indexOf(aguja, i + 1)) {
+      const j = i + aguja.length;
+      if (!letra(texto[i-1]) && !letra(texto[j]) && !out.some(o=>i < o.j && j > o.i)) { out.push({i, j, k}); break; }
+    }
+  }
+  return out.sort((a, b)=>a.i - b.i);
+}
+function comoEnHistoria(A, id, valor, mayor){
+  // el año más parecido de la serie anual (1980 en adelante) y cuántos años estuvieron peor que hoy
+  const xs = A.filter(r=>r.valores && r.valores[id] != null).map(r=>[r.anio, r.valores[id]]);
+  if (!xs.length || valor == null) return null;
+  const dist = x => Math.abs(x[1] - valor);
+  const parecido = xs.reduce((a, x)=>dist(x) < dist(a) || (dist(x) === dist(a) && x[0] > a[0]) ? x : a);
+  const peor = xs.reduce((a, x)=>(mayor ? x[1] > a[1] : x[1] < a[1]) ? x : a);
+  const peores = xs.filter(x=>mayor ? x[1] > valor : x[1] < valor).length;
+  return {parecido, peor, peores, n: xs.length, desde: xs[0][0], hasta: xs[xs.length-1][0]};
+}
+function fraseHistoria(h, unidad, fmt){
+  if (!h) return '';
+  const v = x => `${fmt(x)}${unidad ? ' ' + unidad : ''}`;
+  return `Parecido a ${h.parecido[0]} (${v(h.parecido[1])}). ` + (h.peores
+    ? `De ${h.n} años desde ${h.desde}, ${h.peores} estuvieron peor que hoy; el peor fue ${h.peor[0]} (${v(h.peor[1])}).`
+    : `Ningún año desde ${h.desde} estuvo peor que hoy.`);
+}
+function desdeCuando(vals, i){
+  // ¿desde cuándo no se veía un valor así? busca hacia atrás el último valor igual o más alto (y el último igual o
+  // más bajo); se queda con el que está más lejos. Solo vale si es noticia (más de un 5 % de la serie hacia atrás).
+  const v = vals[i], min = Math.max(3, Math.round(vals.length * 0.05));
+  if (v == null || i < min) return null;
+  let jA = -1, jB = -1;
+  for (let j = i - 1; j >= 0 && (jA < 0 || jB < 0); j--) {
+    if (vals[j] == null) continue;
+    if (jA < 0 && vals[j] >= v) jA = j;
+    if (jB < 0 && vals[j] <= v) jB = j;
+  }
+  const lejosA = jA < 0 ? i : i - jA, lejosB = jB < 0 ? i : i - jB;
+  if (Math.max(lejosA, lejosB) < min) return null;
+  return lejosA >= lejosB ? {tipo: 'alto', j: jA, todo: jA < 0} : {tipo: 'bajo', j: jB, todo: jB < 0};
+}
+function fraseDesde(r, etiqueta, valor, primero){
+  // etiqueta(j) y valor(j): cómo nombrar el punto j (fecha o año) y su valor ya formateado
+  if (!r) return '';
+  if (r.todo) return `El más ${r.tipo} de toda la serie (desde ${primero}).`;
+  return `No estaba tan ${r.tipo} desde ${etiqueta(r.j)} (${valor(r.j)}).`;
+}
+// </glosario-logica>
+const GLOS = P.glosario || [], FRASES_GLOS = frasesGlosario(GLOS);
+const glosaDe = id => GLOS.find(g=>(g.indicadores||[]).includes(id));
+const glosaClave = k => GLOS.find(g=>g.clave===k);
+const NO_GLOSAR = 'a,button,svg,script,style,code,select,option,label,h1,h2,h3,th,summary,.tip,.termino,.ttip,#glosa,[data-sin-glosa]';
+function marcarTerminos(root){
+  // envuelve la primera aparición de cada palabra técnica en un botón que abre su explicación
+  if (!root || !FRASES_GLOS.length) return;
+  const ya = new Set([...root.querySelectorAll('.termino')].map(b=>b.dataset.g));
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+    !n.nodeValue.trim() || n.parentElement.closest(NO_GLOSAR) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodos = []; while (w.nextNode()) nodos.push(w.currentNode);
+  for (const n of nodos) {
+    const t = n.nodeValue, hits = buscarTerminos(t, FRASES_GLOS, ya);
+    if (!hits.length) continue;
+    const frag = document.createDocumentFragment(); let p = 0;
+    for (const h of hits) {
+      frag.append(t.slice(p, h.i));
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'termino'; b.dataset.g = h.k; b.textContent = t.slice(h.i, h.j);
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'glosa');
+      frag.append(b); p = h.j; ya.add(h.k);
+    }
+    frag.append(t.slice(p)); n.replaceWith(frag);
+  }
+}
+function htmlGlosa(g){
+  const t = (g.indicadores||[]).map(id=>P.tarjetas.find(x=>x.id===id)).find(x=>x && x.valor!=null);
+  let hoy = '';
+  if (t) {
+    const h = comoEnHistoria(P.historia_anual||[], t.id, t.valor, t.umbrales.mayor);
+    hoy = `<p><b>Hoy:</b> ${esc(t.titulo)}, ${nf(t.valor, Math.abs(t.valor)>=100?0:1)} ${esc(t.unidad)} (${SEM[t.semaforo][1]}).
+      ${h ? esc(fraseHistoria(h, t.unidad, x=>nf(x, Math.abs(x)>=100?0:1))) : ''}</p>`;
+  }
+  return `<div class="glosa-t">${esc(g.termino)}</div><p>${esc(g.que)}</p><p><b>Por qué importa:</b> ${esc(g.importa)}</p>
+    <p><b>Para entenderlo:</b> ${esc(g.bolsillo)}</p>${hoy}
+    <p class="glosa-pie"><a href="metodologia.html#glosario">Todas las palabras, en simple</a></p>`;
+}
+const GL = {btn: null, fija: false, t: 0};
+function abrirGlosa(b, fija){
+  const g = glosaClave(b.dataset.g), el = document.getElementById('glosa');
+  if (!g || !el) return;
+  clearTimeout(GL.t);
+  if (GL.btn && GL.btn !== b) GL.btn.setAttribute('aria-expanded', 'false');
+  GL.btn = b; GL.fija = fija || GL.fija && GL.btn === b;
+  el.innerHTML = htmlGlosa(g); el.hidden = false; b.setAttribute('aria-expanded', 'true');
+  ocultarTip();
+  const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  const x = Math.max(8, Math.min(r.left, innerWidth - w - 8));
+  const y = r.bottom + 8 + h > innerHeight && r.top - 8 - h > 0 ? r.top - 8 - h : r.bottom + 8;
+  el.style.left = x + 'px'; el.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+}
+function cerrarGlosa(devolverFoco){
+  const el = document.getElementById('glosa');
+  clearTimeout(GL.t);
+  if (el) el.hidden = true;
+  if (GL.btn) { GL.btn.setAttribute('aria-expanded', 'false'); if (devolverFoco) GL.btn.focus(); }
+  GL.btn = null; GL.fija = false;
+}
+document.addEventListener('pointerover', ev=>{
+  if (ev.pointerType !== 'mouse') return;
+  const b = ev.target.closest('.termino');
+  if (b) { clearTimeout(GL.t); if (GL.btn !== b) GL.t = setTimeout(()=>abrirGlosa(b, false), 120); return; }
+  if (ev.target.closest('#glosa')) clearTimeout(GL.t);
+});
+document.addEventListener('pointerout', ev=>{
+  if (ev.pointerType !== 'mouse' || GL.fija) return;
+  if (ev.target.closest('.termino,#glosa') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('#glosa,.termino'))) {
+    clearTimeout(GL.t); GL.t = setTimeout(()=>cerrarGlosa(false), 250);
+  }
+});
+document.addEventListener('click', ev=>{
+  const b = ev.target.closest('.termino');
+  if (b) { ev.preventDefault(); if (GL.btn === b && GL.fija) cerrarGlosa(false); else abrirGlosa(b, true); return; }
+  if (GL.btn && !ev.target.closest('#glosa')) cerrarGlosa(false);
+});
+document.addEventListener('keydown', ev=>{ if (ev.key === 'Escape' && GL.btn) cerrarGlosa(true); });
+addEventListener('scroll', ()=>{ if (GL.btn && !GL.fija) cerrarGlosa(false); }, {passive: true});
+// las vistas se dibujan cuando llegan sus datos: se marcan las palabras cada vez que cambia algo (con una pausa corta)
+const RAICES_GLOSA = ['#resumen', '#grave', '#informe', '#episodio', '#vista-hilos', '#vista-mundo', '#linea-lista', '#vista-juicio', '#vista-laboratorio'];
+let esperaGlosa = 0;
+function marcarVisibles(){
+  RAICES_GLOSA.forEach(s=>{ const r = document.querySelector(s); if (r && r.offsetParent !== null) marcarTerminos(r); });
+}
+new MutationObserver(()=>{ clearTimeout(esperaGlosa); esperaGlosa = setTimeout(marcarVisibles, 120); })
+  .observe(document.getElementById('principal') || document.body, {childList: true, subtree: true});
+
 // tarjetas
 document.getElementById('tiles').innerHTML = P.tarjetas.map(t=>{
   const [k,l]=SEM[t.semaforo];
   const u=t.umbrales, dir=u.mayor?'≥':'≤';
   const dec = Math.abs(t.valor)>=100?0:2;
+  const h_ = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const g = glosaDe(t.id), hist = fraseHistoria(comoEnHistoria(P.historia_anual||[], t.id, t.valor, u.mayor), t.unidad, x=>nf(x, Math.abs(x)>=100?0:1));
   return `<div class="card tile tt" tabindex="0">
     <div class="t"><span>${t.titulo}</span><span class="sem">${icono(k)} ${l}</span></div>
     <div class="v">${t.valor==null?'—':nf(t.valor,dec)}<small>${t.unidad}</small></div>
     <div class="m">${t.fecha?fecha(t.fecha)+' · ':''}${t.fuente||'sin fuente reciente'} ${chipOrigen(t.origen)}</div>
     ${t.nota?`<div class="m">${t.nota}</div>`:''}
     <div class="solo-aprendiz">${t.familia}</div>
-    <div class="tip"><b>Qué es</b>${t.que}<b>Cómo leerlo</b>${t.lectura} Umbral amarillo ${dir} ${nf(u.amarillo,u.amarillo%1?1:0)}, rojo ${dir} ${nf(u.rojo,u.rojo%1?1:0)}.<b>Para una familia</b>${t.familia}${t.url?`<b>Fuente</b><a href="${t.url}" target="_blank" rel="noopener">${t.fuente}</a>`:''}</div>
+    <div class="tip"><b>Qué es</b>${t.que}${g?`<b>Por qué importa</b>${h_(g.importa)}`:''}<b>Cómo leerlo</b>${t.lectura} Umbral amarillo ${dir} ${nf(u.amarillo,u.amarillo%1?1:0)}, rojo ${dir} ${nf(u.rojo,u.rojo%1?1:0)}.${hist?`<b>Con qué compararlo</b>${h_(hist)} <span class="sub">Serie anual desde 1980: FMI, BCB y Banco Mundial.</span>`:''}<b>Para una familia</b>${t.familia}${t.url?`<b>Fuente</b><a href="${t.url}" target="_blank" rel="noopener">${t.fuente}</a>`:''}</div>
   </div>`;
 }).join('');
 
@@ -670,7 +831,13 @@ function chart({el, titulo, sub, series, unidad, dec=2, desde, nota, base0=false
     const b=svg.getBoundingClientRect(), tv=x0+((e.clientX-b.left)*W/b.width-ml)/(W-ml-mr)*(x1-x0);
     const near=all.reduce((a,p)=>Math.abs(t(p)-tv)<Math.abs(t(a)-tv)?p:a);
     ln.setAttribute('x1',X(t(near))); ln.setAttribute('x2',X(t(near))); ln.style.display='';
-    mostrarTip(e, `<b>${fecha(near.fecha)}</b><br>`+all.filter(p=>p.fecha===near.fecha).map(p=>`<span style="color:var(--series-${p.i+1})">●</span> ${p.s}: ${nf(p.valor,dec)} ${unidad}`).join('<br>'));
+    let comp = '';
+    if (series.length===1) {   // con una sola serie: ¿desde cuándo no se veía un valor así? (sesión 35)
+      const D = series[0].datos, j = D.findIndex(p=>p.fecha===near.fecha);
+      comp = fraseDesde(desdeCuando(D.map(p=>p.valor), j), k=>fecha(D[k].fecha), k=>`${nf(D[k].valor,dec)} ${unidad}`, fecha(D[0].fecha));
+    }
+    mostrarTip(e, `<b>${fecha(near.fecha)}</b><br>`+all.filter(p=>p.fecha===near.fecha).map(p=>`<span style="color:var(--series-${p.i+1})">●</span> ${p.s}: ${nf(p.valor,dec)} ${unidad}`).join('<br>')
+      + (comp ? `<br><span class="tip-comp">${comp}</span>` : ''));
   }, ()=>{ ocultarTip(); ln.style.display='none'; }, titulo);
 }
 
@@ -1484,7 +1651,9 @@ function graficoAnual(el, s, a0, a1, b0, b1, titulo, rotulo){
     const todos = par ? pts.concat([[par.anio, par.valor, true]]) : pts;
     const p = todos.reduce((a,q)=>Math.abs(q[0]-av)<Math.abs(a[0]-av)?q:a);
     ln.setAttribute('x1',X(p[0])); ln.setAttribute('x2',X(p[0])); ln.style.display='';
-    mostrarTip(e, `<b>${p[0]}${p[2] ? ' (parcial)' : ''}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}${p[2] ? `<br><span style="color:var(--text-muted)">${esc(par.nota)}</span>` : ''}`);
+    const j = p[2] ? -1 : s.puntos.findIndex(q=>q[0]===p[0]);
+    const comp = j < 0 ? '' : fraseDesde(desdeCuando(s.puntos.map(q=>q[1]), j), k=>s.puntos[k][0], k=>`${grande(s.puntos[k][1])} ${s.unidad}`, s.puntos[0][0]);
+    mostrarTip(e, `<b>${p[0]}${p[2] ? ' (parcial)' : ''}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}${p[2] ? `<br><span style="color:var(--text-muted)">${esc(par.nota)}</span>` : ''}${comp ? `<br><span class="tip-comp">${esc(comp)}</span>` : ''}`);
   }, ()=>{ ocultarTip(); ln.style.display='none'; }, titulo);
 }
 
@@ -2511,7 +2680,9 @@ function dibujarLinea(el, C, s, v, K){
     ln.setAttribute('x1',xx); ln.setAttribute('x2',xx); ln.style.display='';
     const en = C.episodios.filter(e=>+e.anio_inicio<=p[0] && +e.anio_fin>=p[0]).map(e=>esc(e.titulo));
     const crisis = FC.flatMap(([, marcas])=>marcas.filter(m=>m[0]<=p[0] && m[1]>=p[0]).map(m=>esc(m[3])));
-    mostrarTip(ev, `<b>${p[0]}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}${lg?' (escala log)':''}${en.length?'<br><span style="opacity:.8">'+en.join('<br>')+'</span>':''}${crisis.length?'<br><span style="opacity:.8">Crisis: '+crisis.join('; ')+'</span>':''}`);
+    const jj = s.puntos.findIndex(q=>q[0]===p[0]);
+    const comp = fraseDesde(desdeCuando(s.puntos.map(q=>q[1]), jj), k=>s.puntos[k][0], k=>`${grande(s.puntos[k][1])} ${s.unidad}`, s.puntos[0][0]);
+    mostrarTip(ev, `<b>${p[0]}</b><br>${esc(s.nombre)}: ${grande(p[1])} ${esc(s.unidad)}${lg?' (escala log)':''}${comp ? `<br><span class="tip-comp">${esc(comp)}</span>` : ''}${en.length?'<br><span style="opacity:.8">'+en.join('<br>')+'</span>':''}${crisis.length?'<br><span style="opacity:.8">Crisis: '+crisis.join('; ')+'</span>':''}`);
   }, ()=>{ ocultarTip(); ln.style.display='none'; }, `Serie ${s.nombre}`);
 }
 
@@ -3102,6 +3273,7 @@ function navegar(){
 }
 addEventListener('hashchange', navegar);
 navegar();
+setTimeout(marcarVisibles, 0);   // palabras en simple de lo que ya está en pantalla (sesión 35)
 
 })();
 </script>

@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, comparar, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, juicio, laboratorio, largo_plazo, memoria, mundo, novedades, paginas
+from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, comparar, crisis, criterio, episodios, evaluacion, fiscal, glosario, hechos, hilos, historia, juicio, laboratorio, largo_plazo, memoria, mundo, novedades, paginas
 from engine import pulso as P
 from engine import revision as revision_umbrales
 from pipeline import avisos, store, validate
@@ -122,6 +122,7 @@ def main(argv=None) -> dict:
     # ¿Qué tan grave es el índice de hoy? Termómetro, años parecidos y otros países (sesión 34)
     panel = panel_paises.leer()
     pul["comparar"] = comparar.calcular(pul, panel, series)
+    pul["glosario"] = glosario.para_pagina()   # sesión 35: palabras en simple, para las ventanitas
     P.guardar(pul)
     # Páginas que se generan con el propio sistema: metodología y archivo
     informes = paginas.informes_verificados()
