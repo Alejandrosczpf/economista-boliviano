@@ -1,33 +1,30 @@
 {
  "banco_mundial": {
-  "falla_desde": "2026-12-21",
-  "fallos_seguidos": 1,
-  "ultima_lectura_ok": "2026-12-20",
-  "ultimo_dia_con_falla": "2026-12-21",
-  "ultimo_error": "parcial: wb_reservas: no se pudo leer https://api.worldbank.org/v2/country/BOL/indicator/FI.RES.TOTL.CD?format=json&per_page=200: The read operation timed out; wb_exportaciones: no se pudo leer https://api.worldbank.org/v2/country/BOL/indicator/NE.EXP.GNFS.CD?format=json&per_page=200: The read opera"
+  "fallos_seguidos": 0,
+  "ultima_lectura_ok": "2026-12-22"
  },
  "bcb_rin": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-21"
+  "ultima_lectura_ok": "2026-12-22"
  },
  "bcb_tco": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-21"
+  "ultima_lectura_ok": "2026-12-22"
  },
  "fmi": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-21"
+  "ultima_lectura_ok": "2026-12-22"
  },
  "ine_ipc": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-21"
+  "ultima_lectura_ok": "2026-12-22"
  },
  "manual": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-21"
+  "ultima_lectura_ok": "2026-12-22"
  },
  "paralelo": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-21"
+  "ultima_lectura_ok": "2026-12-22"
  }
 }
