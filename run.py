@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from collectors import panel as panel_paises
 from collectors.fuentes import RECOLECTORES, FallaParcial
-from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, juicio, laboratorio, largo_plazo, memoria, mundo, novedades, paginas
+from engine import alerta_panel, biblioteca, candidatos, cercania, compartir, comparar, crisis, criterio, episodios, evaluacion, fiscal, hechos, hilos, historia, juicio, laboratorio, largo_plazo, memoria, mundo, novedades, paginas
 from engine import pulso as P
 from engine import revision as revision_umbrales
 from pipeline import avisos, store, validate
@@ -119,13 +119,15 @@ def main(argv=None) -> dict:
     hechos.guardar(hechos.construir(pul, series))
     # Informe semanal: se publica el más reciente SOLO si todas sus cifras pasan el verificador
     pul["informe"] = P.informe_publicable()
+    # ¿Qué tan grave es el índice de hoy? Termómetro, años parecidos y otros países (sesión 34)
+    panel = panel_paises.leer()
+    pul["comparar"] = comparar.calcular(pul, panel, series)
     P.guardar(pul)
     # Páginas que se generan con el propio sistema: metodología y archivo
     informes = paginas.informes_verificados()
     # Series de largo plazo (desde 1900), empalmadas con las del Banco Mundial: para la línea de tiempo
     largo = largo_plazo.exportar(series)
     # Nuestras fechas de crisis y el panel de países (sesión 28; reports/crisis.md): franja de crisis en la línea
-    panel = panel_paises.leer()
     largo_plazo.guardar(largo, crisis=crisis.bolivia(panel, series) if panel else None)
     if panel:
         with open(os.path.join(store.RAIZ, "reports", "crisis.md"), "w", encoding="utf-8") as fh:

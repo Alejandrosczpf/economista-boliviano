@@ -274,6 +274,25 @@ Tres semanas de funcionamiento solo, del 25-nov al 13-dic:
 
 **Orden recomendado por la investigación del 14-dic-2026:** 26 → 26b → 28 → 29 → 27 → 22 → 32 → 33 → 23 → 31 → 30 → 24, y la 16 en junio de 2027.
 
+### Fase 4: que lo entienda cualquiera (pedido del usuario, 22-dic-2026)
+
+El usuario probó la aplicación completa y pidió: entender qué significa "44 de 100" (su historia y una comparación con
+países que estuvieron mal), gráficos que expliquen al pasar el ratón, un lenguaje para quien tiene nociones básicas
+de economía (quiere difundir en su canal), una línea de tiempo con zoom libre, y el petróleo de 2026 en "Bolivia y el
+mundo". **Para quién escribimos:** en la evaluación ERCE 2023 de la UNESCO, solo el 18,5 % de los estudiantes de
+sexto de primaria de Bolivia alcanzó el nivel mínimo en lectura y el 9 % en matemáticas (17.231 estudiantes, 348
+escuelas; [Correo del Sur, 22-nov-2026](https://correodelsur.com/sociedad/20261122/informe-sobre-rezago-escolar-expone-crisis-de-la-educacion.html)).
+Escribimos para alguien que lee con esfuerzo y no maneja porcentajes: frases cortas, una idea por frase, cada palabra
+técnica explicada la primera vez y cifras con comparaciones ("de cada 10", "como en 2019").
+
+| # | Sesión | Qué hace |
+|---|---|---|
+| 34 | ¿Qué tan grave es 44? | En Hoy, justo después de "En pocas palabras": un **termómetro** de 0 a 100 con el índice de hoy y años que todos recuerdan (hiperinflación de 1985, bonanza, pandemia, 2025); **años parecidos** al de hoy y qué pasó en los dos años siguientes (cuántos llegaron a alerta); y **Bolivia frente a otros países** con cuatro preguntas simples (¿para cuántos meses de compras al exterior alcanzan los dólares del Banco Central?, ¿cuánto subieron los precios?, ¿creció la economía?, ¿le faltan dólares en su trato con el mundo?), comparando con países un año antes de su crisis, con vecinos que están bien y con la propia Bolivia en la bonanza. Reglas fijadas antes de calcular, en `engine/comparar.py` |
+| 35 | Explicaciones al pasar el ratón | Glosario en palabras simples (qué es, por qué importa, con qué compararlo y un ejemplo de bolsillo) en cada indicador, palabra técnica y gráfico; la ventanita compara el punto con la historia ("como en 2019"); en el celular, al tocar |
+| 36 | Lenguaje claro | Regla de escritura (nivel de sexto de primaria) en las instrucciones de las rutinas y de los episodios, en "En pocas palabras" y en los textos de la página; medida automática de legibilidad en español (Fernández-Huerta / INFLESZ) que el revisor exige al contenido nuevo; reescritura de los 27 episodios como borrador |
+| 37 | Línea de tiempo con zoom libre | Rueda del ratón, pellizco del touchpad o del celular, arrastre, doble clic y botones + / −; el eje se adapta (décadas → años) y aparecen más detalles al acercarse; minimapa con la ventana; la dirección guarda lo que se está viendo |
+| 38 | Precios de 2026 y la castaña | Promedio parcial de 2026 (enero al último mes publicado) de la Pink Sheet mensual, marcado como parcial; explicar por qué la castaña no tiene precio internacional público y mostrar su peso en las exportaciones |
+
 ### Auditoría de datos reales (20-dic-2026)
 
 Pedido del usuario: la aplicación trabaja solo con datos reales; buscar fuentes reales y actuar sobre ellas.

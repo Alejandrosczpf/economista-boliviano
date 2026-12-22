@@ -103,6 +103,23 @@ footer{margin-top:40px;font-size:12px;color:var(--text-muted)}
 .cambios{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--text-secondary)}
 .cambios li{display:inline-flex;align-items:center;gap:6px}
 .resumen{margin-bottom:16px;font-size:16px;line-height:1.55}
+.grave{margin-bottom:16px}
+.grave h2{margin:0 0 6px}
+.grave .lead{font-size:16px;line-height:1.55;margin:0 0 10px}
+.grave h3{font-size:15px;margin:18px 0 4px}
+.grave .termo text{font-size:12px;fill:var(--text-secondary)}
+.grave .termo text.anio{font-weight:650;fill:var(--text-primary)}
+.grave .termo text.hoy{font-size:14px;font-weight:700;fill:var(--text-primary)}
+.grave .termo .m-g{cursor:default}
+.grave .parecidos{list-style:none;padding:0;margin:6px 0 4px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.grave .parecidos li{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;display:inline-flex;gap:6px;align-items:center}
+.grave .multiples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+@media (max-width:760px){.grave .multiples{grid-template-columns:minmax(0,1fr)}}
+.grave .mini{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.grave .mini h4{margin:0 0 2px;font-size:14px;line-height:1.35}
+.grave .mini .lee{font-size:13px;color:var(--text-secondary);margin:6px 0 0;line-height:1.45}
+.grave .mini svg text{font-size:12px}
+.grave .mini .fila-c{cursor:default}
 .resumen h2{margin:0 0 8px}
 .resumen p{margin:0 0 6px}
 .resumen p:first-of-type{font-size:18px;font-weight:600}
@@ -341,6 +358,7 @@ html.en-vertical,html.en-vertical body{overflow:hidden}
 
   <section class="vista" data-vista="hoy" aria-label="Hoy">
   <section class="card resumen" id="resumen" aria-label="En pocas palabras"></section>
+  <section class="card grave" id="grave" aria-label="¿Qué tan grave es el índice de hoy?" hidden></section>
   <section class="card aviso-exportar" id="aviso-exportar" aria-label="Guardar su avance" hidden></section>
   <section class="card aviso-repaso" id="aviso-repaso" aria-label="Repaso" hidden></section>
   <section class="card novedades" id="novedades" aria-label="Novedades" hidden></section>
@@ -727,6 +745,134 @@ function dibujarHistoria(){
   }, ()=>{ ocultarTip(); ln.style.display='none'; }, 'Índice de cada año desde 1980');
 }
 
+// ---------- ¿Qué tan grave es el índice de hoy? (sesión 34; datos de engine/comparar.py) ----------
+// <comparar-logica>
+function listaY(xs){ return xs.length <= 1 ? (xs[0]||'') : xs.slice(0,-1).join(', ') + ' y ' + xs[xs.length-1]; }
+function fraseTermometro(T, nfx){
+  // "Está por encima de 2012 (bonanza: 0) y por debajo de 1985 (hiperinflación: 87)", con los años del termómetro
+  const f = m => `${m.anio} (${m.etiqueta}: ${nfx(m.indice)})`;
+  const abajo = T.marcas.filter(m=>m.indice < T.hoy).sort((a,b)=>a.indice-b.indice).map(f);
+  const arriba = T.marcas.filter(m=>m.indice >= T.hoy).sort((a,b)=>a.indice-b.indice).map(f);
+  return [abajo.length ? `más alto que en ${listaY(abajo)}` : '', arriba.length ? `más bajo que en ${listaY(arriba)}` : '']
+    .filter(Boolean).join(', y ');
+}
+function filasEtiquetas(xs, anchos, filas){
+  // reparte etiquetas centradas en xs en la primera fila donde no choquen con la anterior; devuelve la fila de cada una
+  const fin = Array(filas).fill(-Infinity), orden = xs.map((x,i)=>i).sort((a,b)=>xs[a]-xs[b]), fila = Array(xs.length).fill(filas-1);
+  for (const i of orden) {
+    const ini = xs[i] - anchos[i]/2;
+    const f = fin.findIndex(e => e + 6 <= ini);
+    fila[i] = f < 0 ? fin.indexOf(Math.min(...fin)) : f;
+    fin[fila[i]] = xs[i] + anchos[i]/2;
+  }
+  return fila;
+}
+function rangoBarras(vals, ref){
+  // de dónde a dónde va el eje: siempre incluye el 0 y la referencia, con un poco de aire a la derecha
+  const xs = vals.filter(v=>v!=null).concat([0], ref!=null ? [ref] : []);
+  const lo = Math.min(...xs), hi = Math.max(...xs);
+  return [lo, hi + (hi - lo) * 0.18 || 1];
+}
+function fraseComparar(q, filas, nfx){
+  // una frase que se lee sin mirar el gráfico: Bolivia hoy frente a los países antes de su crisis y a los vecinos
+  const v = id => { const f = filas.find(x=>x.id===id); return f && f.valores[q.id] ? f.valores[q.id].v : null; };
+  const hoy = v('hoy') ?? v('bolivia'), cr = v('crisis'), sa = v('sanos');
+  if (hoy == null) return '';
+  const u = q.unidad === '%' ? ' %' : q.unidad === '% del PIB' ? ' % del PIB' : ' ' + q.unidad;
+  let t = `Bolivia hoy: ${nfx(hoy, q.dec)}${u}.`;
+  if (cr != null) t += ` Los países que después tuvieron una crisis tenían ${nfx(cr, q.dec)}${u} un año antes.`;
+  if (sa != null) t += ` Los vecinos que están bien: ${nfx(sa, q.dec)}${u}.`;
+  return t;
+}
+// </comparar-logica>
+function dibujarGrave(){
+  const el = document.getElementById('grave'), G = P.comparar;
+  if (!el || !G) return;
+  el.hidden = false;
+  const T = G.termometro, Pp = G.parecidos, Pa = G.paises, n0 = v => nf(v, 0);
+  // termómetro
+  const W = anchoUtil(el), ml = 8, mr = 8, filas = W < 500 ? 4 : 3, alto = 30, top = 6 + filas*alto, H = top + 70;
+  const X = v => ml + v/100*(W-ml-mr);
+  const anchos = T.marcas.map(m => Math.max(String(m.anio).length, m.etiqueta.length) * 6.4 + 8);
+  const fila = filasEtiquetas(T.marcas.map(m=>X(m.indice)), anchos, filas);
+  const zonas = [[0,35,'good'],[35,60,'warning'],[60,100,'critical']].map(([a,b,c])=>
+    `<rect x="${X(a)}" y="${top}" width="${X(b)-X(a)}" height="10" fill="var(--${c})" opacity="0.85"/>`).join('');
+  const marcas = T.marcas.map((m,i)=>{
+    const x = X(m.indice), y = 6 + fila[i]*alto, anc = Math.min(Math.max(x, ml+anchos[i]/2), W-mr-anchos[i]/2);
+    return `<g class="m-g" tabindex="0" data-i="${i}"><line x1="${x}" x2="${x}" y1="${y+24}" y2="${top}" stroke="var(--text-muted)" stroke-dasharray="2 2"/>
+      <circle cx="${x}" cy="${top+5}" r="4" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="1.5"/>
+      <text class="anio" x="${anc}" y="${y+10}" text-anchor="middle">${m.anio} · ${n0(m.indice)}</text>
+      <text x="${anc}" y="${y+23}" text-anchor="middle">${esc(m.etiqueta)}</text></g>`;
+  }).join('');
+  const xh = X(T.hoy), ah = Math.min(Math.max(xh, ml+50), W-mr-50);
+  const svgT = `<svg class="termo" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Termómetro del índice: hoy ${n0(T.hoy)}">
+    ${zonas}${marcas}
+    <path d="M${xh},${top+12} l-8,12 h16 z" fill="var(--text-primary)"/>
+    <text class="hoy" x="${ah}" y="${top+42}" text-anchor="middle">Hoy: ${n0(T.hoy)}</text>
+    <text x="${X(0)}" y="${H-6}">0 calma</text><text x="${X(35)}" y="${H-6}" text-anchor="middle">35</text>
+    <text x="${X(60)}" y="${H-6}" text-anchor="middle">60</text><text x="${X(100)}" y="${H-6}" text-anchor="end">100 alerta</text></svg>`;
+  // años parecidos
+  const par = Pp.anios.map(a=>`<li><b>${a.anio}</b> (${n0(a.indice)}) → ${a.anio_max}: ${n0(a.max_siguiente)} ${a.alerta ? icono('critical')+' llegó a alerta' : icono('good')+' no llegó'}</li>`).join('');
+  // países
+  const Q = Pa ? Pa.preguntas : [];
+  el.innerHTML = `<h2>¿Qué tan grave es ${n0(T.hoy)}?</h2>
+    <p class="lead">El índice de hoy está ${fraseTermometro(T, n0)}.</p>
+    ${svgT}
+    <p class="solo-aprendiz">Cada punto es el índice de un año que muchos recuerdan. Pase el ratón (o toque) para ver qué pasó.</p>
+    <h3>Años con un índice parecido al de hoy, y qué pasó después</h3>
+    <p class="sub">Años con un índice entre ${n0(T.hoy-Pp.banda)} y ${n0(T.hoy+Pp.banda)}. En <b>${Pp.alerta} de ${Pp.n}</b>, en los dos años siguientes el índice llegó a alerta (60 o más); en los otros ${Pp.n-Pp.alerta}, no.</p>
+    <ul class="parecidos">${par}</ul>
+    <p class="nota">${esc(G.nota)}</p>
+    ${Pa ? `<h3>Bolivia frente a otros países</h3>
+    <p class="sub">Cuatro preguntas simples. La barra azul es Bolivia hoy. «Países un año antes de su crisis» es el caso del medio de ${Pa.principales.find(f=>f.id==='crisis').casos} crisis desde ${Pa.principales.find(f=>f.id==='crisis').desde} (la mitad estaba mejor y la mitad peor). Datos: Banco Mundial, FMI, BCB e INE.</p>
+    <div class="multiples">${Q.map(q=>`<div class="mini"><h4>${esc(q.pregunta)}</h4><div class="g-c" data-q="${q.id}"></div>
+      <p class="lee">${esc(fraseComparar(q, Pa.principales, nf))}</p>
+      <p class="solo-aprendiz" style="margin:6px 0 0;font-size:13px">${esc(q.explica)}</p></div>`).join('')}</div>
+    <details style="margin-top:10px"><summary>Ver país por país</summary>
+      <table><thead><tr><th>País y año</th>${Q.map(q=>`<th>${esc(q.corta)}</th>`).join('')}</tr></thead><tbody>
+      ${Pa.principales.concat(Pa.detalle).map(f=>`<tr><td>${esc(f.nombre)}${f.nota?` <span class="sub">(${esc(f.nota)})</span>`:''}</td>${Q.map(q=>{const v=f.valores[q.id]; return `<td class="n">${v?nf(v.v,q.dec):'—'}</td>`;}).join('')}</tr>`).join('')}
+      </tbody></table>
+      <p class="nota">Crisis desde ${Pa.principales.find(f=>f.id==='crisis').desde}: ${esc(Pa.crisis_todas.map(c=>c.nombre+' '+c.crisis).join(', '))}. Vecinos sin crisis: ${esc((Pa.principales.find(f=>f.id==='sanos').paises||[]).join(', '))}.</p>
+    </details>` : ''}`;
+  // ventanitas del termómetro
+  el.querySelectorAll('.termo .m-g').forEach(g=>{
+    const m = T.marcas[+g.dataset.i], r = (P.historia_anual||[]).find(x=>x.anio===m.anio), [k,l] = ESTL[(r||{}).estado||'calma'];
+    const tip = e => mostrarTip(e, `<b>${m.anio}: ${n0(m.indice)} de 100</b> · ${icono(k)} ${l}<br>${esc(m.etiqueta)}<br><span style="color:var(--text-muted)">Hoy: ${n0(T.hoy)}. ${m.indice > T.hoy ? 'Ese año estaba peor.' : 'Ese año estaba mejor.'}</span>`);
+    g.addEventListener('pointermove', tip); g.addEventListener('pointerdown', tip); g.addEventListener('pointerleave', ocultarTip);
+    g.addEventListener('focus', ()=>{ const b = g.getBoundingClientRect(); tip({clientX:b.left+b.width/2, clientY:b.top}); });
+    g.addEventListener('blur', ocultarTip);
+  });
+  if (Pa) el.querySelectorAll('.g-c').forEach(c=>barrasComparar(c, Q.find(q=>q.id===c.dataset.q), Pa.principales));
+}
+function barrasComparar(el, q, filas){
+  const datos = filas.map(f=>({f, v: f.valores[q.id] ? f.valores[q.id].v : null}));
+  const W = anchoUtil(el), fila = 26, ml = Math.min(160, W*0.45), mr = 46, mt = q.referencia && q.referencia.valor ? 16 : 0, H = mt + datos.length*fila + 6;
+  const ref = q.referencia ? q.referencia.valor : null, [lo, hi] = rangoBarras(datos.map(d=>d.v), ref);
+  const X = v => ml + (v-lo)/(hi-lo)*(W-ml-mr), x0 = X(0);
+  const cuerpo = datos.map((d,i)=>{
+    const y = mt + i*fila + 4, col = d.f.id==='hoy' ? 'var(--series-1)' : 'var(--none)';
+    const barra = d.v==null ? `<text x="${x0+4}" y="${y+fila/2+3}" style="fill:var(--text-muted)">sin dato</text>`
+      : `<rect x="${Math.min(X(d.v), x0)}" y="${y+5}" width="${Math.max(2, Math.abs(X(d.v)-x0))}" height="${fila-12}" rx="3" fill="${col}"/>
+         <text x="${(d.v>=0 ? X(d.v)+5 : x0+5).toFixed(1)}" y="${y+fila/2+3}" style="fill:var(--text-secondary)">${nf(d.v,q.dec)}</text>`;  // negativo: la cifra va al otro lado del cero, lejos del nombre
+    return `<g class="fila-c" tabindex="0" data-i="${i}">
+      <text x="${ml-8}" y="${y+fila/2+3}" text-anchor="end" style="fill:var(--text-primary);${d.f.id==='hoy'?'font-weight:650':''}">${esc(etiquetaCabe(d.f.corto || d.f.nombre, ml-12, medir13))}</text>
+      ${barra}<rect x="0" y="${y}" width="${W}" height="${fila}" fill="transparent"/></g>`;
+  }).join('');
+  const lineaRef = ref!=null && ref!==0 ? `<line x1="${X(ref)}" x2="${X(ref)}" y1="${mt-2}" y2="${H}" stroke="var(--text-muted)" stroke-dasharray="4 3"/>
+    <text x="${X(ref)}" y="${mt-5}" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">mínimo prudente: ${nf(ref, 0)}</text>` : '';
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(q.pregunta)}">
+    <line x1="${x0}" x2="${x0}" y1="${mt}" y2="${H}" stroke="var(--text-muted)" stroke-width="1"/>${lineaRef}${cuerpo}</svg>`;
+  el.querySelectorAll('.fila-c').forEach(g=>{
+    const d = datos[+g.dataset.i], v = d.f.valores[q.id];
+    const extra = !v ? 'Sin dato.' : d.f.id==='crisis' ? `Caso del medio de ${v.n} crisis: la mitad tenía más y la mitad menos.`
+      : d.f.id==='sanos' ? `Caso del medio de ${esc((d.f.paises||[]).join(', '))}.` : (v.aviso ? esc(v.aviso) : `Dato de ${v.anio}.`);
+    const tip = e => mostrarTip(e, `<b>${esc(d.f.nombre)}</b><br>${esc(q.corta)}: <b>${v ? nf(v.v,q.dec)+' '+esc(q.unidad) : '—'}</b><br>${extra}${q.referencia ? `<br><span style="color:var(--text-muted)">Referencia: ${esc(q.referencia.texto)}</span>` : ''}`);
+    g.addEventListener('pointermove', tip); g.addEventListener('pointerdown', tip); g.addEventListener('pointerleave', ocultarTip);
+    g.addEventListener('focus', ()=>{ const b = g.getBoundingClientRect(); tip({clientX:b.left+b.width/2, clientY:b.top}); });
+    g.addEventListener('blur', ocultarTip);
+  });
+}
+
 // ---------- dibujar todo, y redibujar si cambia el ancho de la pantalla ----------
 const H_ = P.historia, N_ = P.notas_graficos || {};
 document.getElementById('charts').innerHTML = ['g-dolar','g-rin','g-inflacion','g-embi'].map(id=>`<div class="card chart" id="${id}"></div>`).join('');
@@ -739,6 +885,7 @@ function dibujarTodo(){
     series:[{nombre:'Inflación',datos:H_.inflacion_12m}], nota:N_.inflacion});
   chart({el:document.getElementById('g-embi'), titulo:'Riesgo país (EMBI)', sub:'Puntos básicos', unidad:'pb', dec:0, base0:true,
     series:[{nombre:'EMBI',datos:H_.embi}], nota:N_.embi});
+  dibujarGrave();
   dibujarMemoria();
   dibujarHistoria();
 }
