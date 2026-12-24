@@ -1,4 +1,4 @@
-# Informe de salud del sistema — 2026-12-23
+# Informe de salud del sistema — 2026-12-24
 
 - Índice de riesgo: **43.5** (vigilancia), régimen flotante
 - Datos nuevos o corregidos: 2
@@ -12,52 +12,52 @@
 
 | Serie | Último dato | Edad (días) | Límite | Estado |
 |---|---|---|---|---|
-| Tipo de cambio oficial | 2026-12-23 | 0 | 5 | fresco |
-| Dólar paralelo/digital (promedio compra-venta) | 2026-12-22 | 1 | 5 | fresco |
-| Reservas internacionales netas | 2026-11-30 | 23 | 70 | fresco |
-| Reservas internacionales brutas | 2026-11-30 | 23 | 70 | fresco |
-| Reservas en divisas (parte líquida de las brutas) | 2026-11-30 | 23 | 70 | fresco |
-| Inflación a 12 meses | 2026-11-30 | 23 | 45 | fresco |
-| Inflación del mes | 2026-11-30 | 23 | 45 | fresco |
-| Riesgo país (EMBI) | 2026-11-02 | 51 | 90 | fresco |
-| Proyección PIB del año (FMI) | 2026-10-13 | 71 | 200 | fresco |
-| Proyección PIB del año (BCB) | 2026-10-08 | 76 | 120 | fresco |
-| Proyección PIB del año (Banco Mundial) | 2026-10-07 | 77 | 200 | fresco |
-| Déficit fiscal | 2025-12-31 | 357 | 400 | fresco |
-| Variación acumulada de la base monetaria en el año | 2026-11-30 | 23 | 45 | fresco |
-| Inflación anual (Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Crecimiento PIB real (Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Reservas totales con oro (Banco Mundial; en 2025 no incluye el oro) | 2025-12-31 | 357 | 800 | fresco |
-| Exportaciones de bienes y servicios (Banco Mundial) | 2024-12-31 | 722 | 800 | fresco |
-| Dinero en sentido amplio (% del PIB) | 2025-12-31 | 357 | 800 | fresco |
-| Crecimiento PIB real (FMI DataMapper) | 2025-12-31 | 357 | 800 | fresco |
-| Inflación promedio (FMI DataMapper) | 2025-12-31 | 357 | 800 | fresco |
-| Inflación a fin de año (FMI WEO) | 2025-12-31 | 357 | 800 | fresco |
-| Balance fiscal del gobierno general (FMI WEO) | 2025-12-31 | 357 | 800 | fresco |
-| Crédito al sector privado (% del PIB, Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Dinero en sentido amplio M2 (bolivianos corrientes, Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Tipo de cambio oficial, promedio anual (Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Saldo de la cuenta corriente (% del PIB, FMI WEO) | 2025-12-31 | 357 | 800 | fresco |
-| Deuda externa de corto plazo (Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Cuotas de deuda externa de largo plazo que vencen el año siguiente (Banco Mundial, IDS) | 2025-12-31 | 357 | 800 | fresco |
-| Exportaciones de bienes y servicios, balanza de pagos (Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Importaciones de bienes y servicios (Banco Mundial) | 2024-12-31 | 722 | 800 | fresco |
-| Reservas sin oro (Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Crédito neto al gobierno central, BCB y bancos (Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Tipo de cambio real efectivo (Banco Mundial, 2010 = 100) | 2025-12-31 | 357 | 800 | fresco |
-| Deuda bruta del gobierno general (FMI WEO) | 2025-12-31 | 357 | 800 | fresco |
-| Saldo primario del gobierno general (FMI WEO) | 2025-12-31 | 357 | 800 | fresco |
-| PIB a precios corrientes (FMI WEO) | 2025-12-31 | 357 | 800 | fresco |
-| Deflactor del PIB (FMI WEO) | 2025-12-31 | 357 | 800 | fresco |
-| Empleo vulnerable: cuenta propia y familiares sin pago (OIT, Banco Mundial) | 2025-12-31 | 357 | 800 | fresco |
-| Desigualdad del ingreso: índice de Gini (Banco Mundial) | 2024-12-31 | 722 | 1100 | fresco |
-| Índice de precios al consumidor, mensual (Banco Mundial GEM, dato del INE) | 2026-07-31 | 145 | 240 | fresco |
-| Tipo de cambio oficial, promedio del mes (Banco Mundial GEM) | 2026-08-31 | 114 | 240 | fresco |
-| Reservas totales, mensual (Banco Mundial GEM) | 2026-06-30 | 176 | 240 | fresco |
-| Exportaciones de mercancías, mensual (Banco Mundial GEM) | 2026-05-31 | 206 | 240 | fresco |
-| Importaciones de mercancías, mensual (Banco Mundial GEM) | 2026-05-31 | 206 | 240 | fresco |
-| Tasa interbancaria en bolivianos, mensual (FMI, dato del BCB) | 2026-09-30 | 84 | 240 | fresco |
-| Rendimiento de las letras del Tesoro, mensual (FMI, dato del BCB) | 2026-09-30 | 84 | 240 | fresco |
-| Tasa de interés de préstamos en bolivianos, mensual (FMI, dato del BCB) | 2026-09-30 | 84 | 240 | fresco |
-| Tasa de interés de depósitos en bolivianos, mensual (FMI, dato del BCB) | 2026-09-30 | 84 | 240 | fresco |
-| Crecimiento del PIB real trimestral a 12 meses (FMI, dato del INE) | 2025-06-30 | 541 | 620 | fresco |
+| Tipo de cambio oficial | 2026-12-24 | 0 | 5 | fresco |
+| Dólar paralelo/digital (promedio compra-venta) | 2026-12-23 | 1 | 5 | fresco |
+| Reservas internacionales netas | 2026-11-30 | 24 | 70 | fresco |
+| Reservas internacionales brutas | 2026-11-30 | 24 | 70 | fresco |
+| Reservas en divisas (parte líquida de las brutas) | 2026-11-30 | 24 | 70 | fresco |
+| Inflación a 12 meses | 2026-11-30 | 24 | 45 | fresco |
+| Inflación del mes | 2026-11-30 | 24 | 45 | fresco |
+| Riesgo país (EMBI) | 2026-11-02 | 52 | 90 | fresco |
+| Proyección PIB del año (FMI) | 2026-10-13 | 72 | 200 | fresco |
+| Proyección PIB del año (BCB) | 2026-10-08 | 77 | 120 | fresco |
+| Proyección PIB del año (Banco Mundial) | 2026-10-07 | 78 | 200 | fresco |
+| Déficit fiscal | 2025-12-31 | 358 | 400 | fresco |
+| Variación acumulada de la base monetaria en el año | 2026-11-30 | 24 | 45 | fresco |
+| Inflación anual (Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Crecimiento PIB real (Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Reservas totales con oro (Banco Mundial; en 2025 no incluye el oro) | 2025-12-31 | 358 | 800 | fresco |
+| Exportaciones de bienes y servicios (Banco Mundial) | 2024-12-31 | 723 | 800 | fresco |
+| Dinero en sentido amplio (% del PIB) | 2025-12-31 | 358 | 800 | fresco |
+| Crecimiento PIB real (FMI DataMapper) | 2025-12-31 | 358 | 800 | fresco |
+| Inflación promedio (FMI DataMapper) | 2025-12-31 | 358 | 800 | fresco |
+| Inflación a fin de año (FMI WEO) | 2025-12-31 | 358 | 800 | fresco |
+| Balance fiscal del gobierno general (FMI WEO) | 2025-12-31 | 358 | 800 | fresco |
+| Crédito al sector privado (% del PIB, Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Dinero en sentido amplio M2 (bolivianos corrientes, Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Tipo de cambio oficial, promedio anual (Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Saldo de la cuenta corriente (% del PIB, FMI WEO) | 2025-12-31 | 358 | 800 | fresco |
+| Deuda externa de corto plazo (Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Cuotas de deuda externa de largo plazo que vencen el año siguiente (Banco Mundial, IDS) | 2025-12-31 | 358 | 800 | fresco |
+| Exportaciones de bienes y servicios, balanza de pagos (Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Importaciones de bienes y servicios (Banco Mundial) | 2024-12-31 | 723 | 800 | fresco |
+| Reservas sin oro (Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Crédito neto al gobierno central, BCB y bancos (Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Tipo de cambio real efectivo (Banco Mundial, 2010 = 100) | 2025-12-31 | 358 | 800 | fresco |
+| Deuda bruta del gobierno general (FMI WEO) | 2025-12-31 | 358 | 800 | fresco |
+| Saldo primario del gobierno general (FMI WEO) | 2025-12-31 | 358 | 800 | fresco |
+| PIB a precios corrientes (FMI WEO) | 2025-12-31 | 358 | 800 | fresco |
+| Deflactor del PIB (FMI WEO) | 2025-12-31 | 358 | 800 | fresco |
+| Empleo vulnerable: cuenta propia y familiares sin pago (OIT, Banco Mundial) | 2025-12-31 | 358 | 800 | fresco |
+| Desigualdad del ingreso: índice de Gini (Banco Mundial) | 2024-12-31 | 723 | 1100 | fresco |
+| Índice de precios al consumidor, mensual (Banco Mundial GEM, dato del INE) | 2026-07-31 | 146 | 240 | fresco |
+| Tipo de cambio oficial, promedio del mes (Banco Mundial GEM) | 2026-08-31 | 115 | 240 | fresco |
+| Reservas totales, mensual (Banco Mundial GEM) | 2026-06-30 | 177 | 240 | fresco |
+| Exportaciones de mercancías, mensual (Banco Mundial GEM) | 2026-05-31 | 207 | 240 | fresco |
+| Importaciones de mercancías, mensual (Banco Mundial GEM) | 2026-05-31 | 207 | 240 | fresco |
+| Tasa interbancaria en bolivianos, mensual (FMI, dato del BCB) | 2026-09-30 | 85 | 240 | fresco |
+| Rendimiento de las letras del Tesoro, mensual (FMI, dato del BCB) | 2026-09-30 | 85 | 240 | fresco |
+| Tasa de interés de préstamos en bolivianos, mensual (FMI, dato del BCB) | 2026-09-30 | 85 | 240 | fresco |
+| Tasa de interés de depósitos en bolivianos, mensual (FMI, dato del BCB) | 2026-09-30 | 85 | 240 | fresco |
+| Crecimiento del PIB real trimestral a 12 meses (FMI, dato del INE) | 2025-06-30 | 542 | 620 | fresco |

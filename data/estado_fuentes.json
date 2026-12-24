@@ -1,30 +1,30 @@
 {
  "banco_mundial": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-23"
+  "ultima_lectura_ok": "2026-12-24"
  },
  "bcb_rin": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-23"
+  "ultima_lectura_ok": "2026-12-24"
  },
  "bcb_tco": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-23"
+  "ultima_lectura_ok": "2026-12-24"
  },
  "fmi": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-23"
+  "ultima_lectura_ok": "2026-12-24"
  },
  "ine_ipc": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-23"
+  "ultima_lectura_ok": "2026-12-24"
  },
  "manual": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-23"
+  "ultima_lectura_ok": "2026-12-24"
  },
  "paralelo": {
   "fallos_seguidos": 0,
-  "ultima_lectura_ok": "2026-12-23"
+  "ultima_lectura_ok": "2026-12-24"
  }
 }
