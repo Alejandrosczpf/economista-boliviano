@@ -544,6 +544,8 @@ fmi_tasa_activa,2026-06-30,11.3318067240405,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,h
 fmi_tasa_activa,2026-07-31,11.7473657425801,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2026-08-31,11.8944418216853,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_activa,2026-09-30,11.7332386585741,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_activa,2026-10-31,11.9276678019888,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-25T17:48Z
+fmi_tasa_activa,2026-11-30,12.2172127734741,FMI MFS_IR BOL.MFS162_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-25T17:48Z
 fmi_tasa_interbancaria,1995-01-31,19.64,FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_interbancaria,1995-02-28,19.58,FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_interbancaria,1995-03-31,20.46,FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
@@ -925,6 +927,7 @@ fmi_tasa_interbancaria,2026-06-30,8.52586059743954,FMI MFS_IR BOL.MMRT_RT_PT_A_P
 fmi_tasa_interbancaria,2026-07-31,8.13609684947491,FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_interbancaria,2026-08-31,8.6336170212766,FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_interbancaria,2026-09-30,9.02281588447653,FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_interbancaria,2026-10-31,9.15,FMI MFS_IR BOL.MMRT_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-25T17:48Z
 fmi_tasa_letras,1994-01-31,18.0,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_letras,1994-02-28,18.0,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_letras,1994-03-31,18.0,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
@@ -1198,6 +1201,8 @@ fmi_tasa_letras,2026-06-30,9.46,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data
 fmi_tasa_letras,2026-07-31,8.54,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_letras,2026-08-31,9.2,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_letras,2026-09-30,9.41,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_letras,2026-10-31,9.52,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-25T17:48Z
+fmi_tasa_letras,2026-11-30,9.79,FMI MFS_IR BOL.GSTBILY_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-25T17:48Z
 fmi_tasa_pasiva,1987-01-31,32.82,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_pasiva,1987-02-28,31.21,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_pasiva,1987-03-31,28.87,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
@@ -1675,6 +1680,8 @@ fmi_tasa_pasiva,2026-06-30,7.62667014641439,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,h
 fmi_tasa_pasiva,2026-07-31,7.85332795890652,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_pasiva,2026-08-31,7.95075618584123,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
 fmi_tasa_pasiva,2026-09-30,8.11081312880602,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-20T16:37Z
+fmi_tasa_pasiva,2026-10-31,7.95998111352015,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-25T17:48Z
+fmi_tasa_pasiva,2026-11-30,7.83257373060007,FMI MFS_IR BOL.MFS135_RT_PT_A_PT.M,https://data.imf.org/,,2026-12-25T17:48Z
 fmi_weo_balance,1981-12-31,-8.6325,FMI WEO,https://www.imf.org/external/datamapper/profile/BOL,,2026-11-25T14:09Z
 fmi_weo_balance,1982-12-31,-14.225691,FMI WEO,https://www.imf.org/external/datamapper/profile/BOL,,2026-11-25T14:09Z
 fmi_weo_balance,1983-12-31,-17.715542,FMI WEO,https://www.imf.org/external/datamapper/profile/BOL,,2026-11-25T14:09Z
@@ -5215,6 +5222,7 @@ paralelo,2026-12-20,11.89,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2
 paralelo,2026-12-21,11.82,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-22T13:37Z
 paralelo,2026-12-22,11.8,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-23T17:55Z
 paralelo,2026-12-23,11.78,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-24T17:47Z
+paralelo,2026-12-24,11.79,paralelo.bo (CC-BY 4.0),https://paralelo.bo,mediana P2P USDT/BOB,2026-12-25T17:48Z
 pib_proy_bcb,2026-10-08,-3.39,BCB RIPoM III-2026,https://eju.tv/?p=5113536,,2026-11-25T12:59Z
 pib_proy_bm,2026-01-23,-1.1,Banco Mundial vía Bloomberg Línea,https://www.bloomberglinea.com/latinoamerica/bolivia/exclusiva-economia-de-bolivia-vera-crecimiento-positivo-en-2026-dice-ministro-espinoza/,Perspectivas Económicas Mundiales de enero; fecha de la nota,2026-11-25T18:50Z
 pib_proy_bm,2026-06-11,-3.2,Banco Mundial vía eju.tv (La Razón),https://eju.tv/2026/06/banco-mundial-mantiene-previsiones-de-decrecimiento-para-bolivia-en-2026/,Perspectivas Económicas Mundiales de junio,2026-11-25T18:50Z
@@ -6298,6 +6306,7 @@ tco,2026-12-21,11.74,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/peri
 tco,2026-12-22,11.71,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-22T13:37Z
 tco,2026-12-23,11.67,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-23T17:55Z
 tco,2026-12-24,11.68,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-24T17:47Z
+tco,2026-12-25,11.68,BCB,https://www.bcb.gob.bo/librerias/indicadores/dolar/periodos.php,tabla por períodos,2026-12-25T17:48Z
 wb_amortizacion_siguiente,1969-12-31,23273242.9,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1970 (pagadas),2026-12-15T05:06Z
 wb_amortizacion_siguiente,1970-12-31,21949351.7,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1971 (pagadas),2026-12-15T05:06Z
 wb_amortizacion_siguiente,1971-12-31,34238850.4,Banco Mundial (IDS),https://data.worldbank.org/indicator/DT.AMT.DLXF.CD?locations=BO,cuotas de 1972 (pagadas),2026-12-15T05:06Z
