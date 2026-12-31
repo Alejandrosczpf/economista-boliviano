@@ -1,6 +1,6 @@
 # Ficha de juicio y registro de aciertos
 
-Generado con los datos del 2026-12-30. Reglas en `engine/juicio.py` (fijadas el 19-dic-2026).
+Generado con los datos del 2026-12-31. Reglas en `engine/juicio.py` (fijadas el 19-dic-2026).
 
 ## Tasa base de hoy (la vista de afuera)
 
